@@ -1,0 +1,10 @@
+﻿<RevitAddIns>
+  <AddIn Type="Application">
+    <Name>RevitOSA</Name>
+    <Assembly>\\srv0.1pp.lan\RevitAddins\RevitOSA\users\ionin_ev\2023\RevitOSA.dll</Assembly>
+    <FullClassName>RevitOSA.AppServices.Application</FullClassName>
+    <ClientId>17732DA4-8D23-4C18-A1A8-CFFCF0332872</ClientId>
+    <VendorId>1P.SPY</VendorId>
+    <VendorDescription>Smirnov Pavel Software, smirnov.p.y@gmail.com</VendorDescription>
+  </AddIn>
+</RevitAddIns>

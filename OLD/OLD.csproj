@@ -1,0 +1,759 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>
+      None
+    </ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">R2024</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{CBC8DFAD-3AAF-4532-98FD-B63A83248F43}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>RevitOSA</RootNamespace>
+    <AssemblyName>RevitOSA</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'R2023|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\R2023\</OutputPath>
+    <DefineConstants>DEBUG;R2023</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <StartAction>Program</StartAction>
+    <StartProgram>$(ProgramW6432)\Autodesk\Revit 2023\Revit.exe</StartProgram>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'R2024|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\R2024\</OutputPath>
+    <DefineConstants>DEBUG;R2024</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <StartAction>Program</StartAction>
+    <StartProgram>$(ProgramW6432)\Autodesk\Revit 2024\Revit.exe</StartProgram>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemGroup>
+    <Reference Include="PresentationCore" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <Choose>
+    <When Condition=" '$(Configuration)'=='R2023'">
+      <ItemGroup>
+        <Reference Include="RevitAPI">
+          <HintPath>$(ProgramW6432)\Autodesk\Revit 2023\RevitAPI.dll</HintPath>
+          <Private>False</Private>
+        </Reference>
+        <Reference Include="RevitAPIUI">
+          <HintPath>$(ProgramW6432)\Autodesk\Revit 2023\RevitAPIUI.dll</HintPath>
+          <Private>False</Private>
+        </Reference>
+      </ItemGroup>
+    </When>
+    <When Condition=" '$(Configuration)'=='R2024'">
+      <ItemGroup>
+        <Reference Include="RevitAPI">
+          <HintPath>$(ProgramW6432)\Autodesk\Revit 2024\RevitAPI.dll</HintPath>
+          <Private>False</Private>
+        </Reference>
+        <Reference Include="RevitAPIUI">
+          <HintPath>$(ProgramW6432)\Autodesk\Revit 2024\RevitAPIUI.dll</HintPath>
+          <Private>False</Private>
+        </Reference>
+      </ItemGroup>
+    </When>
+  </Choose>
+  <ItemGroup>
+    <Compile Include="Caching\DocCaching.cs" />
+    <Compile Include="Executing\ExeArchitecture.cs" />
+    <Compile Include="Forms\PrivateSettings\DecorSettingsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\PrivateSettings\DecorSettingsForm.Designer.cs">
+      <DependentUpon>DecorSettingsForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\PrivateSettings\AdaptFamilySettingsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\PrivateSettings\AdaptFamilySettingsForm.Designer.cs">
+      <DependentUpon>AdaptFamilySettingsForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\PrivateSettings\LintelsInstallingSettingsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\PrivateSettings\LintelsInstallingSettingsForm.Designer.cs">
+      <DependentUpon>LintelsInstallingSettingsForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\PrivateSettings\ReinforcementSettingsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\PrivateSettings\ReinforcementSettingsForm.Designer.cs">
+      <DependentUpon>ReinforcementSettingsForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Transfer\ElementTransferSettingsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Transfer\ElementTransferSettingsForm.Designer.cs">
+      <DependentUpon>ElementTransferSettingsForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\PrivateSettings\CISettingsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\PrivateSettings\CISettingsForm.Designer.cs">
+      <DependentUpon>CISettingsForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\PrivateSettings\WorksetAssistantForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\PrivateSettings\WorksetAssistantForm.Designer.cs">
+      <DependentUpon>WorksetAssistantForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FunctionalBase\FBModelling.cs" />
+    <Compile Include="FunctionalBase\FBSteelDetails.cs" />
+    <Compile Include="Properties\Modelling.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <DependentUpon>Modelling.settings</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Schedules1.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <DependentUpon>Schedules.settings</DependentUpon>
+    </Compile>
+    <Compile Include="Resources\IdenityZones.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>IdenityZones.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Resources\LinePatterns.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>LinePatterns.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Resources\ReinforcementPartitionNames.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ReinforcementPartitionNames.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Resources\FamilyNamePrefixes.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>FamilyNamePrefixes.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Resources\RevitWorksets.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>RevitWorksets.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Services\AppServices.cs" />
+    <Compile Include="Caching\GeometryCaching.cs" />
+    <Compile Include="Caching\ReinforcementCaching.cs" />
+    <Compile Include="Executing\ExeCallingForms.cs" />
+    <Compile Include="Executing\ExeDrawings.cs" />
+    <Compile Include="Executing\ExeCommon.cs" />
+    <Compile Include="Executing\ExeModelling.cs" />
+    <Compile Include="Executing\ExeSelectionTools.cs" />
+    <Compile Include="Forms\PrivateSettings\ElementParametersAssistantSettingsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\PrivateSettings\ElementParametersAssistantSettingsForm.Designer.cs">
+      <DependentUpon>ElementParametersAssistantSettingsForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\PrivateSettings\PrintSettingsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\PrivateSettings\PrintSettingsForm.Designer.cs">
+      <DependentUpon>PrintSettingsForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\PrivateSettings\ContainerSettingsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\PrivateSettings\ContainerSettingsForm.Designer.cs">
+      <DependentUpon>ContainerSettingsForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\PrivateSettings\MarkingModeForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\PrivateSettings\MarkingModeForm.Designer.cs">
+      <DependentUpon>MarkingModeForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\PrivateSettings\AnnotationsSettingsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\PrivateSettings\AnnotationsSettingsForm.Designer.cs">
+      <DependentUpon>AnnotationsSettingsForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\PrivateSettings\ViewCreationSettingsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\PrivateSettings\ViewCreationSettingsForm.Designer.cs">
+      <DependentUpon>ViewCreationSettingsForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\TaskDialogs\EnumerateSheetsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\TaskDialogs\EnumerateSheetsForm.Designer.cs">
+      <DependentUpon>EnumerateSheetsForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\TaskDialogs\HowManySheetsCreateForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\TaskDialogs\HowManySheetsCreateForm.Designer.cs">
+      <DependentUpon>HowManySheetsCreateForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Transfer\ReinforcementTransferSettingsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Transfer\ReinforcementTransferSettingsForm.Designer.cs">
+      <DependentUpon>ReinforcementTransferSettingsForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\Transfer\TransferProjectStandardsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\Transfer\TransferProjectStandardsForm.Designer.cs">
+      <DependentUpon>TransferProjectStandardsForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FunctionalBase\FBDrawings.cs" />
+    <Compile Include="FunctionalBase\FBReinforcement.cs" />
+    <Compile Include="FunctionalBase\FBTools.cs" />
+    <Compile Include="Properties\Drawings.Designer.cs">
+      <DependentUpon>Drawings.settings</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <Compile Include="Properties\Docs.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <DependentUpon>Docs.settings</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\ElementParametersAssistant.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <DependentUpon>ElementParametersAssistant.settings</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Annotations.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <DependentUpon>Annotations.settings</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Reinforcement.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <DependentUpon>Reinforcement.settings</DependentUpon>
+    </Compile>
+    <Compile Include="Resources\ElemMarkDescriptions.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ElemMarkDescriptions.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Resources\ElemZoneToSheetSet.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>ElemZoneToSheetSet.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Resources\AllPaperSizesInversed.Designer.cs">
+      <DependentUpon>AllPaperSizesInversed.resx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="Resources\PrintSettings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>PrintSettings.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Resources\RibbonTabDrawings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>RibbonTabDrawings.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Resources\RibbonTabModelling.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>RibbonTabModelling.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Resources\RevitSchemas.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>RevitSchemas.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Resources\RevitParameters.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>RevitParameters.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Resources\RibbonTabStructure.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>RibbonTabStructure.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Resources\RibbonTabArchitecture.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>RibbonTabArchitecture.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Services\Responding.cs" />
+    <Compile Include="Services\ProgrammingServices.cs" />
+    <Compile Include="FunctionalBase\FBDocs.cs" />
+    <Compile Include="Caching\ElementCaching.cs" />
+    <Compile Include="Executing\ExeStructure.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Manifests\RevitOSA_apatin_n_2023.addin" />
+    <None Include="Manifests\RevitOSA_apatin_n_2024.addin" />
+    <None Include="Manifests\RevitOSA_ionin_ev_2023.addin" />
+    <None Include="Manifests\RevitOSA_ionin_ev_2024.addin" />
+    <None Include="Manifests\RevitOSA_izatshoev_mv_2023.addin" />
+    <None Include="Manifests\RevitOSA_izatshoev_mv_2024.addin" />
+    <None Include="Manifests\RevitOSA_platunin_io_2023.addin" />
+    <None Include="Manifests\RevitOSA_platunin_io_2024.addin" />
+    <None Include="Manifests\RevitOSA_rudenko_ye_2023.addin" />
+    <None Include="Manifests\RevitOSA_rudenko_ye_2024.addin" />
+    <None Include="Manifests\RevitOSA_terekhina_ev_2023.addin" />
+    <None Include="Manifests\RevitOSA_terekhina_ev_2024.addin" />
+    <None Include="Manifests\RevitOSA_vysotkova_aa_2023.addin" />
+    <None Include="Manifests\RevitOSA_vysotkova_aa_2024.addin" />
+    <None Include="Manifests\RevitOSA_smirnov_da_2023.addin" />
+    <None Include="Manifests\RevitOSA_zaitsev_ns_2023.addin" />
+    <None Include="Manifests\RevitOSA_smirnov_da_2024.addin" />
+    <None Include="Manifests\RevitOSA_zaitsev_ns_2024.addin" />
+    <None Include="Properties\Modelling.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Modelling.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Properties\Schedules.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Schedules1.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Properties\Drawings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Drawings.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Properties\Docs.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Docs.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Properties\ElementParametersAssistant.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>ElementParametersAssistant.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Properties\Reinforcement.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Reinforcement.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Resources\Images\Icons\AssembleRebarContainer_16x16.png" />
+    <None Include="Resources\Images\Icons\AssembleRebarContainer_32x32.png" />
+    <None Include="Resources\Images\Icons\CleaningOfRCTypes_16x16.png" />
+    <None Include="Resources\Images\Icons\CleaningOfRCTypes_32x32.png" />
+    <None Include="Resources\Images\Icons\CopyReinforcement_16x16.png" />
+    <None Include="Resources\Images\Icons\CopyReinforcement_32x32.png" />
+    <None Include="Resources\Images\Icons\CreateViewSheets_16x16.png" />
+    <None Include="Resources\Images\Icons\CreateViewSheets_32x32.png" />
+    <None Include="Resources\Images\Icons\DeleteDuplicates_16x16.png" />
+    <None Include="Resources\Images\Icons\DeleteDuplicates_32x32.png" />
+    <None Include="Resources\Images\Icons\DeleteReinforcement_16x16.png" />
+    <None Include="Resources\Images\Icons\DeleteReinforcement_32x32.png" />
+    <None Include="Resources\Images\Icons\DesignRebarPresentation_16x16.png" />
+    <None Include="Resources\Images\Icons\DesignRebarPresentation_32x32.png" />
+    <None Include="Resources\Images\Icons\DisassembleRebarContainer_16x16.png" />
+    <None Include="Resources\Images\Icons\DisassembleRebarContainer_32x32.png" />
+    <None Include="Resources\Images\Icons\DrawingSettings_16x16.png" />
+    <None Include="Resources\Images\Icons\DrawingSettings_32x32.png" />
+    <None Include="Resources\Images\Icons\DrawViewBorders_16x16.png" />
+    <None Include="Resources\Images\Icons\DrawViewBorders_32x32.png" />
+    <None Include="Resources\Images\Icons\GetTransferFilePath_16x16.png" />
+    <None Include="Resources\Images\Icons\GetTransferFilePath_32x32.png" />
+    <None Include="Resources\Images\Icons\MarkingMode_16x16.png" />
+    <None Include="Resources\Images\Icons\MarkingMode_32x32.png" />
+    <None Include="Resources\Images\Icons\PerformReinforcement_16x16.png" />
+    <None Include="Resources\Images\Icons\PerformReinforcement_32x32.png" />
+    <None Include="Resources\Images\Icons\PerformSheetAssembly_16x16.png" />
+    <None Include="Resources\Images\Icons\PerformSheetAssembly_32x32.png" />
+    <None Include="Resources\Images\Icons\PerformViewsCreation_16x16.png" />
+    <None Include="Resources\Images\Icons\PerformViewsCreation_32x32.png" />
+    <None Include="Resources\Images\Icons\PrintPDF_16x16.png" />
+    <None Include="Resources\Images\Icons\PrintPDF_32x32.png" />
+    <None Include="Resources\Images\Icons\ReinforcementTranslation_16x16.png" />
+    <None Include="Resources\Images\Icons\ReinforcementTranslation_32x32.png" />
+    <None Include="Resources\Images\Icons\ScheduleMarking_16x16.png" />
+    <None Include="Resources\Images\Icons\ScheduleMarking_32x32.png" />
+    <None Include="Resources\Images\Icons\SelectHosts_16x16.png" />
+    <None Include="Resources\Images\Icons\SelectHosts_32x32.png" />
+    <None Include="Resources\Images\Icons\SelectRebars_16x16.png" />
+    <None Include="Resources\Images\Icons\SelectRebars_32x32.png" />
+    <None Include="Resources\Images\Icons\SelectReinforcement_16x16.png" />
+    <None Include="Resources\Images\Icons\SelectReinforcement_32x32.png" />
+    <None Include="Resources\Images\Icons\SendToStructureDetailsRVTFile_16x16.png" />
+    <None Include="Resources\Images\Icons\SendToStructureDetailsRVTFile_32x32.png" />
+    <None Include="Resources\Images\Icons\TestDrive_16x16.png" />
+    <None Include="Resources\Images\Icons\TestDrive_32x32.png" />
+    <None Include="Resources\Images\Icons\TransferProjectStandards_16x16.png" />
+    <None Include="Resources\Images\Icons\TransferProjectStandards_32x32.png" />
+    <None Include="Resources\Images\Icons\UpdateRCHost_16x16.png" />
+    <None Include="Resources\Images\Icons\UpdateRCHost_32x32.png" />
+    <None Include="Resources\Images\Icons\ViewCreationSettings_16x16.png" />
+    <None Include="Resources\Images\Icons\ViewCreationSettings_32x32.png" />
+    <None Include="Resources\Images\Icons\EnumerateSheets_16x16.png" />
+    <None Include="Resources\Images\Icons\EnumerateSheets_32x32.png" />
+    <None Include="Resources\Images\Icons\ReinforcementTransferSettings_16x16.png" />
+    <None Include="Resources\Images\Icons\ReinforcementTransferSettings_32x32.png" />
+    <None Include="Resources\Images\Icons\ElementParameterAssistantSettings_16x16.png" />
+    <None Include="Resources\Images\Icons\ElementParameterAssistantSettings_32x32.png" />
+    <None Include="Resources\Images\Icons\ElementParameterLegacy_16x16.png" />
+    <None Include="Resources\Images\Icons\ElementParameterLegacy_32x32.png" />
+    <None Include="Resources\Images\Icons\ElementParameterAssistant_Mode1_16x16.png" />
+    <None Include="Resources\Images\Icons\ElementParameterAssistant_Mode1_32x32.png" />
+    <None Include="Resources\Images\Icons\ElementParameterAssistant_Mode2_16x16.png" />
+    <None Include="Resources\Images\Icons\ElementParameterAssistant_Mode2_32x32.png" />
+    <None Include="RevitOSA_2024.addin" />
+    <None Include="RevitOSA_2023.addin" />
+  </ItemGroup>
+  <ItemGroup>
+    <COMReference Include="Microsoft.Office.Core">
+      <Guid>{2DF8D04C-5BFA-101B-BDE5-00AA0044DE52}</Guid>
+      <VersionMajor>2</VersionMajor>
+      <VersionMinor>8</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>primary</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+    <COMReference Include="VBIDE">
+      <Guid>{0002E157-0000-0000-C000-000000000046}</Guid>
+      <VersionMajor>5</VersionMajor>
+      <VersionMinor>3</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>primary</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+    <None Include="Resources\Images\Icons\SetElemPhase_16х16.png" />
+    <None Include="Resources\Images\Icons\SetElemPhase_32х32.png" />
+    <None Include="Resources\Images\Icons\FamilyToAssembly_Mode2_32x32.png" />
+    <None Include="Resources\Images\Icons\FamilyToAssembly_Mode1_32x32.png" />
+    <Content Include="RevitOSALocal.addin" />
+    <None Include="Properties\Annotations.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Annotations.Designer.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    <EmbeddedResource Include="Forms\PrivateSettings\AdaptFamilySettingsForm.resx">
+      <DependentUpon>AdaptFamilySettingsForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\PrivateSettings\AnnotationsSettingsForm.resx">
+      <DependentUpon>AnnotationsSettingsForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\PrivateSettings\CISettingsForm.resx">
+      <DependentUpon>CISettingsForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\PrivateSettings\ContainerSettingsForm.resx">
+      <DependentUpon>ContainerSettingsForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\PrivateSettings\DecorSettingsForm.resx">
+      <DependentUpon>DecorSettingsForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\PrivateSettings\ElementParametersAssistantSettingsForm.resx">
+      <DependentUpon>ElementParametersAssistantSettingsForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\PrivateSettings\LintelsInstallingSettingsForm.resx">
+      <DependentUpon>LintelsInstallingSettingsForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\PrivateSettings\ReinforcementSettingsForm.resx">
+      <DependentUpon>ReinforcementSettingsForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\Transfer\ElementTransferSettingsForm.resx">
+      <DependentUpon>ElementTransferSettingsForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\PrivateSettings\MarkingModeForm.resx">
+      <DependentUpon>MarkingModeForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\PrivateSettings\PrintSettingsForm.resx">
+      <DependentUpon>PrintSettingsForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\PrivateSettings\ViewCreationSettingsForm.resx">
+      <DependentUpon>ViewCreationSettingsForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\TaskDialogs\EnumerateSheetsForm.resx">
+      <DependentUpon>EnumerateSheetsForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\TaskDialogs\HowManySheetsCreateForm.resx">
+      <DependentUpon>HowManySheetsCreateForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\Transfer\ReinforcementTransferSettingsForm.resx">
+      <DependentUpon>ReinforcementTransferSettingsForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\Transfer\TransferProjectStandardsForm.resx">
+      <DependentUpon>TransferProjectStandardsForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\PrivateSettings\WorksetAssistantForm.resx">
+      <DependentUpon>WorksetAssistantForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\ElemMarkDescriptions.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>ElemMarkDescriptions.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\ElemZoneToSheetSet.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>ElemZoneToSheetSet.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\AllPaperSizesInversed.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>AllPaperSizesInversed.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\IdenityZones.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>IdenityZones.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\LinePatterns.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>LinePatterns.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\PrintSettings.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>PrintSettings.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\ReinforcementPartitionNames.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>ReinforcementPartitionNames.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\FamilyNamePrefixes.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>FamilyNamePrefixes.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\RevitWorksets.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>RevitWorksets.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\RibbonTabDrawings.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>RibbonTabDrawings.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\RibbonTabModelling.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>RibbonTabModelling.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\RevitSchemas.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>RevitSchemas.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\RevitParameters.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>RevitParameters.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\RibbonTabStructure.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>RibbonTabStructure.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\RibbonTabArchitecture.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>RibbonTabArchitecture.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <Choose>
+    <When Condition=" '$(Configuration)'=='R2023'">
+      <PropertyGroup>
+        <PostBuildEvent>
+			if not exist "$(AppData)\Autodesk\REVIT\Addins\2023\RevitOSA" mkdir "$(AppData)\Autodesk\REVIT\Addins\2023\RevitOSA"
+			copy "$(ProjectDir)$(OutputPath)*.dll" "$(AppData)\Autodesk\REVIT\Addins\2023\RevitOSA"
+			copy "$(ProjectDir)RevitOSALocal.addin" "$(AppData)\Autodesk\REVIT\Addins\2023\"
+
+
+			if not exist "\\srv0.1pp.lan\RevitAddins\RevitOSA\2023" mkdir "\\srv0.1pp.lan\RevitAddins\RevitOSA\2023"
+			copy "$(ProjectDir)$(OutputPath)*.dll" "\\srv0.1pp.lan\RevitAddins\RevitOSA\2023"
+
+			if not exist "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\apatin_n\2023" mkdir "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\apatin_n\2023"
+			copy "$(ProjectDir)$(OutputPath)*.dll" "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\apatin_n\2023"
+
+			if not exist "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\ionin_ev\2023" mkdir "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\ionin_ev\2023"
+			copy "$(ProjectDir)$(OutputPath)*.dll" "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\ionin_ev\2023"
+
+			if not exist "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\izatshoev_mv\2023" mkdir "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\izatshoev_mv\2023"
+			copy "$(ProjectDir)$(OutputPath)*.dll" "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\izatshoev_mv\2023"
+
+			if not exist "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\platunin_io\2023" mkdir "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\platunin_io\2023"
+			copy "$(ProjectDir)$(OutputPath)*.dll" "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\platunin_io\2023"
+
+			if not exist "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\rudenko_ye\2023" mkdir "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\rudenko_ye\2023"
+			copy "$(ProjectDir)$(OutputPath)*.dll" "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\rudenko_ye\2023"
+
+			if not exist "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\smirnov_da\2023" mkdir "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\smirnov_da\2023"
+			copy "$(ProjectDir)$(OutputPath)*.dll" "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\smirnov_da\2023"
+
+			if not exist "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\terekhina_ev\2023" mkdir "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\terekhina_ev\2023"
+			copy "$(ProjectDir)$(OutputPath)*.dll" "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\terekhina_ev\2023"
+
+			if not exist "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\vysotkova_aa\2023" mkdir "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\vysotkova_aa\2023"
+			copy "$(ProjectDir)$(OutputPath)*.dll" "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\vysotkova_aa\2023"
+
+			if not exist "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\zaitsev_ns\2023" mkdir "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\zaitsev_ns\2023"
+			copy "$(ProjectDir)$(OutputPath)*.dll" "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\zaitsev_ns\2023"
+
+			if not exist "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\2023" mkdir "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\2023"
+			copy "$(ProjectDir)RevitOSA_2023.addin" "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\2023"
+
+			if not exist "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\apatin_n\2023" mkdir "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\apatin_n\2023"
+			copy "$(ProjectDir)Manifests\RevitOSA_apatin_n_2023.addin" "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\apatin_n\2023"
+
+			if not exist "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\ionin_ev\2023" mkdir "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\ionin_ev\2023"
+			copy "$(ProjectDir)Manifests\RevitOSA_ionin_ev_2023.addin" "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\ionin_ev\2023"
+
+			if not exist "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\izatshoev_mv\2023" mkdir "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\izatshoev_mv\2023"
+			copy "$(ProjectDir)Manifests\RevitOSA_izatshoev_mv_2023.addin" "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\izatshoev_mv\2023"
+
+			if not exist "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\platunin_io\2023" mkdir "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\platunin_io\2023"
+			copy "$(ProjectDir)Manifests\RevitOSA_platunin_io_2023.addin" "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\platunin_io\2023"
+
+			if not exist "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\rudenko_ye\2023" mkdir "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\rudenko_ye\2023"
+			copy "$(ProjectDir)Manifests\RevitOSA_rudenko_ye_2023.addin" "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\rudenko_ye\2023"
+
+			if not exist "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\smirnov_da\2023" mkdir "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\smirnov_da\2023"
+			copy "$(ProjectDir)Manifests\RevitOSA_smirnov_da_2023.addin" "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\smirnov_da\2023"
+
+			if not exist "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\terekhina_ev\2023" mkdir "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\terekhina_ev\2023"
+			copy "$(ProjectDir)Manifests\RevitOSA_terekhina_ev_2023.addin" "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\terekhina_ev\2023"
+
+			if not exist "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\vysotkova_aa\2023" mkdir "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\vysotkova_aa\2023"
+			copy "$(ProjectDir)Manifests\RevitOSA_vysotkova_aa_2023.addin" "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\vysotkova_aa\2023"
+
+			if not exist "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\zaitsev_ns\2023" mkdir "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\zaitsev_ns\2023"
+			copy "$(ProjectDir)Manifests\RevitOSA_zaitsev_ns_2023.addin" "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\zaitsev_ns\2023"
+
+		</PostBuildEvent>
+      </PropertyGroup>
+    </When>
+    <When Condition=" '$(Configuration)'=='R2024'">
+      <PropertyGroup>
+        <PostBuildEvent>
+			if not exist "$(AppData)\Autodesk\REVIT\Addins\2024\RevitOSA" mkdir "$(AppData)\Autodesk\REVIT\Addins\2024\RevitOSA"
+			copy "$(ProjectDir)$(OutputPath)*.dll" "$(AppData)\Autodesk\REVIT\Addins\2024\RevitOSA"
+			copy "$(ProjectDir)RevitOSALocal.addin" "$(AppData)\Autodesk\REVIT\Addins\2024\"
+
+
+			if not exist "\\srv0.1pp.lan\RevitAddins\RevitOSA\2024" mkdir "\\srv0.1pp.lan\RevitAddins\RevitOSA\2024"
+			copy "$(ProjectDir)$(OutputPath)*.dll" "\\srv0.1pp.lan\RevitAddins\RevitOSA\2024"
+
+			if not exist "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\apatin_n\2024" mkdir "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\apatin_n\2024"
+			copy "$(ProjectDir)$(OutputPath)*.dll" "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\apatin_n\2024"
+
+			if not exist "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\ionin_ev\2024" mkdir "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\ionin_ev\2024"
+			copy "$(ProjectDir)$(OutputPath)*.dll" "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\ionin_ev\2024"
+
+			if not exist "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\izatshoev_mv\2024" mkdir "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\izatshoev_mv\2024"
+			copy "$(ProjectDir)$(OutputPath)*.dll" "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\izatshoev_mv\2024"
+
+			if not exist "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\platunin_io\2024" mkdir "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\platunin_io\2024"
+			copy "$(ProjectDir)$(OutputPath)*.dll" "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\platunin_io\2024"
+
+			if not exist "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\rudenko_ye\2024" mkdir "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\rudenko_ye\2024"
+			copy "$(ProjectDir)$(OutputPath)*.dll" "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\rudenko_ye\2024"
+
+			if not exist "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\smirnov_da\2024" mkdir "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\smirnov_da\2024"
+			copy "$(ProjectDir)$(OutputPath)*.dll" "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\smirnov_da\2024"
+
+			if not exist "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\terekhina_ev\2024" mkdir "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\terekhina_ev\2024"
+			copy "$(ProjectDir)$(OutputPath)*.dll" "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\terekhina_ev\2024"
+
+			if not exist "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\vysotkova_aa\2024" mkdir "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\vysotkova_aa\2024"
+			copy "$(ProjectDir)$(OutputPath)*.dll" "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\vysotkova_aa\2024"
+
+			if not exist "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\zaitsev_ns\2024" mkdir "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\zaitsev_ns\2024"
+			copy "$(ProjectDir)$(OutputPath)*.dll" "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\zaitsev_ns\2024"
+
+
+			if not exist "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\2024" mkdir "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\2024"
+			copy "$(ProjectDir)RevitOSA_2024.addin" "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\2024"
+
+			if not exist "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\apatin_n\2024" mkdir "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\apatin_n\2024"
+			copy "$(ProjectDir)Manifests\RevitOSA_apatin_n_2024.addin" "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\apatin_n\2024"
+
+			if not exist "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\ionin_ev\2024" mkdir "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\ionin_ev\2024"
+			copy "$(ProjectDir)Manifests\RevitOSA_ionin_ev_2024.addin" "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\ionin_ev\2024"
+
+			if not exist "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\izatshoev_mv\2024" mkdir "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\izatshoev_mv\2024"
+			copy "$(ProjectDir)Manifests\RevitOSA_izatshoev_mv_2024.addin" "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\izatshoev_mv\2024"
+
+			if not exist "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\platunin_io\2024" mkdir "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\platunin_io\2024"
+			copy "$(ProjectDir)Manifests\RevitOSA_platunin_io_2024.addin" "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\platunin_io\2024"
+
+			if not exist "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\rudenko_ye\2024" mkdir "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\rudenko_ye\2024"
+			copy "$(ProjectDir)Manifests\RevitOSA_rudenko_ye_2024.addin" "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\rudenko_ye\2024"
+
+			if not exist "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\smirnov_da\2024" mkdir "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\smirnov_da\2024"
+			copy "$(ProjectDir)Manifests\RevitOSA_smirnov_da_2024.addin" "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\smirnov_da\2024"
+
+			if not exist "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\terekhina_ev\2024" mkdir "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\terekhina_ev\2024"
+			copy "$(ProjectDir)Manifests\RevitOSA_terekhina_ev_2024.addin" "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\terekhina_ev\2024"
+
+			if not exist "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\vysotkova_aa\2024" mkdir "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\vysotkova_aa\2024"
+			copy "$(ProjectDir)Manifests\RevitOSA_vysotkova_aa_2024.addin" "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\vysotkova_aa\2024"
+
+			if not exist "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\zaitsev_ns\2024" mkdir "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\zaitsev_ns\2024"
+			copy "$(ProjectDir)Manifests\RevitOSA_zaitsev_ns_2024.addin" "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\zaitsev_ns\2024"
+
+		</PostBuildEvent>
+      </PropertyGroup>
+    </When>
+  </Choose>
+  <!--<Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+
+		<PostBuildEvent>
+		if not exist "$(AppData)\Autodesk\REVIT\Addins\2023\RevitOSA" mkdir "$(AppData)\Autodesk\REVIT\Addins\2023\RevitOSA"
+		copy "$(ProjectDir)$(OutputPath)*.dll" "$(AppData)\Autodesk\REVIT\Addins\2023\RevitOSA"
+		copy "$(ProjectDir)RevitOSALocal.addin" "$(AppData)\Autodesk\REVIT\Addins\2023\"
+
+		if not exist "\\srv0.1pp.lan\RevitAddins\RevitOSA\2023" mkdir "\\srv0.1pp.lan\RevitAddins\RevitOSA\2023"
+		copy "$(ProjectDir)$(OutputPath)*.dll" "\\srv0.1pp.lan\RevitAddins\RevitOSA\2023"
+
+		if not exist "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\2023" mkdir "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\2023"
+		copy "$(ProjectDir)RevitOSA_2023.addin" "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\2023"
+
+
+		if not exist "$(AppData)\Autodesk\REVIT\Addins\2024\RevitOSA" mkdir "$(AppData)\Autodesk\REVIT\Addins\2024\RevitOSA"
+		copy "$(ProjectDir)$(OutputPath)*.dll" "$(AppData)\Autodesk\REVIT\Addins\2024\RevitOSA"
+		copy "$(ProjectDir)RevitOSALocal.addin" "$(AppData)\Autodesk\REVIT\Addins\2024\"
+
+		if not exist "\\srv0.1pp.lan\RevitAddins\RevitOSA\2024" mkdir "\\srv0.1pp.lan\RevitAddins\RevitOSA\2024"
+		copy "$(ProjectDir)$(OutputPath)*.dll" "\\srv0.1pp.lan\RevitAddins\RevitOSA\2024"
+
+		if not exist "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\2024" mkdir "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\2024"
+		copy "$(ProjectDir)RevitOSA_2024.addin" "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\2024"
+	</PostBuildEvent>
+
+  </PropertyGroup>-->
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+  <Target Name="AfterClean">
+    <Delete Files="$(AppData)\Autodesk\REVIT\Addins\2023\RevitOSA_2023.addin" />
+    <Delete Files="$(AppData)\Autodesk\REVIT\Addins\2024\RevitOSA_2024.addin" />
+    <!--<Delete Files="$(AppData)\Autodesk\REVIT\Addins\2023\RevitOSA\RevitOSA.dll" />-->
+  </Target>
+</Project>
