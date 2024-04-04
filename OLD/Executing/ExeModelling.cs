@@ -475,6 +475,7 @@ namespace RevitOSA.Executing.Modelling
             {
                 ElementTransfer.linkCollector = null;
                 ElementTransfer.allLinkedWallIds = null;
+                ElementTransfer.allLinkedSlabIds = null;
 
                 using (Transaction tx = new Transaction(inputData.Doc))
                 {
@@ -487,6 +488,7 @@ namespace RevitOSA.Executing.Modelling
                     {
                         Element elem = inputData.Doc.GetElement(id);
                         if (elem is Wall) ElementTransfer.ExtractWallVoidsFromLink(elem as Wall);
+                        if (elem is Floor) ElementTransfer.ExtractSlabVoidsFromLink(elem as Floor);
                     }
                     tx.Commit();
                 }

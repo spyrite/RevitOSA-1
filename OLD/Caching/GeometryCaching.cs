@@ -962,6 +962,11 @@ namespace RevitOSA.Caching.GeometryCaching
                 ZBot = slab.GetVerticalProjectionPoint(new XYZ(), FloorFace.Bottom).Z,
                 ZTop = slab.GetVerticalProjectionPoint(new XYZ(), FloorFace.Top).Z,
             };
+            LvlIds = new LevelIds
+            {
+                Base = slab.LevelId
+            };
+
         }
 
         public override void GetSolidData()

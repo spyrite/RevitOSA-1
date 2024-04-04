@@ -299,30 +299,84 @@ namespace RevitOSA.FunctionalBase.Modelling
     {
         private static Document doc;
         private static List<RevitLinkInstance> links;
+        private static SlabCache targetSlabCache;
         private static WallCache targetWallCache;
+
+        private static List<SlabCache> sourceSlabCaches;
         private static List<WallCache> sourceWallCaches;
 
         public static FilteredElementCollector linkCollector;
+        public static Dictionary<ElementId, List<ElementId>> allLinkedSlabIds;
         public static Dictionary<ElementId, List<ElementId>> allLinkedWallIds;
+        
 
-        public static void ExtractSlabVoidsfromLink(Floor slab)
+        public static void ExtractSlabVoidsFromLink(Floor slab)
         {
+            GetLinks(slab);
+            if (links != null && links.Count > 0)
+            {
+                List<FamilyInstance> targetVoids = new List<FamilyInstance>();
+                targetSlabCache = new SlabCache(slab);
 
+                if (allLinkedSlabIds == null) GetAllLinkedSlabIds();
+                foreach (RevitLinkInstance link in links)
+                {
+                    Document linkDoc = link.GetLinkDocument();
+                    targetSlabCache.Geom.GetSolidData(linkDoc);
+                    ElementFilter filter = new ElementIntersectsSolidFilter(targetSlabCache.Geom.Solid);
+                    List<SlabCache> linkedSlabCaches = (from elem in new FilteredElementCollector(linkDoc, allLinkedSlabIds[link.Id]).WherePasses(filter).ToElements()
+                                                        where elem is Floor
+                                                        select new SlabCache(elem as Floor)).ToList();
+
+                    if (linkedSlabCaches != null && linkedSlabCaches.Count > 0)
+                    {
+                        Level targetVoidLvl = doc.GetElement(targetSlabCache.Geom.LvlIds.Base) as Level;
+                        List<VoidCache> sourceVoidCaches = new List<VoidCache>();
+                        GetSourceSlabCaches(linkedSlabCaches);
+                        foreach (SlabCache sourceSlabCache in sourceSlabCaches)
+                            sourceVoidCaches.AddRange((from id in sourceSlabCache.Slab.FindInserts(false, false, false, false)
+                                                       where linkDoc.GetElement(id) is FamilyInstance
+                                                       && (linkDoc.GetElement(id) as FamilyInstance).Host.Id == sourceSlabCache.Slab.Id
+                                                       select new VoidCache(linkDoc.GetElement(id) as FamilyInstance)).ToList());
+                        
+                        foreach (VoidCache vCache in sourceVoidCaches)
+                        {
+                            XYZ insertPoint = GeometryTools.ConvertPointToCurrentDocCoordinateSystem(doc, link, vCache.Geom.Origins.CenterMiddleMiddle);
+                            if (vCache.Elem.get_Parameter(new Guid(p_Dims_Elevation)) != null) insertPoint += XYZ.BasisZ * vCache.Elem.get_Parameter(new Guid(p_Dims_Elevation)).AsDouble();
+
+                            if ((vCache.ElemType.FamilyName.Contains("Отверстие")
+                                || (vCache.Elem.get_Parameter(new Guid(p_Dims_Height)) != null && vCache.Elem.get_Parameter(new Guid(p_Dims_Height)) != null))
+                                && ModelSettings.Default.slabOpeningFamily_IntId != -1)
+                            {
+                                FamilySymbol targetOpeningSym = VoidCache.GetOpeningTypeFromFamily(doc, ModelSettings.Default.slabOpeningFamily_IntId);
+                                if (!targetOpeningSym.IsActive) targetOpeningSym.Activate();
+                                FamilyInstance targetOpening = doc.Create.NewFamilyInstance(insertPoint, targetOpeningSym, targetSlabCache.Elem, targetVoidLvl, StructuralType.NonStructural);
+                                //doc.Regenerate();
+
+                                XYZ targetOpeningPoint = (targetOpening.Location as LocationPoint).Point;
+                                //if (!targetOpeningPoint.IsAlmostEqualTo(insertPoint)) ElementTransformUtils.MoveElement(doc, targetOpening.Id, insertPoint - targetOpeningPoint);
+
+                                targetOpening.get_Parameter(new Guid(p_Dims_Height))?.Set(vCache.Geom.Dims.H);
+                                targetOpening.get_Parameter(new Guid(p_Dims_Width))?.Set(vCache.Geom.Dims.B);
+
+                                targetVoids.Add(targetOpening);
+                            }
+                        }
+                        break;
+                    }
+                }
+                doc.Regenerate();
+                foreach (Element elem in targetVoids)
+                {
+                    elem.get_Parameter(BuiltInParameter.ELEM_PARTITION_PARAM).Set(RevitWorksets.RC_SlabsAndBeams_Concrete);
+                    ElementParametersAssistant.InheritValuesFromHost(slab, elem, true);
+                }
+            }
         }
 
         public static void ExtractWallVoidsFromLink(Wall wall)
         {
-            doc = wall.Document;
-            if (linkCollector == null) linkCollector = new FilteredElementCollector(doc).OfClass(typeof(RevitLinkInstance));
-
-            foreach (string sheetSetName in new List<string> { "АС", "АР" })
-            {
-                links = (from link in linkCollector
-                         where (link.Name.Contains(sheetSetName) && (link as RevitLinkInstance).GetLinkDocument() != null)
-                         select link as RevitLinkInstance).ToList();
-                if (links != null && links.Count > 0) break;
-            }
-
+            GetLinks(wall);
             if (links != null && links.Count > 0)
             {
                 List<FamilyInstance> targetVoids = new List<FamilyInstance>();
@@ -400,6 +454,31 @@ namespace RevitOSA.FunctionalBase.Modelling
             }
         }
 
+        private static void GetLinks(Element elem)
+        {
+            doc = elem.Document;
+            if (linkCollector == null) linkCollector = new FilteredElementCollector(doc).OfClass(typeof(RevitLinkInstance));
+
+            foreach (string sheetSetName in new List<string> { "АС", "АР" })
+            {
+                links = (from link in linkCollector
+                         where (link.Name.Contains(sheetSetName) && (link as RevitLinkInstance).GetLinkDocument() != null)
+                         select link as RevitLinkInstance).ToList();
+                if (links != null && links.Count > 0) break;
+            }
+        }
+
+        private static void GetAllLinkedSlabIds()
+        {
+            allLinkedSlabIds = new Dictionary<ElementId, List<ElementId>>();
+            foreach (RevitLinkInstance link in links)
+            {
+                Document linkDoc = link.GetLinkDocument();
+                List<ElementId> ids = new FilteredElementCollector(linkDoc).WherePasses(StructureElementFilters.Floors).ToElementIds().ToList();
+                allLinkedSlabIds.Add(link.Id, ids);
+            }
+        }
+
         private static void GetAllLinkedWallIds()
         {
             allLinkedWallIds = new Dictionary<ElementId, List<ElementId>>();
@@ -446,6 +525,44 @@ namespace RevitOSA.FunctionalBase.Modelling
                 }
                 //if (!failed) sourceWallCaches.Add(linkedWallCaches[checkSolidVolumes.IndexOf(checkSolidVolumes.Max())]);
             }
+        }
+
+        private static void GetSourceSlabCaches(List<SlabCache> linkedSlabCaches)
+        {
+            sourceSlabCaches = linkedSlabCaches;
+
+            //sourceSlabCaches = new List<SlabCache>();
+
+            /*List<Solid> targetSolids = SolidUtils.SplitVolumes(targetSlabCache.Geom.Solid).ToList();
+            foreach (Solid targetSolid in targetSolids)
+            {
+                List<double> checkSolidVolumes = new List<double>();
+                bool failed = false;
+
+                foreach (SlabCache linkedSlabCache in linkedSlabCaches)
+                {
+                    linkedSlabCache.Geom.GetSolidData();
+                    List<Solid> linkedSlabSolids = SolidUtils.SplitVolumes(linkedSlabCache.Geom.Solid).ToList();
+                    foreach (Solid linkedSlabSolid in linkedSlabSolids)
+                    {
+                        try
+                        {
+                            Solid checkSolid = BooleanOperationsUtils.ExecuteBooleanOperation(targetSolid, linkedSlabSolid, BooleanOperationsType.Intersect);
+                            if (Math.Round(checkSolid.Volume * Math.Pow(304.8, 3)) == Math.Round(linkedSlabSolid.Volume * Math.Pow(304.8, 3)))
+                            {
+                                sourceSlabCaches.Add(linkedSlabCache);
+                                break;
+                            }
+                        }
+                        catch
+                        {
+                            failed = true;
+                            break;
+                        }
+                        if (failed) break;
+                    }
+                }
+            }*/
         }
     }
 
