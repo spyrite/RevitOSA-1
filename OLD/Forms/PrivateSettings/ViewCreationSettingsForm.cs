@@ -135,10 +135,16 @@ namespace RevitOSA.Forms.PrivateSettings
             {
                 string name = titleBlockType.get_Parameter(BuiltInParameter.ALL_MODEL_TYPE_NAME).AsString();
 #pragma warning disable CS0618 // Тип или член устарел
-                titleBlockTypeDict.Add(name, titleBlockType.Id.IntegerValue);
+                if (!titleBlockTypeDict.Keys.Contains(name))
+                {
+                    titleBlockTypeDict.Add(name, titleBlockType.Id.IntegerValue);
+                    titleBlockTypeDictInversed.Add(titleBlockType.Id.IntegerValue, name);
+                }
+                    
 #pragma warning restore CS0618 // Тип или член устарел
 #pragma warning disable CS0618 // Тип или член устарел
-                titleBlockTypeDictInversed.Add(titleBlockType.Id.IntegerValue, name);
+
+                
 #pragma warning restore CS0618 // Тип или член устарел
                 comboBox10.Items.Add(name);
             }

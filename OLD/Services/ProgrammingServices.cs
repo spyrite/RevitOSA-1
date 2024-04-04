@@ -211,6 +211,22 @@ namespace RevitOSA.ProgrammingServices
                 }
             }*/
 
+            Element elem = inputData.Doc.GetElement(inputData.SelectedElemId);
+            if (elem is RebarContainer)
+            {
+                RebarContainer container = elem as RebarContainer;
+
+                using (Transaction tx = new Transaction(inputData.Doc))
+                {
+                    tx.Start("test");
+
+                    container.PresentItemsAsSubelements = false;
+
+                    tx.Commit();
+                }
+
+            }
+
 
             return Result.Succeeded;
         }

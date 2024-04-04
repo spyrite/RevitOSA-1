@@ -3,15 +3,15 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.3.32825.248
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FirstProektExecution", "FirstProektExecution\FirstProektExecution.csproj", "{286492EA-4616-4C68-8D63-9EC65375F40F}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "FirstProektExecution", "FirstProektExecution\FirstProektExecution.csproj", "{286492EA-4616-4C68-8D63-9EC65375F40F}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FirstProektWPF", "FirstProektWPF\FirstProektWPF.csproj", "{725FDFB8-99FD-4920-A788-A33AF95E3C32}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "FirstProektWPF", "FirstProektWPF\FirstProektWPF.csproj", "{725FDFB8-99FD-4920-A788-A33AF95E3C32}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Core", "Core\Core.csproj", "{56941AD4-2D11-4843-87C7-BE9080181C51}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Core", "Core\Core.csproj", "{56941AD4-2D11-4843-87C7-BE9080181C51}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OlimpExecution", "OlimpExecution\OlimpExecution.csproj", "{2F9EA162-A9BC-41EE-83D0-012B54E85CB9}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OlimpExecution", "OlimpExecution\OlimpExecution.csproj", "{2F9EA162-A9BC-41EE-83D0-012B54E85CB9}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OlimpWPF", "OlimpWPF\OlimpWPF.csproj", "{D32A17D1-F45F-4421-8E21-C92796F9DD9D}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "OlimpWPF", "OlimpWPF\OlimpWPF.csproj", "{D32A17D1-F45F-4421-8E21-C92796F9DD9D}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Initialize", "Initialize\Initialize.csproj", "{5B635D9A-467B-47CC-BD44-BB7E6CD9B517}"
 EndProject

@@ -1061,7 +1061,7 @@ namespace RevitOSA.FunctionalBase.Reinforcement
         }
         public static void SetCopyHostParameters(DirectShape copyHost, Element sourceHost)
         {
-            if (sourceHost.get_Parameter(BuiltInParameter.ALL_MODEL_MARK).HasValue)
+            if (!sourceHost.get_Parameter(BuiltInParameter.ALL_MODEL_MARK).HasValue)
                 copyHost.get_Parameter(BuiltInParameter.ALL_MODEL_MARK).Set(sourceHost.get_Parameter(BuiltInParameter.ALL_MODEL_MARK).AsString());
             if (sourceHost.get_Parameter(Guid.Parse(p_Identity_Zone)) != null && copyHost.get_Parameter(Guid.Parse(p_Identity_Zone)) != null)
                 copyHost.get_Parameter(Guid.Parse(p_Identity_Zone)).Set(sourceHost.get_Parameter(Guid.Parse(p_Identity_Zone)).AsString());

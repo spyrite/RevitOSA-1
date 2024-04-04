@@ -115,11 +115,47 @@ namespace RevitOSA.Resources {
         }
         
         /// <summary>
+        ///   Ищет локализованную строку, похожую на каркаса обвязочной балки;каркасов обвязочных балкок;Каркас обвязочной балки;Каркасы обвязочных балкок.
+        /// </summary>
+        internal static string Коб {
+            get {
+                return ResourceManager.GetString("Коб", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на каркаса поддерживающего;каркасов поддерживающих;Каркас поддерживающий;Каркасы поддерживающие.
+        /// </summary>
+        internal static string Кп {
+            get {
+                return ResourceManager.GetString("Кп", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на каркаса пространственного балочного;каркасов пространственных балочных;Каркас пространственный балочный;Каркасы пространственные балочные.
+        /// </summary>
+        internal static string КпБ {
+            get {
+                return ResourceManager.GetString("КпБ", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Ищет локализованную строку, похожую на каркаса лестничного поддерживающего;каркасов лестничных поддерживающих;Каркас лестничный поддерживающий;Каркасы лестничные поддерживающие.
         /// </summary>
-        internal static string Кпл {
+        internal static string КпЛ {
             get {
-                return ResourceManager.GetString("Кпл", resourceCulture);
+                return ResourceManager.GetString("КпЛ", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на каркаса поддерживающего ростверка ;каркасов поддерживающих ростверка;Каркас поддерживающий ростверка;Каркасы поддерживающие ростверка.
+        /// </summary>
+        internal static string КпР {
+            get {
+                return ResourceManager.GetString("КпР", resourceCulture);
             }
         }
         
@@ -133,20 +169,38 @@ namespace RevitOSA.Resources {
         }
         
         /// <summary>
-        ///   Ищет локализованную строку, похожую на каркаса лестничного;каркасов лестничных;Каркас лестничный;Каркасы лестничные.
+        ///   Ищет локализованную строку, похожую на каркаса балочного;каркасов балочных;Каркас балочный;Каркасы балочные.
         /// </summary>
-        internal static string Крл {
+        internal static string КрБ {
             get {
-                return ResourceManager.GetString("Крл", resourceCulture);
+                return ResourceManager.GetString("КрБ", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Ищет локализованную строку, похожую на каркаса поддерживающего;каркасов поддерживающих;Каркас поддерживающий;Каркасы поддерживающие.
+        ///   Ищет локализованную строку, похожую на каркас колонны;каркасов колонн;Каркас колонны;Каркасы колонн.
         /// </summary>
-        internal static string КрП {
+        internal static string КрК {
             get {
-                return ResourceManager.GetString("КрП", resourceCulture);
+                return ResourceManager.GetString("КрК", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на каркаса лестничного;каркасов лестничных;Каркас лестничный;Каркасы лестничные.
+        /// </summary>
+        internal static string КрЛ {
+            get {
+                return ResourceManager.GetString("КрЛ", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на каркаса ростверка;каркасов ростверка;Каркас ростверка;Каркасы ростверка.
+        /// </summary>
+        internal static string КрР {
+            get {
+                return ResourceManager.GetString("КрР", resourceCulture);
             }
         }
         

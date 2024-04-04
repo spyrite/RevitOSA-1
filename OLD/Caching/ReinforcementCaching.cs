@@ -607,7 +607,7 @@ namespace RevitOSA.Caching.ReinforcementCaching
             host.SetName(name);
             doc.Regenerate();
             RebarCoverAssistant.SetRebarCoversToHost(host, doc, 0);
-            if (Mark != null) host.get_Parameter(BuiltInParameter.ALL_MODEL_MARK).Set(Mark);
+            host.get_Parameter(BuiltInParameter.ALL_MODEL_MARK).Set(name);
             return host;
         }
         public double CalculateMass()
