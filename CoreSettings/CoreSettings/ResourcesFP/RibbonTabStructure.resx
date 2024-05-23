@@ -1,0 +1,394 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="AssembleRebarContainer_16x16" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Images\Icons\AssembleRebarContainer_16x16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="AssembleRebarContainer_32x32" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Images\Icons\AssembleRebarContainer_32x32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Button_AssembleContainer_Long" xml:space="preserve">
+    <value>Исходная арматура после сборки контейнера удаляется.</value>
+  </data>
+  <data name="Button_AssembleContainer_Name" xml:space="preserve">
+    <value>Собрать контейнер</value>
+  </data>
+  <data name="Button_AssembleContainer_Short" xml:space="preserve">
+    <value>Создает арматурный контейнер из выбранных арматурных стержней, либо из сборок, либо из арматуры внутри выбранных хостов</value>
+  </data>
+  <data name="Button_CICreationSettings_Long" xml:space="preserve">
+    <value />
+  </data>
+  <data name="Button_CICreationSettings_Name" xml:space="preserve">
+    <value>Свойства расстановки ЗД</value>
+  </data>
+  <data name="Button_CICreationSettings_Short" xml:space="preserve">
+    <value>Опции для расстановки закладных деталей, такие как: используемое семейство закладных деталей, рассматриваемые типы элементов АР, которые требуеют </value>
+  </data>
+  <data name="Button_ComposeRebarFromRebarSegments_Long" xml:space="preserve">
+    <value>Для выполнения команды требуется выбор по следующим правилам: выбранные арматурные стержни должны состоять из одного сегмента (прямые стержни), располагаться на одной и той же плоскости, иметь одинаковое распределение (правило компоновки, число, шаг). Созданный арматурный стержень наследует хост, а также значения параметров: Стадия, Рабочий набор, 1П_Зона. Исходные сегменты удаляются.</value>
+  </data>
+  <data name="Button_ComposeRebarFromRebarSegments_Name" xml:space="preserve">
+    <value>Собрать стержень из сегментов</value>
+  </data>
+  <data name="Button_ComposeRebarFromRebarSegments_Short" xml:space="preserve">
+    <value>Создаёт новый арматурный стержень из выбранных арматурных стержней, определяя выбранное как сегменты.</value>
+  </data>
+  <data name="Button_ContainerSettings_Long" xml:space="preserve">
+    <value />
+  </data>
+  <data name="Button_ContainerSettings_Name" xml:space="preserve">
+    <value>Настройки для контейнеров</value>
+  </data>
+  <data name="Button_ContainerSettings_Short" xml:space="preserve">
+    <value>Настройки для иструментов создания, редактирования арматурных контейнеров</value>
+  </data>
+  <data name="Button_ContainerToAssembly_Long" xml:space="preserve">
+    <value />
+  </data>
+  <data name="Button_ContainerToAssembly_Name" xml:space="preserve">
+    <value>Контейнер в сборку</value>
+  </data>
+  <data name="Button_ContainerToAssembly_Short" xml:space="preserve">
+    <value>Переводит контейнер в сборку. При этом создаёт новый хост и сохраняет исходный арматурный контейнер.</value>
+  </data>
+  <data name="Button_CopyReinforcement_Long" xml:space="preserve">
+    <value>Для выполненения данной команды требуется выбор нескольких железобетонных элементов (например, стены, плиты или колонны), один из которых содержит армирование, а другие, в свою очередь, не содержат. Следует также обращать внимание на наличие закладных деталей. Могут быть скопированы лишние закладные детали.</value>
+  </data>
+  <data name="Button_CopyReinforcement_Name" xml:space="preserve">
+    <value>Копировать армирование</value>
+  </data>
+  <data name="Button_CopyReinforcement_Short" xml:space="preserve">
+    <value>Копирует армирование, включая отдельные стержни, сборки из арматурных стержней, арматурные контейнеры и армирование по площади; а также закладные детали. Копирование осуществляется между хостами</value>
+  </data>
+  <data name="Button_DecomposeRebarToRebarSegments_Long" xml:space="preserve">
+    <value>Созданные арматурные стержни наследуют хост, правило компоновки исходного стержня, а также значения параметров: Стадия, Рабочий набор, 1П_Зона. Исходный стержень удаляется.</value>
+  </data>
+  <data name="Button_DecomposeRebarToRebarSegments_Name" xml:space="preserve">
+    <value>Разложить стержень на сегменты</value>
+  </data>
+  <data name="Button_DecomposeRebarToRebarSegments_Short" xml:space="preserve">
+    <value>Создаёт новые арматурные стержни как части (сегменты) выбранных арматурных стержней</value>
+  </data>
+  <data name="Button_DeleteReinforcement_Long" xml:space="preserve">
+    <value>Выделенное армирование включает в себя элементы из категории 'Несущая арматура' (отдельные стержни, контейнеры) и армирование по площади</value>
+  </data>
+  <data name="Button_DeleteReinforcement_Name" xml:space="preserve">
+    <value>Удалить армирование</value>
+  </data>
+  <data name="Button_DeleteReinforcement_Short" xml:space="preserve">
+    <value>Выделяет армирование по отношению к выбранному элементу</value>
+  </data>
+  <data name="Button_DisassembleContainer_Long" xml:space="preserve">
+    <value>Исходный арматурный контейнер удаляется.</value>
+  </data>
+  <data name="Button_DisassembleContainer_Name" xml:space="preserve">
+    <value>Разобрать контейнер</value>
+  </data>
+  <data name="Button_DisassembleContainer_Short" xml:space="preserve">
+    <value>Разбирает выбранные контейнеры на отдельные арматурные стержни</value>
+  </data>
+  <data name="Button_MoveReinforcement_Long" xml:space="preserve">
+    <value>Для выполненения данной команды требуется выбор нескольких железобетонных элементов (например, стены, плиты или колонны), один из которых содержит армирование, а другие, в свою очередь, не содержат. Следует также обращать внимание на наличие закладных деталей, которые тоже могут быть перемещены.</value>
+  </data>
+  <data name="Button_MoveReinforcement_Name" xml:space="preserve">
+    <value>Переместить армирование</value>
+  </data>
+  <data name="Button_MoveReinforcement_Short" xml:space="preserve">
+    <value>Перемещает армирование, включая отдельные стержни, сборки из арматурных стержней, арматурные контейнеры и армирование по площади; а также закладные детали. Перемещение осуществляется между хостами</value>
+  </data>
+  <data name="Button_OverrideHostGraphics_Long" xml:space="preserve">
+    <value>Окно пользовательских настроек находится в стадии разработки</value>
+  </data>
+  <data name="Button_OverrideHostGraphics_Name" xml:space="preserve">
+    <value>Переопределение графики армированных хостов</value>
+  </data>
+  <data name="Button_OverrideHostGraphics_Short" xml:space="preserve">
+    <value>Переопределяет графику отображения хоста (при наличии арматуры внутри) на активном виде в соответствии с пользовательскими настройками</value>
+  </data>
+  <data name="Button_PerformCICreation_Long" xml:space="preserve">
+    <value>Для работы команды требуется связанная модель АР, а также преднастройки в окне свойств "расстновки закладных деталей" (кнопка на развороте данной панели)</value>
+  </data>
+  <data name="Button_PerformCICreation_Name" xml:space="preserve">
+    <value>Расстановка ЗД</value>
+  </data>
+  <data name="Button_PerformCICreation_Short" xml:space="preserve">
+    <value>Расставляет закладные детали по отношению к выбранным монолитным конструкциям</value>
+  </data>
+  <data name="Button_PerformReinforcement_Long" xml:space="preserve">
+    <value>Выбранные элементы должны поддерживать размещение арматурных стержней из категории 'Несущая арматура'</value>
+  </data>
+  <data name="Button_PerformReinforcement_Name" xml:space="preserve">
+    <value>Армировать</value>
+  </data>
+  <data name="Button_PerformReinforcement_Short" xml:space="preserve">
+    <value>Армирует выбранные железобетонные элементы. Поддерживается армирование стен и колонн</value>
+  </data>
+  <data name="Button_RebarCoversToZero_Long" xml:space="preserve">
+    <value />
+  </data>
+  <data name="Button_RebarCoversToZero_Name" xml:space="preserve">
+    <value>Обнуление защитного слоя</value>
+  </data>
+  <data name="Button_RebarCoversToZero_Short" xml:space="preserve">
+    <value>Присваивает выбранным хостам тип защитного слоя с нулевым значением толщины защитного слоя </value>
+  </data>
+  <data name="Button_ReinforcementSettings_Long" xml:space="preserve">
+    <value />
+  </data>
+  <data name="Button_ReinforcementSettings_Name" xml:space="preserve">
+    <value>Свойства армирования</value>
+  </data>
+  <data name="Button_ReinforcementSettings_Short" xml:space="preserve">
+    <value>Настройки параметров армирования, используемые "по умолчанию" (если иное не задано напрямую в параметрах-вводных ("1Пп_Арм_...") для целевых бетонных элементов.</value>
+  </data>
+  <data name="Button_ReinforcementTransferSettings_Long" xml:space="preserve">
+    <value />
+  </data>
+  <data name="Button_ReinforcementTransferSettings_Name" xml:space="preserve">
+    <value>Настройки трансфера армирования</value>
+  </data>
+  <data name="Button_ReinforcementTransferSettings_Short" xml:space="preserve">
+    <value>Опции для копирования или переноса армирования</value>
+  </data>
+  <data name="Button_SelectHosts_Long" xml:space="preserve">
+    <value>Выделяет хосты по отношению к выбранному элементу армирования из категории "Несущая арматура"</value>
+  </data>
+  <data name="Button_SelectHosts_Name" xml:space="preserve">
+    <value>Выделить хосты</value>
+  </data>
+  <data name="Button_SelectHosts_Short" xml:space="preserve">
+    <value />
+  </data>
+  <data name="Button_SelectRebars_Long" xml:space="preserve">
+    <value>Выделенное армирование включает в себя элементы из категории 'Несущая арматура' (отдельные стержни, контейнеры) и армирование по площади"</value>
+  </data>
+  <data name="Button_SelectRebars_Name" xml:space="preserve">
+    <value>Выделить армирование</value>
+  </data>
+  <data name="Button_SelectRebars_Short" xml:space="preserve">
+    <value>Выделяет армирование по отношению к выбранному элементу</value>
+  </data>
+  <data name="Button_UpdateContainerHost_Long" xml:space="preserve">
+    <value>Рассматриваются в качестве хостов только элементы, поддерживающие расположение арматуры, а также выполненные из материла, название которого начинается на 'Бетон'.</value>
+  </data>
+  <data name="Button_UpdateContainerHost_Name" xml:space="preserve">
+    <value>Обновить хост</value>
+  </data>
+  <data name="Button_UpdateContainerHost_Short" xml:space="preserve">
+    <value>Обновляет хост арматурного контейнера в соответствии с текущим расположением</value>
+  </data>
+  <data name="CopyReinforcement_16x16" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Images\Icons\CopyReinforcement_16x16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="CopyReinforcement_32x32" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Images\Icons\CopyReinforcement_32x32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="DeleteReinforcement_16x16" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Images\Icons\DeleteReinforcement_16x16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="DeleteReinforcement_32x32" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Images\Icons\DeleteReinforcement_32x32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="DisassembleRebarContainer_16x16" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Images\Icons\DisassembleRebarContainer_16x16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="DisassembleRebarContainer_32x32" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Images\Icons\DisassembleRebarContainer_32x32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="PDButton_RebarOperations_Long" xml:space="preserve">
+    <value />
+  </data>
+  <data name="PDButton_RebarOperations_Name" xml:space="preserve">
+    <value>Операции со стержнями</value>
+  </data>
+  <data name="PDButton_RebarOperations_Short" xml:space="preserve">
+    <value>Набор команд для редактирования и модификаций существующих арматурных стержней</value>
+  </data>
+  <data name="PDButton_ReinforcementTransfer_Long" xml:space="preserve">
+    <value />
+  </data>
+  <data name="PDButton_ReinforcementTransfer_Name" xml:space="preserve">
+    <value>Трансфер армирования</value>
+  </data>
+  <data name="PDButton_ReinforcementTransfer_Short" xml:space="preserve">
+    <value>Набор команд для копирования или переноса армирования между хостами</value>
+  </data>
+  <data name="PDButton_SelectReinforcement_Long" xml:space="preserve">
+    <value />
+  </data>
+  <data name="PDButton_SelectReinforcement_Name" xml:space="preserve">
+    <value>Выбрать</value>
+  </data>
+  <data name="PDButton_SelectReinforcement_Short" xml:space="preserve">
+    <value>Набор команд для выделения армирования или армируемых элементов</value>
+  </data>
+  <data name="PerformReinforcement_16x16" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Images\Icons\PerformReinforcement_16x16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="PerformReinforcement_32x32" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Images\Icons\PerformReinforcement_32x32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="ReinforcementTransferSettings_16x16" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Images\Icons\ReinforcementTransferSettings_16x16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="ReinforcementTransferSettings_32x32" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Images\Icons\ReinforcementTransferSettings_32x32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="ReinforcementTranslation_16x16" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Images\Icons\ReinforcementTranslation_16x16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="ReinforcementTranslation_32x32" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Images\Icons\ReinforcementTranslation_32x32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="RibbonPanel_Tab1_Name" xml:space="preserve">
+    <value>Контейнеры</value>
+  </data>
+  <data name="RibbonPanel_Tab2_Name" xml:space="preserve">
+    <value>Закладные детали</value>
+  </data>
+  <data name="RibbonPanel_Tab3_Name" xml:space="preserve">
+    <value>Армирование</value>
+  </data>
+  <data name="SelectHosts_16x16" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Images\Icons\SelectHosts_16x16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="SelectHosts_32x32" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Images\Icons\SelectHosts_32x32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="SelectRebars_16x16" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Images\Icons\SelectRebars_16x16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="SelectRebars_32x32" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Images\Icons\SelectRebars_32x32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="SelectReinforcement_16x16" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Images\Icons\SelectReinforcement_16x16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="SelectReinforcement_32x32" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Images\Icons\SelectReinforcement_32x32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UpdateRCHost_16x16" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Images\Icons\UpdateRCHost_16x16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="UpdateRCHost_32x32" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Images\Icons\UpdateRCHost_32x32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+</root>

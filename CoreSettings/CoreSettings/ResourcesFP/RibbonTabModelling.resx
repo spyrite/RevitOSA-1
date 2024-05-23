@@ -1,0 +1,463 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Button_AdaptFamilySettings_Long" xml:space="preserve">
+    <value />
+  </data>
+  <data name="Button_AdaptFamilySettings_Name" xml:space="preserve">
+    <value>Настройки адаптации семейств</value>
+  </data>
+  <data name="Button_AdaptFamilySettings_Short" xml:space="preserve">
+    <value>Открывает диалоговое окно с пользовательскими настройками адаптации семейств</value>
+  </data>
+  <data name="Button_AdaptFamily_Long" xml:space="preserve">
+    <value>Очищает семейство от посторонних общих параметров. Переименовывает общие параметры с идентичными GUID в соответствии со стандартами 1П. Удаляет материалы. Удаляет излишние стили и типы линий.</value>
+  </data>
+  <data name="Button_AdaptFamily_Name" xml:space="preserve">
+    <value>Адаптировать семейство</value>
+  </data>
+  <data name="Button_AdaptFamily_Short" xml:space="preserve">
+    <value>Выполняет ряд процедур по очистке и адаптации активного семейства к шаблонам 1П</value>
+  </data>
+  <data name="Button_AdaptProject_Long" xml:space="preserve">
+    <value>Заранее подгружает определения для общих параметров в соответствии со стандартами 1П</value>
+  </data>
+  <data name="Button_AdaptProject_Name" xml:space="preserve">
+    <value>Адаптировать проект</value>
+  </data>
+  <data name="Button_AdaptProject_Short" xml:space="preserve">
+    <value>Выполняет ряд процедур по очистке и адаптации активного файла проекта к шаблонам 1П</value>
+  </data>
+  <data name="Button_CutElementByVoids_Long" xml:space="preserve">
+    <value>Команда работает с экземлярами загруженных семейств, которые располагаются на гранях выбранных элементов. Данные семейства должны содержать "свободную" полую геометрию, которая не вырезает компоненты _внутри_ данного семейства.</value>
+  </data>
+  <data name="Button_CutElementByVoids_Name" xml:space="preserve">
+    <value>Вырезать полостями</value>
+  </data>
+  <data name="Button_CutElementByVoids_Short" xml:space="preserve">
+    <value>Вырезает геометрию выбранных элементов полостями загружаемых семейств. В разработке. Работает пока только с закладными деталями</value>
+  </data>
+  <data name="Button_DeleteDuplicates_Long" xml:space="preserve">
+    <value>Поиск дубликатов осуществляется по предупреждениям Revit на АКТИВНОМ виде. Удаляется более 'младшие' элементы, которые имеют численно бОльшее значение ID</value>
+  </data>
+  <data name="Button_DeleteDuplicates_Name" xml:space="preserve">
+    <value>Удалить дубликаты</value>
+  </data>
+  <data name="Button_DeleteDuplicates_Short" xml:space="preserve">
+    <value>Очистка активного документа от дубликатов. Работает пока только с категорией 'Несущая арматуры'</value>
+  </data>
+  <data name="Button_ElementParametersAssign_Long" xml:space="preserve">
+    <value>Возможно заполнить параметр 1П_Номер этажа значением "по умолчанию", которое задаётся в диалоговом окне "Настройки помощника по заполнению параметров"</value>
+  </data>
+  <data name="Button_ElementParametersAssign_Name" xml:space="preserve">
+    <value>Заполнение 1Пп_Номер этажа</value>
+  </data>
+  <data name="Button_ElementParametersAssign_Short" xml:space="preserve">
+    <value>Заполняет параметр 1П_Номер этажа для выбранных элементов или для всех элементов видимых на активном виде</value>
+  </data>
+  <data name="Button_ElementParametersAssistantSettings_Long" xml:space="preserve">
+    <value>Если значения по умолчанию отключены, информация будет считываться с выбранных хостов</value>
+  </data>
+  <data name="Button_ElementParametersAssistantSettings_Name" xml:space="preserve">
+    <value>Настройки помощника по параметрам</value>
+  </data>
+  <data name="Button_ElementParametersAssistantSettings_Short" xml:space="preserve">
+    <value>Определяет список заполняемых параметров и их значения по умолчанию (опционально)</value>
+  </data>
+  <data name="Button_ElementParametersLegacy_Long" xml:space="preserve">
+    <value>Значения заполняемых параметров определяются соответствуещей информацией выбранного хоста или значениями "по умолчанию", которые могут быть заданы в настройках</value>
+  </data>
+  <data name="Button_ElementParametersLegacy_Name" xml:space="preserve">
+    <value>Наследование параметров</value>
+  </data>
+  <data name="Button_ElementParametersLegacy_Short" xml:space="preserve">
+    <value>Команда заполняет заданные в настройках параметры для зависимых от хоста элементов, таких как арматура и закладные детали</value>
+  </data>
+  <data name="Button_ElementTransferSettings_Long" xml:space="preserve">
+    <value />
+  </data>
+  <data name="Button_ElementTransferSettings_Name" xml:space="preserve">
+    <value>Настройки трансфера элементов из связанных моделей</value>
+  </data>
+  <data name="Button_ElementTransferSettings_Short" xml:space="preserve">
+    <value>Пользовательские настройки для осуществления транфера (копирования) элементов из связанных моделей в текущую (активную) модель. Например: копирование отверстий из связанной модели АР в текущую модель КЖ</value>
+  </data>
+  <data name="Button_ExtractVoidsFromLink_Long" xml:space="preserve">
+    <value />
+  </data>
+  <data name="Button_ExtractVoidsFromLink_Name" xml:space="preserve">
+    <value>Извлечь полости из линка</value>
+  </data>
+  <data name="Button_ExtractVoidsFromLink_Short" xml:space="preserve">
+    <value>Извлекает из связанной модели для выбранного объекта (если это возможно) в активной модели: отвестрия и проёмы.</value>
+  </data>
+  <data name="Button_FamilyToAssembly_Long" xml:space="preserve">
+    <value />
+  </data>
+  <data name="Button_FamilyToAssembly_Name" xml:space="preserve">
+    <value>Семейство в сборку</value>
+  </data>
+  <data name="Button_FamilyToAssembly_Short" xml:space="preserve">
+    <value>Создаёт сборку из вложенных общих семейств (из "начинки") выбранных экземляров загружаемых семейств</value>
+  </data>
+  <data name="Button_GetTransferFilePath_Long" xml:space="preserve">
+    <value />
+  </data>
+  <data name="Button_GetTransferFilePath_Name" xml:space="preserve">
+    <value>Найти файл</value>
+  </data>
+  <data name="Button_GetTransferFilePath_Short" xml:space="preserve">
+    <value>Открывает диалоговое окно "Открыть" для поиска файла-источника или целевого файла</value>
+  </data>
+  <data name="Button_MassUnjoinGeometry_Long" xml:space="preserve">
+    <value />
+  </data>
+  <data name="Button_MassUnjoinGeometry_Name" xml:space="preserve">
+    <value>Массовое отсоединение элементов</value>
+  </data>
+  <data name="Button_MassUnjoinGeometry_Short" xml:space="preserve">
+    <value>Распространяет команду "Отсоединить элементы геометрии" на несколько выделенных элементов</value>
+  </data>
+  <data name="Button_ReplacingSystemOpeningsByFamilies_Long" xml:space="preserve">
+    <value>Применяется при копировании мониторингом стен с оконными и дверными проемами для дальнейшей разработке чертежей по перемычкам</value>
+  </data>
+  <data name="Button_ReplacingSystemOpeningsByFamilies_Name" xml:space="preserve">
+    <value>Замена системных проемов семействами</value>
+  </data>
+  <data name="Button_ReplacingSystemOpeningsByFamilies_Short" xml:space="preserve">
+    <value>Заменяет "системные" оконные, дверные проемы и отверстия экземлярами загружаемых семейств</value>
+  </data>
+  <data name="Button_SendToStructureDetailsRVTFile_Long" xml:space="preserve">
+    <value>Данная команда работает с арматурными контейнерами и с хостами, армированными _только_ арматурными контейнерами. Происходит копирование и вставка выбранных элементов через буфер обмена в указанный файл, где арматурные контейнеры "разбираются", и весь элемент оформляется как сборка. Вставка элемента выполняется по тому же месту, что и в исходном файле. Необходимы заполненные параметры "Марка" и "1П_Зона".</value>
+  </data>
+  <data name="Button_SendToStructureDetailsRVTFile_Name" xml:space="preserve">
+    <value>Отправить в КЖИ</value>
+  </data>
+  <data name="Button_SendToStructureDetailsRVTFile_Short" xml:space="preserve">
+    <value>Копирует выбранные элементы в буфер обмена и вставляет в указанный файл как изделие для раздела КЖИ.</value>
+  </data>
+  <data name="Button_SetElemPhase_Long" xml:space="preserve">
+    <value>Данная функция предназначена для распределения различных элементов модели по стадиям, когда стадии определены в соответствии с уровнями многоэтажного здания (поэтажно)</value>
+  </data>
+  <data name="Button_SetElemPhase_Name" xml:space="preserve">
+    <value>Определить стадию</value>
+  </data>
+  <data name="Button_SetElemPhase_Short" xml:space="preserve">
+    <value>Распределяет выбранные элементы по стадиям в соответствии с этажами (уровнями)</value>
+  </data>
+  <data name="Button_TestDrive_Long" xml:space="preserve">
+    <value>Служебный инструмент для разработчиков</value>
+  </data>
+  <data name="Button_TestDrive_Name" xml:space="preserve">
+    <value>Тест-драйв</value>
+  </data>
+  <data name="Button_TestDrive_Short" xml:space="preserve">
+    <value>Тестирование произвольного программного кода</value>
+  </data>
+  <data name="Button_TransferProjectStandards_Long" xml:space="preserve">
+    <value>В разработке. Копирует выборочно шаблоны видов и фильтры из выбранного файла. В качестве выбранного файла может быть любой открытый или связанный файл проекта, а также файл, выбранный через команду "Найти файл"</value>
+  </data>
+  <data name="Button_TransferProjectStandards_Name" xml:space="preserve">
+    <value>Копировать стандарты проекта 2</value>
+  </data>
+  <data name="Button_TransferProjectStandards_Short" xml:space="preserve">
+    <value>Расширенная версия стандартного инструмента "Копировать стандарты проекта".</value>
+  </data>
+  <data name="Button_UncutElementByVoids_Long" xml:space="preserve">
+    <value>Команда работает с экземлярами загруженных семейств, которые располагаются на гранях выбранных элементов</value>
+  </data>
+  <data name="Button_UncutElementByVoids_Name" xml:space="preserve">
+    <value>Отменить вырезание полостями</value>
+  </data>
+  <data name="Button_UncutElementByVoids_Short" xml:space="preserve">
+    <value>Отменяет вырезание выбранных элементов любыми полостями загружаемых семейств.</value>
+  </data>
+  <data name="Button_WorksetAssistant_Long" xml:space="preserve">
+    <value />
+  </data>
+  <data name="Button_WorksetAssistant_Name" xml:space="preserve">
+    <value>Типовые рабочие наборы</value>
+  </data>
+  <data name="Button_WorksetAssistant_Short" xml:space="preserve">
+    <value>Вызывает окно для создания типовых рабочих наборов</value>
+  </data>
+  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
+  <data name="CleaningOfRCTypes_16x16" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Images\Icons\CleaningOfRCTypes_16x16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="CleaningOfRCTypes_32x32" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Images\Icons\CleaningOfRCTypes_32x32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="ComboBox_Switch_Item1_Name" xml:space="preserve">
+    <value>Армирование</value>
+  </data>
+  <data name="ComboBox_Switch_Item2_Name" xml:space="preserve">
+    <value>Чертежи и спецификации</value>
+  </data>
+  <data name="ComboBox_Switch_Item3_Name" xml:space="preserve">
+    <value>Трансфер</value>
+  </data>
+  <data name="ComboBox_Switch_Item4_Name" xml:space="preserve">
+    <value>Управление моделью и параметрами</value>
+  </data>
+  <data name="ComboBox_Switch_Item5_Name" xml:space="preserve">
+    <value>Все функции</value>
+  </data>
+  <data name="DeleteDuplicates_16x16" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Images\Icons\DeleteDuplicates_16x16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="DeleteDuplicates_32x32" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Images\Icons\DeleteDuplicates_32x32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="ElementParameterAssistantSettings_16x16" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Images\Icons\ElementParameterAssistantSettings_16x16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="ElementParameterAssistantSettings_32x32" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Images\Icons\ElementParameterAssistantSettings_32x32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="ElementParameterAssistant_Mode1_16x16" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Images\Icons\ElementParameterAssistant_Mode1_16x16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="ElementParameterAssistant_Mode1_32x32" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Images\Icons\ElementParameterAssistant_Mode1_32x32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="ElementParameterAssistant_Mode2_16x16" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Images\Icons\ElementParameterAssistant_Mode2_16x16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="ElementParameterAssistant_Mode2_32x32" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Images\Icons\ElementParameterAssistant_Mode2_32x32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="ElementParameterLegacy_16x16" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Images\Icons\ElementParameterLegacy_16x16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="ElementParameterLegacy_32x32" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Images\Icons\ElementParameterLegacy_32x32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="FamilyToAssembly_Mode1_32x32" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Images\Icons\FamilyToAssembly_Mode1_32x32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="FamilyToAssembly_Mode2_32x32" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Images\Icons\FamilyToAssembly_Mode2_32x32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="GetTransferFilePath_16x16" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Images\Icons\GetTransferFilePath_16x16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="GetTransferFilePath_32x32" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Images\Icons\GetTransferFilePath_32x32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="RibbonPanel_Tab1_Name" xml:space="preserve">
+    <value>Управление</value>
+  </data>
+  <data name="RibbonPanel_Tab2_Name" xml:space="preserve">
+    <value>Моделирование</value>
+  </data>
+  <data name="RibbonPanel_Tab3_Name" xml:space="preserve">
+    <value>Трансфер</value>
+  </data>
+  <data name="RibbonPanel_Tab4_Name" xml:space="preserve">
+    <value>Очистка</value>
+  </data>
+  <data name="RibbonPanel_Tab5_Name" xml:space="preserve">
+    <value>Для разработчиков</value>
+  </data>
+  <data name="RibbonPanel_Tab6_Name" xml:space="preserve">
+    <value>Параметры</value>
+  </data>
+  <data name="RibbonPanel_Tab7_Name" xml:space="preserve">
+    <value>Рабочие наборы</value>
+  </data>
+  <data name="SButton_AdaptFamilyTools_Long" xml:space="preserve">
+    <value />
+  </data>
+  <data name="SButton_AdaptFamilyTools_Name" xml:space="preserve">
+    <value>Адаптация семейств</value>
+  </data>
+  <data name="SButton_AdaptFamilyTools_Short" xml:space="preserve">
+    <value>Инструменты для адаптации семейств под стандарты 1П</value>
+  </data>
+  <data name="SButton_CuttingOperations_Long" xml:space="preserve">
+    <value />
+  </data>
+  <data name="SButton_CuttingOperations_Name" xml:space="preserve">
+    <value>Вырезание</value>
+  </data>
+  <data name="SButton_CuttingOperations_Short" xml:space="preserve">
+    <value>Набор команд для вырезания/отмены вырезания целевой геометрии полыми телами</value>
+  </data>
+  <data name="SendToStructureDetailsRVTFile_16x16" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Images\Icons\SendToStructureDetailsRVTFile_16x16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="SendToStructureDetailsRVTFile_32x32" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Images\Icons\SendToStructureDetailsRVTFile_32x32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="SetElemPhase_16х16" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Images\Icons\SetElemPhase_16х16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="SetElemPhase_32х32" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Images\Icons\SetElemPhase_32х32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="TestDrive_16x16" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Images\Icons\TestDrive_16x16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="TestDrive_32x32" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Images\Icons\TestDrive_32x32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="ToggleButton_ElementParametersAssistant_Mode1_Long" xml:space="preserve">
+    <value />
+  </data>
+  <data name="ToggleButton_ElementParametersAssistant_Mode1_Name" xml:space="preserve">
+    <value>Режим 1</value>
+  </data>
+  <data name="ToggleButton_ElementParametersAssistant_Mode1_Short" xml:space="preserve">
+    <value>В этом положении команда "Наследование параметров" будет вызывать диалоговое окно с настройками после каждого выбора хостов</value>
+  </data>
+  <data name="ToggleButton_ElementParametersAssistant_Mode2_Long" xml:space="preserve">
+    <value />
+  </data>
+  <data name="ToggleButton_ElementParametersAssistant_Mode2_Name" xml:space="preserve">
+    <value>Режим 2</value>
+  </data>
+  <data name="ToggleButton_ElementParametersAssistant_Mode2_Short" xml:space="preserve">
+    <value>В этом положении команда "Наследование параметров" будет использовать настройки, заданные пользователем в соответствующем диалоговом окне заранее</value>
+  </data>
+  <data name="ToggleButton_FamilyToAssembly_Mode1_Long" xml:space="preserve">
+    <value />
+  </data>
+  <data name="ToggleButton_FamilyToAssembly_Mode1_Name" xml:space="preserve">
+    <value>Только выбранное</value>
+  </data>
+  <data name="ToggleButton_FamilyToAssembly_Mode1_Short" xml:space="preserve">
+    <value>Собирает сборку только из выбранных элементов, включая субкомпоненты</value>
+  </data>
+  <data name="ToggleButton_FamilyToAssembly_Mode2_Long" xml:space="preserve">
+    <value />
+  </data>
+  <data name="ToggleButton_FamilyToAssembly_Mode2_Name" xml:space="preserve">
+    <value>С примыкающими</value>
+  </data>
+  <data name="ToggleButton_FamilyToAssembly_Mode2_Short" xml:space="preserve">
+    <value>Собирает сборку из выбранных элементов, включая субкомпоненты и примыкающие к выбранным элементам компоненты</value>
+  </data>
+  <data name="TransferProjectStandards_16x16" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Images\Icons\TransferProjectStandards_16x16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="TransferProjectStandards_32x32" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>Images\Icons\TransferProjectStandards_32x32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+</root>
