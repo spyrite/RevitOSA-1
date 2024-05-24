@@ -82,7 +82,7 @@
   <PropertyGroup Condition="!$(Configuration.Contains('Debug'))">
     <Optimize>true</Optimize>
     <OutputPath>bin\Release\$(RevitVersion)</OutputPath>
-    <DefineConstants>REVIT$(RevitVersion)</DefineConstants>
+    <DefineConstants>R$(RevitVersion)</DefineConstants>
     <NoWarn>MSB3052</NoWarn>
     <DebugType>None</DebugType>
   </PropertyGroup>
@@ -91,7 +91,7 @@
   <PropertyGroup Condition="$(Configuration.Contains('Debug'))">
     <DebugSymbols>true</DebugSymbols>
     <OutputPath>bin\Debug\</OutputPath>
-    <DefineConstants>DEBUG;TRACE;REVIT$(RevitVersion)</DefineConstants>
+    <DefineConstants>DEBUG;TRACE;R$(RevitVersion)</DefineConstants>
     <DebugType>Full</DebugType>
   </PropertyGroup>
 
@@ -145,6 +145,7 @@
         <PropertyChanged />
       </Weavers>
     </WeaverConfiguration>
+    <RootNamespace>RevitOSA.$(MSBuildProjectName.Replace(" ", "_"))</RootNamespace>
   </PropertyGroup>
 
   <ItemGroup>
