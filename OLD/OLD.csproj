@@ -602,6 +602,9 @@
 			if not exist "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\smirnov_da\2023" mkdir "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\smirnov_da\2023"
 			copy "$(ProjectDir)$(OutputPath)*.dll" "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\smirnov_da\2023"
 
+			if not exist "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\smirnov_pe\2023" mkdir "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\smirnov_pe\2023"
+			copy "$(ProjectDir)$(OutputPath)*.dll" "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\smirnov_pe\2023"
+
 			if not exist "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\terekhina_ev\2023" mkdir "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\terekhina_ev\2023"
 			copy "$(ProjectDir)$(OutputPath)*.dll" "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\terekhina_ev\2023"
 
@@ -631,6 +634,9 @@
 
 			if not exist "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\smirnov_da\2023" mkdir "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\smirnov_da\2023"
 			copy "$(ProjectDir)Manifests\RevitOSA_smirnov_da_2023.addin" "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\smirnov_da\2023"
+
+			if not exist "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\smirnov_pe\2023" mkdir "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\smirnov_pe\2023"
+			copy "$(ProjectDir)Manifests\RevitOSA_smirnov_pe_2023.addin" "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\smirnov_pe\2023"
 
 			if not exist "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\terekhina_ev\2023" mkdir "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\terekhina_ev\2023"
 			copy "$(ProjectDir)Manifests\RevitOSA_terekhina_ev_2023.addin" "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\terekhina_ev\2023"
@@ -673,6 +679,9 @@
 			if not exist "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\smirnov_da\2024" mkdir "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\smirnov_da\2024"
 			copy "$(ProjectDir)$(OutputPath)*.dll" "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\smirnov_da\2024"
 
+			if not exist "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\smirnov_pe\2024" mkdir "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\smirnov_pe\2024"
+			copy "$(ProjectDir)$(OutputPath)*.dll" "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\smirnov_pe\2024"
+
 			if not exist "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\terekhina_ev\2024" mkdir "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\terekhina_ev\2024"
 			copy "$(ProjectDir)$(OutputPath)*.dll" "\\srv0.1pp.lan\RevitAddins\RevitOSA\users\terekhina_ev\2024"
 
@@ -703,6 +712,9 @@
 
 			if not exist "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\smirnov_da\2024" mkdir "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\smirnov_da\2024"
 			copy "$(ProjectDir)Manifests\RevitOSA_smirnov_da_2024.addin" "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\smirnov_da\2024"
+
+			if not exist "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\smirnov_pe\2024" mkdir "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\smirnov_pe\2024"
+			copy "$(ProjectDir)Manifests\RevitOSA_smirnov_pe_2024.addin" "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\smirnov_pe\2024"
 
 			if not exist "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\terekhina_ev\2024" mkdir "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\terekhina_ev\2024"
 			copy "$(ProjectDir)Manifests\RevitOSA_terekhina_ev_2024.addin" "\\srv0.1pp.lan\public\Разное\REVIT PLUGINS\RevitOSA\users\terekhina_ev\2024"

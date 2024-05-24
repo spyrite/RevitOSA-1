@@ -770,8 +770,14 @@ namespace RevitOSA.FunctionalBase.Tools
             {
                 Parameter materialParameter3 = null;
                 if ((elem as FamilyInstance).Symbol.GetParameters("1П_Материал").Count > 0) materialParameter3 = (elem as FamilyInstance).Symbol.GetParameters("1П_Материал")[0];
+                if (materialParameter3 == null && (elem as FamilyInstance).Symbol.GetParameters("Материал").Count > 0)
+                    materialParameter3 = (elem as FamilyInstance).Symbol.GetParameters("Материал")[0];
+
                 Parameter materialParameter4 = null;
                 if (elem.GetParameters("1П_Материал").Count > 0) materialParameter4 = elem.GetParameters("1П_Материал")[0];
+                if (materialParameter4 == null && elem.GetParameters("Материал").Count > 0)
+                    materialParameter4 = elem.GetParameters("Материал")[0];
+
                 List<Parameter> materialParameters = new List<Parameter>()
                     {
                         (elem as FamilyInstance).Symbol.get_Parameter(BuiltInParameter.STRUCTURAL_MATERIAL_PARAM),
@@ -2629,6 +2635,7 @@ namespace RevitOSA.FunctionalBase.Tools
             foreach (Element elem in concrete)
             {
                 List<Solid> elemSolids = (from geom in elem.get_Geometry(opt) where geom is Solid && (geom as Solid).Volume > 0 select geom as Solid).ToList();
+                if (elemSolids.Count == 0) elemSolids.Add(GeometryTools.GetSolid(elem, false));
                 foreach (Solid elemSolid in elemSolids)
                 {
                     Solid solid = elemSolid;
@@ -3226,7 +3233,8 @@ namespace RevitOSA.FunctionalBase.Tools
 
                 if (otherParameters.ContainsKey(p_Dims_Elevation) && elem.get_Parameter(Guid.Parse(p_Dims_Elevation)) != null)
                 {
-                    Parameter par1 = elem.get_Parameter(BuiltInParameter.INSTANCE_SILL_HEIGHT_PARAM);
+                    Parameter par1 = elem.get_Parameter(BuiltInParameter.INSTANCE_SILL_HEIGHT_PARAM) 
+                        ?? elem.get_Parameter(BuiltInParameter.GROUP_OFFSET_FROM_LEVEL);
                     if (par1 != null)
                     {
                         double elev = LevelElevationMM(level)/304.8 + par1.AsDouble();

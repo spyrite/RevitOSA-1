@@ -1409,7 +1409,7 @@ namespace RevitOSA.Caching.ElementCaching
                             double currentLsupportRight = availableLintelData.L - (lintelElementData.LsupportLeft + VoidCache.Geom.Dims.B);
                             if (Math.Round(availableLintelData.H * 304.8) == Math.Round(lintelElementData.H * 304.8)
                                 && Math.Round(currentLsupportRight * 304.8) >= Math.Round(availableLintelData.LsupportMin * 304.8)
-                                && Math.Round(currentLsupportRight) < Math.Round(lintelElementData.LsupportRight))
+                                && Math.Round(currentLsupportRight * 304.8) < Math.Round(lintelElementData.LsupportRight) * 304.8)
                             {
                                 lintelElementData.L = availableLintelData.L;
                                 lintelElementData.TypeName = availableLintelData.TypeName;
@@ -1421,8 +1421,8 @@ namespace RevitOSA.Caching.ElementCaching
                         case LintelBoardering.Right:
                             double currentLsupportLeft = availableLintelData.L - (lintelElementData.LsupportRight + VoidCache.Geom.Dims.B);
                             if (Math.Round(availableLintelData.H * 304.8) == Math.Round(lintelElementData.H * 304.8)
-                                && Math.Round(currentLsupportLeft) >= Math.Round(availableLintelData.LsupportMin * 304.8)
-                                && Math.Round(currentLsupportLeft) < Math.Round(lintelElementData.LsupportLeft * 304.8))
+                                && Math.Round(currentLsupportLeft * 304.8) >= Math.Round(availableLintelData.LsupportMin * 304.8)
+                                && Math.Round(currentLsupportLeft * 304.8) < Math.Round(lintelElementData.LsupportLeft * 304.8))
                             {
                                 lintelElementData.L = availableLintelData.L;
                                 lintelElementData.TypeName = availableLintelData.TypeName;

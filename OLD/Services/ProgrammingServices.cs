@@ -42,6 +42,7 @@ namespace RevitOSA.ProgrammingServices
             Plane plane = Plane.CreateByNormalAndOrigin(yVec, p0);
             SketchPlane sketchPlane = SketchPlane.Create(doc, plane);
             doc.Create.NewModelCurve(line, sketchPlane);
+            //234
         }
     }
 
