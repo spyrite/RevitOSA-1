@@ -10,7 +10,7 @@ using RevitOSA.Forms.PrivateSettings;
 using RevitOSA.FunctionalBase.Reinforcement;
 using RevitOSA.FunctionalBase.Tools;
 using RevitOSA.Resources;
-using RevitOSA.Responding;
+using RevitOSA.CoreResponding;
 using RevitOSA.FunctionalBase.Docs;
 using System;
 using System.Collections.Generic;

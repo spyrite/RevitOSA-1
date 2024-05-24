@@ -1,0 +1,321 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AC_AIs" xml:space="preserve">
+    <value>АС_Сборки</value>
+  </data>
+  <data name="AC_Lintels" xml:space="preserve">
+    <value>АС_Перемычки</value>
+  </data>
+  <data name="AC_Reinf" xml:space="preserve">
+    <value>АС_Армирование</value>
+  </data>
+  <data name="AC_Steel_Connetions" xml:space="preserve">
+    <value>АС_Металл_Крепления</value>
+  </data>
+  <data name="AC_Steel_Framing" xml:space="preserve">
+    <value>АС_Металл_Обрамление</value>
+  </data>
+  <data name="AC_WallsAndPatitions" xml:space="preserve">
+    <value>АС_Стены и перегородки</value>
+  </data>
+  <data name="AR_FloorsAndRoof_Decor" xml:space="preserve">
+    <value>АР_Полы и кровля_Отделка</value>
+  </data>
+  <data name="AR_FloorsAndRoof_Elems" xml:space="preserve">
+    <value>АР_Полы и кровля_Элементы</value>
+  </data>
+  <data name="AR_Furniture" xml:space="preserve">
+    <value>АР_Мебель</value>
+  </data>
+  <data name="AR_IOS_Equipment" xml:space="preserve">
+    <value>АР_Инженерные системы_Оборудование</value>
+  </data>
+  <data name="AR_IOS_Tubes" xml:space="preserve">
+    <value>АР_Инженерные системы_Коммуникации</value>
+  </data>
+  <data name="AR_Railing" xml:space="preserve">
+    <value>АР_Ограждения</value>
+  </data>
+  <data name="AR_STR_Elevators" xml:space="preserve">
+    <value>АР_Конструктив_Лифты</value>
+  </data>
+  <data name="AR_STR_Foundation" xml:space="preserve">
+    <value>АР_Конструктив_Фундаменты</value>
+  </data>
+  <data name="AR_STR_Framing" xml:space="preserve">
+    <value>АР_Конструктив_Каркас</value>
+  </data>
+  <data name="AR_STR_Stairs" xml:space="preserve">
+    <value>АР_Конструктив_Лестницы</value>
+  </data>
+  <data name="AR_WallsAndColumns" xml:space="preserve">
+    <value>АР_Стены и колонны</value>
+  </data>
+  <data name="AR_WallsAndColumns_Channels" xml:space="preserve">
+    <value>АР_Стены и колонны_Вентканалы</value>
+  </data>
+  <data name="AR_WallsAndColumns_Curtains" xml:space="preserve">
+    <value>АР_Стены и колонны_Витражи</value>
+  </data>
+  <data name="AR_WallsAndColumns_Decor" xml:space="preserve">
+    <value>АР_Стены и колонны_Отделка</value>
+  </data>
+  <data name="AR_WallsAndColumns_Facades" xml:space="preserve">
+    <value>АР_Стены и колонны_Фасады</value>
+  </data>
+  <data name="Common_GridsAndLevels" xml:space="preserve">
+    <value>Общие_Оси и уровни</value>
+  </data>
+  <data name="Common_Layouts" xml:space="preserve">
+    <value>Общие_Подложки</value>
+  </data>
+  <data name="Common_Links_AC" xml:space="preserve">
+    <value>Общие_Связанные модели_АС</value>
+  </data>
+  <data name="Common_Links_AR" xml:space="preserve">
+    <value>Общие_Связанные модели_АР</value>
+  </data>
+  <data name="Common_Links_HVAC" xml:space="preserve">
+    <value>Общие_Связанные модели_ОВ</value>
+  </data>
+  <data name="Common_Links_RC" xml:space="preserve">
+    <value>Общие_Связанные модели_КЖ</value>
+  </data>
+  <data name="Common_Links_WS" xml:space="preserve">
+    <value>Общие_Связанные модели_ВК</value>
+  </data>
+  <data name="RC_Elevators_AIs" xml:space="preserve">
+    <value>КЖ_Лифты_Сборки</value>
+  </data>
+  <data name="RC_Elevators_Axises" xml:space="preserve">
+    <value>КЖ_Лифты_Оси</value>
+  </data>
+  <data name="RC_Elevators_CIs" xml:space="preserve">
+    <value>КЖ_Лифты_Закладные</value>
+  </data>
+  <data name="RC_Elevators_Concrete" xml:space="preserve">
+    <value>КЖ_Лифты_Бетон</value>
+  </data>
+  <data name="RC_Elevators_Reinf" xml:space="preserve">
+    <value>КЖ_Лифты_Армирование</value>
+  </data>
+  <data name="RC_Elevators_Steel" xml:space="preserve">
+    <value>КЖ_Лифты_Металл</value>
+  </data>
+  <data name="RC_Foundation_AIs" xml:space="preserve">
+    <value>КЖ_Фундаменты_Сборки</value>
+  </data>
+  <data name="RC_Foundation_Anchors" xml:space="preserve">
+    <value>КЖ_Фундаменты_Выпуски</value>
+  </data>
+  <data name="RC_Foundation_CIs" xml:space="preserve">
+    <value>КЖ_Фундаменты_Закладные</value>
+  </data>
+  <data name="RC_Foundation_Concrete" xml:space="preserve">
+    <value>КЖ_Фундаменты_Бетон</value>
+  </data>
+  <data name="RC_Foundation_CustomLines" xml:space="preserve">
+    <value>КЖ_Фундаменты_Дополнительные построения</value>
+  </data>
+  <data name="RC_Foundation_Piles" xml:space="preserve">
+    <value>КЖ_Фундаменты_Сваи</value>
+  </data>
+  <data name="RC_Foundation_Reinf" xml:space="preserve">
+    <value>КЖ_Фундаменты_Армирование</value>
+  </data>
+  <data name="RC_Pavement_Concrete" xml:space="preserve">
+    <value>КЖ_Отмостка_Бетон</value>
+  </data>
+  <data name="RC_Pavement_Reinf" xml:space="preserve">
+    <value>КЖ_Отмостка_Армирование</value>
+  </data>
+  <data name="RC_Pits_Concrete" xml:space="preserve">
+    <value>КЖ_Приямки_Бетон</value>
+  </data>
+  <data name="RC_Pits_Reinf" xml:space="preserve">
+    <value>КЖ_Приямки_Армирование</value>
+  </data>
+  <data name="RC_Pits_Steel" xml:space="preserve">
+    <value>КЖ_Приямки_Металл</value>
+  </data>
+  <data name="RC_SlabsAndBeams_AIs" xml:space="preserve">
+    <value>КЖ_Перекрытия и балки_Сборки</value>
+  </data>
+  <data name="RC_SlabsAndBeams_Anchors" xml:space="preserve">
+    <value>КЖ_Перекрытия и балки_Выпуски</value>
+  </data>
+  <data name="RC_SlabsAndBeams_CIs" xml:space="preserve">
+    <value>КЖ_Перекрытия и балки_Закладные</value>
+  </data>
+  <data name="RC_SlabsAndBeams_Concrete" xml:space="preserve">
+    <value>КЖ_Перекрытия и балки_Бетон</value>
+  </data>
+  <data name="RC_SlabsAndBeams_CustomLines" xml:space="preserve">
+    <value>КЖ_Перекрытия и балки_Дополнительные построения</value>
+  </data>
+  <data name="RC_SlabsAndBeams_Reinf" xml:space="preserve">
+    <value>КЖ_Перекрытия и балки_Армирование</value>
+  </data>
+  <data name="RC_Stairs_AIs" xml:space="preserve">
+    <value>КЖ_Лестницы_Сборки</value>
+  </data>
+  <data name="RC_Stairs_Anchors" xml:space="preserve">
+    <value>КЖ_Лестницы_Выпуски</value>
+  </data>
+  <data name="RC_Stairs_CIs" xml:space="preserve">
+    <value>КЖ_Лестницы_Закладные</value>
+  </data>
+  <data name="RC_Stairs_Concrete" xml:space="preserve">
+    <value>КЖ_Лестницы_Бетон</value>
+  </data>
+  <data name="RC_Stairs_Reinf" xml:space="preserve">
+    <value>КЖ_Лестницы_Армирование</value>
+  </data>
+  <data name="RC_Stairs_Steel" xml:space="preserve">
+    <value>КЖ_Лестницы_Металл</value>
+  </data>
+  <data name="RC_WallsAndColumns_AIs" xml:space="preserve">
+    <value>КЖ_Стены и колонны_Сборки</value>
+  </data>
+  <data name="RC_WallsAndColumns_Anchors" xml:space="preserve">
+    <value>КЖ_Стены и колонны_Выпуски</value>
+  </data>
+  <data name="RC_WallsAndColumns_CIs" xml:space="preserve">
+    <value>КЖ_Стены и колонны_Закладные</value>
+  </data>
+  <data name="RC_WallsAndColumns_Concrete" xml:space="preserve">
+    <value>КЖ_Стены и колонны_Бетон</value>
+  </data>
+  <data name="RC_WallsAndColumns_Reinf" xml:space="preserve">
+    <value>КЖ_Стены и колонны_Армирование</value>
+  </data>
+  <data name="WS_FireDefence" xml:space="preserve">
+    <value>ВК_Пожаротушение</value>
+  </data>
+  <data name="WS_Openings" xml:space="preserve">
+    <value>ВК_Отверстия</value>
+  </data>
+  <data name="WS_Sanitation" xml:space="preserve">
+    <value>ВК_Канализация</value>
+  </data>
+  <data name="WS_WaterSystem" xml:space="preserve">
+    <value>ВК_Водопровод</value>
+  </data>
+</root>

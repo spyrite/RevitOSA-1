@@ -9,7 +9,7 @@ using RevitOSA.Forms.PrivateSettings;
 using RevitOSA.FunctionalBase.Reinforcement;
 using RevitOSA.FunctionalBase.SteelDetails;
 using RevitOSA.FunctionalBase.Tools;
-using RevitOSA.Responding;
+using RevitOSA.CoreResponding;
 using System.CodeDom;
 using System.Collections.Generic;
 using System.Linq;
