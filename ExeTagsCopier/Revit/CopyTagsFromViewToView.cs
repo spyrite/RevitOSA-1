@@ -93,8 +93,13 @@ namespace RevitOSA.ExeTagsCopier
                         newTag.HasLeader = true;
                         newTag.LeaderEndCondition = LeaderEndCondition.Free;
                         newTag.TagHeadPosition = targetTagData.Cache.HeadPosition;
+#if R2024 || R2025
                         if (targetTagData.Cache.LeaderEnd != null) newTag.SetLeaderEnd(targetTagData.Ref, targetTagData.Cache.LeaderEnd);
                         if (targetTagData.Cache.LeaderElbow != null) newTag.SetLeaderElbow(targetTagData.Ref, targetTagData.Cache.LeaderElbow);
+#else
+                        if (targetTagData.Cache.LeaderEnd != null) newTag.LeaderEnd = targetTagData.Cache.LeaderEnd;
+                        if (targetTagData.Cache.LeaderElbow != null) newTag.LeaderElbow = targetTagData.Cache.LeaderElbow;
+#endif
                     }
                 }
 

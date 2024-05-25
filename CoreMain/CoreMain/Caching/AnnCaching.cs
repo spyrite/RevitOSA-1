@@ -38,14 +38,23 @@ namespace RevitOSA.CoreMain.Caching
             TagType = _doc.GetElement(tag.GetTypeId()) as FamilySymbol;
 
             GetTaggedElementXY();
+#if R2024 || R2025
             List<Reference> taggedRefs = tag.GetTaggedReferences().ToList();
+#else
+            Reference taggedRef = tag.GetTaggedReference();
+#endif
 
             HeadPosition = tag.TagHeadPosition;
             HasLeader = tag.HasLeader;
             if (HasLeader)
             {
+#if R2024 || R2025
                 if (tag.HasLeaderElbow(taggedRefs.First())) LeaderElbow = tag.GetLeaderElbow(taggedRefs.First());
                 if (tag.LeaderEndCondition == LeaderEndCondition.Free) LeaderEnd = tag.GetLeaderEnd(taggedRefs.First());
+#else
+                LeaderElbow = tag.LeaderElbow;
+                if (tag.LeaderEndCondition == LeaderEndCondition.Free) LeaderEnd = tag.LeaderEnd;
+#endif
                 InsertPoint = LeaderEnd;
             }
             else InsertPoint = HeadPosition;
@@ -55,8 +64,13 @@ namespace RevitOSA.CoreMain.Caching
 
         private void GetTaggedElementXY()
         {
+#if R2024 || R2025
             Element elem = (from id in Tag.GetTaggedLocalElementIds()
                                    select _doc.GetElement(id)).FirstOrDefault();
+#else
+            Element elem = Tag.GetTaggedLocalElement();
+#endif
+
             if (elem != null)
             {
                 switch (elem.GetType().Name)
@@ -66,11 +80,9 @@ namespace RevitOSA.CoreMain.Caching
                         XYZ origin = (group.Location as LocationPoint).Point;
                         RefXY = new UV(origin.X, origin.Y);
                         break;
-
                 }
             }
         }
-
     }
 
     public class GridCache
