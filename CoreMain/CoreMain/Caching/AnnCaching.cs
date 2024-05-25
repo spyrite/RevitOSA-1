@@ -18,6 +18,61 @@ namespace RevitOSA.CoreMain.Caching
     {
     }
 
+    public class IndependentTagCache
+    {
+        private readonly Document _doc;
+        public IndependentTag Tag { get; private set; }
+        public FamilySymbol TagType { get; private set; }
+        public UV RefXY { get; set; }
+        public XYZ HeadPosition { get; set; }
+        public bool HasLeader { get; set; }
+        public XYZ LeaderElbow { get; set; }
+        public XYZ LeaderEnd { get; set; }
+        public TagOrientation Orientation { get; set; }
+        public XYZ InsertPoint { get; set; }
+
+        public IndependentTagCache(IndependentTag tag) 
+        {
+            _doc = tag.Document;
+            Tag = tag;
+            TagType = _doc.GetElement(tag.GetTypeId()) as FamilySymbol;
+
+            GetTaggedElementXY();
+            List<Reference> taggedRefs = tag.GetTaggedReferences().ToList();
+
+            HeadPosition = tag.TagHeadPosition;
+            HasLeader = tag.HasLeader;
+            if (HasLeader)
+            {
+                if (tag.HasLeaderElbow(taggedRefs.First())) LeaderElbow = tag.GetLeaderElbow(taggedRefs.First());
+                if (tag.LeaderEndCondition == LeaderEndCondition.Free) LeaderEnd = tag.GetLeaderEnd(taggedRefs.First());
+                InsertPoint = LeaderEnd;
+            }
+            else InsertPoint = HeadPosition;
+
+            Orientation = tag.TagOrientation;
+        }
+
+        private void GetTaggedElementXY()
+        {
+            Element elem = (from id in Tag.GetTaggedLocalElementIds()
+                                   select _doc.GetElement(id)).FirstOrDefault();
+            if (elem != null)
+            {
+                switch (elem.GetType().Name)
+                {
+                    case "Group":
+                        Group group = elem as Group;
+                        XYZ origin = (group.Location as LocationPoint).Point;
+                        RefXY = new UV(origin.X, origin.Y);
+                        break;
+
+                }
+            }
+        }
+
+    }
+
     public class GridCache
     {
         private readonly Document doc;

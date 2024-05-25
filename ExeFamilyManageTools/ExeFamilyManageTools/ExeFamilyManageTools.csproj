@@ -154,6 +154,7 @@
       </Weavers>
     </WeaverConfiguration>
     <RootNamespace>RevitOSA.$(MSBuildProjectName.Replace(" ", "_"))</RootNamespace>
+    <UserSecretsId>ab11b0fa-8ac5-4a62-ac05-458a556551cd</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>

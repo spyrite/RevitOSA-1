@@ -55,6 +55,12 @@
         <TargetFramework>net8.0-windows</TargetFramework>
       </PropertyGroup>
     </When>
+	<When Condition="$(Configuration.Contains('2025'))">
+		<PropertyGroup>
+			<RevitVersion>2025</RevitVersion>
+			<TargetFramework>net8.0-windows</TargetFramework>
+		</PropertyGroup>
+	</When>
     <Otherwise>
       <PropertyGroup>
         <RevitVersion>2019</RevitVersion>
@@ -62,6 +68,24 @@
       </PropertyGroup>
     </Otherwise>
   </Choose>
+
+  <Choose>
+	<When Condition="$(Configuration.Contains('FP'))">
+		<PropertyGroup>
+			<Company>FP</Company>
+		</PropertyGroup>
+	</When>
+	<When Condition="$(Configuration.Contains('OLP'))">
+		<PropertyGroup>
+			<Company>OLP</Company>
+		</PropertyGroup>
+	</When>
+	<Otherwise>
+		<PropertyGroup>
+		    <Company>OLP</Company>
+		</PropertyGroup>
+	</Otherwise>
+  </Choose> 
 
   <!-- Net Core -->
   <PropertyGroup Condition="!$(TargetFramework.StartsWith('net4'))">
@@ -74,7 +98,7 @@
   <PropertyGroup Condition="!$(Configuration.Contains('Debug'))">
     <Optimize>true</Optimize>
     <OutputPath>bin\Release\$(RevitVersion)</OutputPath>
-    <DefineConstants>R$(RevitVersion)</DefineConstants>
+    <DefineConstants>R$(RevitVersion);COMPANY_$(Company)</DefineConstants>
     <NoWarn>MSB3052</NoWarn>
     <DebugType>None</DebugType>
   </PropertyGroup>
@@ -83,7 +107,7 @@
   <PropertyGroup Condition="$(Configuration.Contains('Debug'))">
     <DebugSymbols>true</DebugSymbols>
     <OutputPath>bin\Debug\</OutputPath>
-    <DefineConstants>DEBUG;TRACE;R$(RevitVersion)</DefineConstants>
+    <DefineConstants>DEBUG;TRACE;R$(RevitVersion);COMPANY_$(Company)</DefineConstants>
     <DebugType>Full</DebugType>
   </PropertyGroup>
 
@@ -123,6 +147,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="RestSharp" Version="111.0.0" />
     <PackageReference Include="ricaun.Revit.UI" Version="*" />
     <PackageReference Include="ricaun.Revit.Mvvm" Version="*" />
   </ItemGroup>

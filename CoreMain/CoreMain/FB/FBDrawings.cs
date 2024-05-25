@@ -1327,7 +1327,7 @@ namespace RevitOSA.CoreMain.FB
                         valueInst = Math.Round((doc.GetElement(parInst.AsElementId()) as Level).Elevation * 304.8);
                     else
                     {
-                        valueInst = Tools.ElementParametersAssistant.GetParameterValue(parInst, elem);
+                        valueInst = ElementParametersAssistant.GetParameterValue(parInst, elem);
                         if (valueInst is ElementId) valueInst = (valueInst as ElementId).Value;
                     }
 
@@ -1344,7 +1344,7 @@ namespace RevitOSA.CoreMain.FB
                 if (parSym != null)
                 {
 #if R2024 || R2025
-                    valueSym = Tools.ElementParametersAssistant.GetParameterValue(parSym, elem);
+                    valueSym = ElementParametersAssistant.GetParameterValue(parSym, elem);
                     if (valueSym is ElementId) valueSym = (valueSym as ElementId).Value;
 #else
                     valueSym = ElementParametersAssistant.GetParameterValue(parSym, elem);
