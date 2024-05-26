@@ -157,7 +157,7 @@ namespace RevitOSA.ExeViewTranformUtils
                             targetGrid.SetLeader(DatumEnds.End1, targetView, sourceGridData.Leaders.Last());
                         }
                     }
-                    catch (Exception ex) { continue; }
+                    catch (Exception) { continue; }
                 }
             }
 
