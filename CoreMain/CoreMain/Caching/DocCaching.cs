@@ -28,7 +28,7 @@ namespace RevitOSA.CoreMain.Caching
         public string SourceName;
         public Guid Guid;
         public string GuidAsString;
-#if R2024||R2025
+#if R2023 || R2024||R2025
         public ForgeTypeId GroupTypeId;
         public ForgeTypeId SpecTypeId;
 #else
@@ -137,7 +137,7 @@ namespace RevitOSA.CoreMain.Caching
                         Parameter = par,
                         SourceName = par.Definition.Name,
                         GuidAsString = par.GUID.ToString(),
-#if R2024||R2025
+#if R2023 || R2024||R2025
                         GroupTypeId = par.Definition.GetGroupTypeId(),
 #else
                         GroupTypeId = par.Definition.ParameterGroup,
