@@ -61,6 +61,15 @@ namespace RevitOSA.CoreSettings.ResourcesOLP {
         }
         
         /// <summary>
+        ///   Ищет локализованную строку, похожую на 8bd6f2e2-90e4-43c5-9f69-a3a4d4277238.
+        /// </summary>
+        public static string OLP_FamVersion {
+            get {
+                return ResourceManager.GetString("OLP_FamVersion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Ищет локализованную строку, похожую на .
         /// </summary>
         public static string p_Amount {

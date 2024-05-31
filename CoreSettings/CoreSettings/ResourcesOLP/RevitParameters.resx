@@ -117,6 +117,10 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="OLP_FamVersion" xml:space="preserve">
+    <value>8bd6f2e2-90e4-43c5-9f69-a3a4d4277238</value>
+    <comment>Версия семейства в ФМ</comment>
+  </data>
   <data name="pp_BClass" xml:space="preserve">
     <value />
     <comment>Вводные для армирования железобетонных элементов</comment>

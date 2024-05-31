@@ -1,4 +1,4 @@
-using Autodesk.Revit.Attributes;
+﻿using Autodesk.Revit.Attributes;
 using Autodesk.Revit.DB;
 using Autodesk.Revit.UI;
 using RevitOSA.CoreMain.Caching;
@@ -23,7 +23,7 @@ namespace RevitOSA.TestDrive
         {
             InputData inputData = new InputData(commandData);
 
-            string matName = "B30 W8 F150";
+            string matName = "55_ПВХ Ø50_ГОСТ 19034-82";
 
             List<string> matNames = (from mat in new FilteredElementCollector(inputData.Doc).OfClass(typeof(Material)).Cast<Material>()
                                      select mat.Name).ToList();
@@ -34,11 +34,12 @@ namespace RevitOSA.TestDrive
 
             if (material != null) 
             {
-                using (Transaction tx = new Transaction(inputData.Doc, "RevitOSA: �������� �������"))
+                using (Transaction tx = new Transaction(inputData.Doc, "RevitOSA: Тестовый процесс"))
                 {
                     tx.Start();
 
-                    material.get_Parameter(new Guid(p_Material_Name)).Set(matName.Split('_').Last().Replace(":", ""));
+                    //material.get_Parameter(new Guid(p_Material_Name)).Set(matName.Split('_').Last().Replace(":", ""));
+                    material.get_Parameter(new Guid(p_Material_Name)).Set("Трубка 305 ТВ-40, 50");
 
                     tx.Commit();
                 }
