@@ -290,7 +290,7 @@
     <comment>Размер. Отметка расположения</comment>
   </data>
   <data name="p_Dims_Height" xml:space="preserve">
-    <value />
+    <value>da753fe3-ecfa-465b-9a2c-02f55d0c2ff1</value>
     <comment>Размер. Высота</comment>
   </data>
   <data name="p_Dims_InRunningMeters" xml:space="preserve">
@@ -298,7 +298,7 @@
     <comment>Размер. В погонных метрах</comment>
   </data>
   <data name="p_Dims_Length" xml:space="preserve">
-    <value />
+    <value>748a2515-4cc9-4b74-9a69-339a8d65a212</value>
     <comment>Размер. Длина</comment>
   </data>
   <data name="p_Dims_Thickness" xml:space="preserve">
@@ -306,7 +306,7 @@
     <comment>Размер. Толщина</comment>
   </data>
   <data name="p_Dims_Width" xml:space="preserve">
-    <value />
+    <value>8f2e4f93-9472-4941-a65d-0ac468fd6a5d</value>
     <comment>Размер. Ширина</comment>
   </data>
   <data name="p_Identity_Building" xml:space="preserve">

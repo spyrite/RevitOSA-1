@@ -330,6 +330,7 @@ namespace RevitOSA.CoreMain.Caching
             else if (inst.Symbol.GetParameters("Высота балки").Count > 0) parH = inst.Symbol.GetParameters("Высота балки").First();
             else if (inst.Symbol.get_Parameter(BuiltInParameter.GENERIC_HEIGHT) != null) parH = inst.Symbol.get_Parameter(BuiltInParameter.GENERIC_HEIGHT);
             else if (inst.Symbol.get_Parameter(BuiltInParameter.FAMILY_ROUGH_HEIGHT_PARAM) != null) parH = inst.Symbol.get_Parameter(BuiltInParameter.FAMILY_ROUGH_HEIGHT_PARAM);
+            else if (inst.Symbol.get_Parameter(BuiltInParameter.STRUCTURAL_SECTION_COMMON_HEIGHT) != null) parH = inst.Symbol.get_Parameter(BuiltInParameter.STRUCTURAL_SECTION_COMMON_HEIGHT);
             else if (ElementParametersAssistant.IsParameterExistAndHasValue(inst.Symbol, "H")) parH = inst.Symbol.GetParameters("H").First();
             else if (ElementParametersAssistant.IsParameterExistAndHasValue(inst.Symbol, "hw")) parH = inst.Symbol.GetParameters("hw").First();
             else if (ElementParametersAssistant.IsParameterExistAndHasValue(inst, "Длина")) parH = inst.GetParameters("Длина").First();
@@ -343,6 +344,7 @@ namespace RevitOSA.CoreMain.Caching
             else if (inst.Symbol.GetParameters("Ширина балки").Count > 0) parB = inst.Symbol.GetParameters("Ширина балки").First();
             else if (inst.Symbol.get_Parameter(BuiltInParameter.DOOR_WIDTH) != null) parB = inst.Symbol.get_Parameter(BuiltInParameter.DOOR_WIDTH);
             else if (inst.Symbol.get_Parameter(BuiltInParameter.FAMILY_ROUGH_WIDTH_PARAM) != null) parB = inst.Symbol.get_Parameter(BuiltInParameter.FAMILY_ROUGH_WIDTH_PARAM);
+            else if (inst.Symbol.get_Parameter(BuiltInParameter.STRUCTURAL_SECTION_COMMON_WIDTH) != null) parH = inst.Symbol.get_Parameter(BuiltInParameter.STRUCTURAL_SECTION_COMMON_WIDTH);
             else if (ElementParametersAssistant.IsParameterExistAndHasValue(inst.Symbol, "Ширина марша")) parB = inst.Symbol.GetParameters("Ширина марша").First();
             else if (ElementParametersAssistant.IsParameterExistAndHasValue(inst, "Ширина")) parB = inst.GetParameters("Ширина").First();
             else if (ElementParametersAssistant.IsParameterExistAndHasValue(inst.Symbol, "b")) parB = inst.Symbol.GetParameters("b").First();
@@ -462,7 +464,7 @@ namespace RevitOSA.CoreMain.Caching
             };
             Dims = new ControlDimensions
             {
-                L = column.Symbol.get_Parameter(Guid.Parse(p_Dims_Length)).AsDouble(),
+                L = column.Symbol.get_Parameter(new Guid(p_Dims_Length)).AsDouble(),
                 T = parsHB.Last().AsDouble(),
                 H = (double)preCalculations[0],
                 OffsetBot = (double)preCalculations[1],

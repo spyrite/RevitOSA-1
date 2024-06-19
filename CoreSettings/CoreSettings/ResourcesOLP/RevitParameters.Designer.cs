@@ -97,7 +97,7 @@ namespace RevitOSA.CoreSettings.ResourcesOLP {
         }
         
         /// <summary>
-        ///   Ищет локализованную строку, похожую на .
+        ///   Ищет локализованную строку, похожую на da753fe3-ecfa-465b-9a2c-02f55d0c2ff1.
         /// </summary>
         public static string p_Dims_Height {
             get {
@@ -115,7 +115,7 @@ namespace RevitOSA.CoreSettings.ResourcesOLP {
         }
         
         /// <summary>
-        ///   Ищет локализованную строку, похожую на .
+        ///   Ищет локализованную строку, похожую на 748a2515-4cc9-4b74-9a69-339a8d65a212.
         /// </summary>
         public static string p_Dims_Length {
             get {
@@ -133,7 +133,7 @@ namespace RevitOSA.CoreSettings.ResourcesOLP {
         }
         
         /// <summary>
-        ///   Ищет локализованную строку, похожую на .
+        ///   Ищет локализованную строку, похожую на 8f2e4f93-9472-4941-a65d-0ac468fd6a5d.
         /// </summary>
         public static string p_Dims_Width {
             get {

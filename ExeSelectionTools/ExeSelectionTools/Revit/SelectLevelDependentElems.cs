@@ -11,23 +11,32 @@ using System.Threading.Tasks;
 
 namespace RevitOSA.ExeSelectionTools
 {
+
     [Transaction(TransactionMode.ReadOnly)]
     public class SelectLevelDependentElems : IExternalCommand
     {
+        private List<BuiltInParameter> _levelParametersIds = 
+            [
+            BuiltInParameter.WALL_BASE_CONSTRAINT,
+            BuiltInParameter.FAMILY_BASE_LEVEL_PARAM,
+            BuiltInParameter.LEVEL_PARAM,
+            BuiltInParameter.INSTANCE_REFERENCE_LEVEL_PARAM
+            ];
+
         public Result Execute(ExternalCommandData commandData, ref string message, ElementSet elements)
         {
             InputData inputData = new InputData(commandData);
 
-            if (inputData.SelectedElemId != null && inputData.Doc.GetElement(inputData.SelectedElemId) is Level)
+            List<ElementId> levelDependentIds = new List<ElementId>();
+            foreach (ElementId levelId in inputData.SelectedElemIds.FindAll(id => inputData.Doc.GetElement(id) is Level))
             {
                 List<Element> elems = new FilteredElementCollector(inputData.Doc, inputData.View.Id).WherePasses(StructureElementFilters.Union).ToElements().ToList();
-                ElementId selectedLevelId = inputData.SelectedElemId;
-                List<ElementId> levelDependentIds = (from elem in elems
-                                                     where IsElemBelongToLevel(elem, selectedLevelId)
-                                                     select elem.Id).ToList();
-
-                inputData.UISel.SetElementIds(levelDependentIds);
+                levelDependentIds.AddRange(from elem in elems
+                                           where IsElemBelongToLevel(elem, levelId)
+                                           select elem.Id);
             }
+
+            inputData.UISel.SetElementIds(levelDependentIds);
 
             return Result.Succeeded;
         }
@@ -36,9 +45,12 @@ namespace RevitOSA.ExeSelectionTools
         {
             bool condition = false;
 
-            if (elem.get_Parameter(BuiltInParameter.WALL_BASE_CONSTRAINT) != null) condition = elem.get_Parameter(BuiltInParameter.WALL_BASE_CONSTRAINT).AsElementId() == lvlId;
-            else if (elem.get_Parameter(BuiltInParameter.FAMILY_BASE_LEVEL_PARAM) != null) condition = elem.get_Parameter(BuiltInParameter.FAMILY_BASE_LEVEL_PARAM).AsElementId() == lvlId;
-            else if (elem.get_Parameter(BuiltInParameter.LEVEL_PARAM) != null) condition = elem.get_Parameter(BuiltInParameter.LEVEL_PARAM).AsElementId() == lvlId;
+            foreach (BuiltInParameter parId in _levelParametersIds)
+                if (elem.get_Parameter(parId) != null)
+                {
+                    condition = elem.get_Parameter(parId).AsElementId() == lvlId;
+                    break;
+                }
 
             if (condition) return true;
 
