@@ -141,6 +141,9 @@
   <data name="basePlate_t" xml:space="preserve">
     <value>Опорная пластина_t</value>
   </data>
+  <data name="column_crossSection" xml:space="preserve">
+    <value>Колонна_Сечение</value>
+  </data>
   <data name="stiffeners_edgeOffset" xml:space="preserve">
     <value>Ребра_Отступ от края пластины</value>
   </data>

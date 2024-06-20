@@ -50,5 +50,8 @@
     <Setting Name="familySymbolConnetionsName" Type="System.String" Scope="User">
       <Value Profile="(Default)">Тип 1</Value>
     </Setting>
+    <Setting Name="column_crossSection" Type="System.String" Scope="User">
+      <Value Profile="(Default)">100х100х4</Value>
+    </Setting>
   </Settings>
 </SettingsFile>

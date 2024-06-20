@@ -1431,32 +1431,74 @@ namespace RevitOSA.CoreMain.FB
         }
         public static void GetModifiedGeometry(Document doc, ElementId id)
         {
-            FamilySymbol tempSymbol = (from sym in new FilteredElementCollector(doc).OfClass(typeof(FamilySymbol))
-                                       where (sym as FamilySymbol).FamilyName == "Семейство1"
-                                       select sym as FamilySymbol).FirstOrDefault();
             Element elem = doc.GetElement(id);
-            if (!(tempSymbol is null) && elem is FamilyInstance && !(elem as FamilyInstance).Symbol.Family.IsInPlace && !(elem as FamilyInstance).HasModifiedGeometry())
-            {
-                if (!tempSymbol.IsActive) tempSymbol.Activate();
-                List<XYZ> insertPoints = GetBBoxVertices(elem);
-                ElementId tempId = null;
+            ElementId tempId = null;
 
-                using (SubTransaction subTx = new SubTransaction(doc))
+            if (elem is FamilyInstance && !(elem as FamilyInstance).Symbol.Family.IsInPlace && !(elem as FamilyInstance).HasModifiedGeometry())
+            {
+                if (StructureElementFilters.Columns.PassesFilter(elem) || StructureElementFilters.Beams.PassesFilter(elem))
                 {
-                    foreach (XYZ point in insertPoints)
+                    GeometryFamilyInstanceCache geomFamInstCache = new GeometryFamilyInstanceCache(elem as FamilyInstance);
+                    using (SubTransaction subTx = new SubTransaction(doc))
                     {
-                        subTx.Start();
-                        Element tempElem = doc.Create.NewFamilyInstance(point, tempSymbol, StructuralType.NonStructural);
+                        List<XYZ> points =
+                            [
+                                geomFamInstCache.Origins.CenterMiddleMiddle - geomFamInstCache.Dirs.X/2*10/304.8 - geomFamInstCache.Dirs.Z/2*10/304.8,
+                                geomFamInstCache.Origins.CenterMiddleMiddle - geomFamInstCache.Dirs.X/2*10/304.8 + geomFamInstCache.Dirs.Z/2*10/304.8,
+                                geomFamInstCache.Origins.CenterMiddleMiddle + geomFamInstCache.Dirs.X/2*10/304.8 + geomFamInstCache.Dirs.Z/2*10/304.8,
+                                geomFamInstCache.Origins.CenterMiddleMiddle + geomFamInstCache.Dirs.X/2*10/304.8 - geomFamInstCache.Dirs.Z/2*10/304.8,
+                            ];
+                        List<Line> lines =
+                            [
+                                Line.CreateBound(points[0], points[1]),
+                                Line.CreateBound(points[1], points[2]),
+                                Line.CreateBound(points[2], points[3]),
+                                Line.CreateBound(points[3], points[0])
+                            ];
+                        CurveArray curveArray = new CurveArray();
+                        foreach (Line line in lines) curveArray.Append(line);
+
                         try
                         {
-                            InstanceVoidCutUtils.AddInstanceVoidCut(doc, elem, tempElem);
-                            tempId = tempElem.Id;
+                            subTx.Start();
+                            Opening tempOpening = doc.Create.NewOpening(elem as FamilyInstance, curveArray, Autodesk.Revit.Creation.eRefFace.CenterY);
+                            tempId = tempOpening.Id;
                             subTx.Commit();
-                            break;
                         }
-                        catch { subTx.RollBack(); continue; };
+                        catch { subTx.RollBack(); };
+
+                        if (tempId != null) { subTx.Start(); doc.Delete(tempId); subTx.Commit(); }
                     }
-                    if (tempId != null) { subTx.Start(); doc.Delete(tempId); subTx.Commit(); }
+                }
+                
+                else 
+                {
+                    FamilySymbol tempSymbol = (from sym in new FilteredElementCollector(doc).OfClass(typeof(FamilySymbol))
+                                       where (sym as FamilySymbol).FamilyName == "Семейство1"
+                                       select sym as FamilySymbol).FirstOrDefault();
+
+                    if (tempSymbol is not null)
+                    {
+                        if (!tempSymbol.IsActive) tempSymbol.Activate();
+                        List<XYZ> insertPoints = GetBBoxVertices(elem);
+                        using (SubTransaction subTx = new SubTransaction(doc))
+                        {
+                            foreach (XYZ point in insertPoints)
+                            {
+                                subTx.Start();
+                                Element tempElem = doc.Create.NewFamilyInstance(point, tempSymbol, StructuralType.NonStructural);
+                                try
+                                {
+                                    InstanceVoidCutUtils.AddInstanceVoidCut(doc, elem, tempElem);
+                                    tempId = tempElem.Id;
+                                    subTx.Commit();
+                                    break;
+                                }
+                                catch { subTx.RollBack(); continue; };
+                            }
+                            if (tempId != null) { subTx.Start(); doc.Delete(tempId); subTx.Commit(); }
+                        }
+                    }
                 }
             }
         }

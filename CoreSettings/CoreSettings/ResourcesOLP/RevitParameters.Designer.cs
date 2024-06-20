@@ -79,7 +79,7 @@ namespace RevitOSA.CoreSettings.ResourcesOLP {
         }
         
         /// <summary>
-        ///   Ищет локализованную строку, похожую на .
+        ///   Ищет локализованную строку, похожую на 9b679ab7-ea2e-49ce-90ab-0549d5aa36ff.
         /// </summary>
         public static string p_Dims_Diameter {
             get {
@@ -88,7 +88,7 @@ namespace RevitOSA.CoreSettings.ResourcesOLP {
         }
         
         /// <summary>
-        ///   Ищет локализованную строку, похожую на .
+        ///   Ищет локализованную строку, похожую на 6ca8be7d-c26e-4287-bef4-a95cbbccfe39.
         /// </summary>
         public static string p_Dims_Elevation {
             get {
@@ -106,7 +106,7 @@ namespace RevitOSA.CoreSettings.ResourcesOLP {
         }
         
         /// <summary>
-        ///   Ищет локализованную строку, похожую на .
+        ///   Ищет локализованную строку, похожую на 844a01e2-19fc-4dc5-baa0-a4bda30ef1f6.
         /// </summary>
         public static string p_Dims_InRunningMeters {
             get {
@@ -124,7 +124,7 @@ namespace RevitOSA.CoreSettings.ResourcesOLP {
         }
         
         /// <summary>
-        ///   Ищет локализованную строку, похожую на .
+        ///   Ищет локализованную строку, похожую на 293f055d-6939-4611-87b7-9a50d0c1f50e.
         /// </summary>
         public static string p_Dims_Thickness {
             get {
@@ -160,7 +160,7 @@ namespace RevitOSA.CoreSettings.ResourcesOLP {
         }
         
         /// <summary>
-        ///   Ищет локализованную строку, похожую на .
+        ///   Ищет локализованную строку, похожую на 8df083dd-dcf5-410c-b984-f3e38f4d4314.
         /// </summary>
         public static string p_Identity_MainElement {
             get {
@@ -169,7 +169,7 @@ namespace RevitOSA.CoreSettings.ResourcesOLP {
         }
         
         /// <summary>
-        ///   Ищет локализованную строку, похожую на .
+        ///   Ищет локализованную строку, похожую на e6e0f5cd-3e26-485b-9342-23882b20eb43.
         /// </summary>
         public static string p_Identity_Name {
             get {
@@ -196,7 +196,7 @@ namespace RevitOSA.CoreSettings.ResourcesOLP {
         }
         
         /// <summary>
-        ///   Ищет локализованную строку, похожую на .
+        ///   Ищет локализованную строку, похожую на 9c98831b-9450-412d-b072-7d69b39f4029.
         /// </summary>
         public static string p_Identity_SheetReference {
             get {
@@ -259,7 +259,7 @@ namespace RevitOSA.CoreSettings.ResourcesOLP {
         }
         
         /// <summary>
-        ///   Ищет локализованную строку, похожую на .
+        ///   Ищет локализованную строку, похожую на 5d369dfb-17a2-4ae2-a1a1-bdfc33ba7405.
         /// </summary>
         public static string p_Mark_Construction {
             get {
@@ -286,7 +286,7 @@ namespace RevitOSA.CoreSettings.ResourcesOLP {
         }
         
         /// <summary>
-        ///   Ищет локализованную строку, похожую на .
+        ///   Ищет локализованную строку, похожую на 32989501-0d17-4916-8777-da950841c6d7.
         /// </summary>
         public static string p_Mass {
             get {
@@ -295,7 +295,7 @@ namespace RevitOSA.CoreSettings.ResourcesOLP {
         }
         
         /// <summary>
-        ///   Ищет локализованную строку, похожую на .
+        ///   Ищет локализованную строку, похожую на 8b5e61a2-b091-491c-8092-0b01a55d4f44.
         /// </summary>
         public static string p_Material {
             get {

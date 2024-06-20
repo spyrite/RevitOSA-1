@@ -203,7 +203,7 @@ namespace RevitOSA.CoreMain.Caching
         private Plane plane;
 
         // Конструкторы
-        public GeometryFamilyInstanceCache() : base() { }
+        public GeometryFamilyInstanceCache(Element elem) : base(elem) { }
         public GeometryFamilyInstanceCache(FamilyInstance inst) : base(inst)
         {
             preCalculations = new List<object>
@@ -212,6 +212,7 @@ namespace RevitOSA.CoreMain.Caching
                 inst.GetTransform().BasisY,
             };
             if (inst.Location is LocationPoint) preCalculations.Add((inst.Location as LocationPoint).Point - BasePoint.Position);
+
             else preCalculations.Add(inst.GetTransform().Origin - BasePoint.Position);
             if (inst.get_Parameter(BuiltInParameter.INSTANCE_SILL_HEIGHT_PARAM) != null)
                 preCalculations.Add(inst.get_Parameter(BuiltInParameter.INSTANCE_SILL_HEIGHT_PARAM).AsDouble());
@@ -225,7 +226,7 @@ namespace RevitOSA.CoreMain.Caching
                 Z = (preCalculations[0] as XYZ).CrossProduct(preCalculations[1] as XYZ)
             };
             List<double> HB = new List<double>();
-            List<Parameter> parsHB = GetHBParameters(inst);
+            /*List<Parameter> parsHB = GetHBParameters(inst);
             if (parsHB.First() != null && parsHB.Last() != null)
             {
                 HB.Add(parsHB.First().AsDouble());
@@ -236,12 +237,18 @@ namespace RevitOSA.CoreMain.Caching
                 BoundingBoxXYZ bbox = inst.get_BoundingBox(null);
                 HB.Add(bbox.Max.Z - bbox.Min.Z);
                 HB.Add(bbox.Max.Y - bbox.Min.Y);
-            }
+            }*/
+
+            BoundingBoxXYZ bbox = inst.get_BoundingBox(null);
+            HB.Add(bbox.Max.Z - bbox.Min.Z);
+            HB.Add(bbox.Max.Y - bbox.Min.Y);
+            HB.Add(bbox.Max.X - bbox.Min.X);
 
             Dims = new ControlDimensions
             {
-                H = HB.First(),
-                B = HB.Last(),
+                H = HB[0],
+                B = HB[1],
+                L = HB[2],
                 ZBot = (preCalculations[2] as XYZ).Z,
                 ZTop = (preCalculations[2] as XYZ).Z + HB.First(),
                 OffsetBot = (double)preCalculations[3],
@@ -250,13 +257,13 @@ namespace RevitOSA.CoreMain.Caching
 
             Origins = new ControlPoints
             {
-                CenterStartBottom = (preCalculations[2] as XYZ) - Dirs.X * Dims.B / 2,
+                CenterStartBottom = (preCalculations[2] as XYZ) - Dirs.X * Dims.L / 2,
                 CenterMiddleBottom = preCalculations[2] as XYZ,
-                CenterEndBottom = (preCalculations[2] as XYZ) + Dirs.X * Dims.B / 2,
+                CenterEndBottom = (preCalculations[2] as XYZ) + Dirs.X * Dims.L / 2,
                 CenterMiddleMiddle = (preCalculations[2] as XYZ) + Dirs.Z * Dims.H / 2,
-                CenterStartTop = (preCalculations[2] as XYZ) - Dirs.X * Dims.B / 2 + Dirs.Z * Dims.H,
+                CenterStartTop = (preCalculations[2] as XYZ) - Dirs.X * Dims.L / 2 + Dirs.Z * Dims.H,
                 CenterMiddleTop = (preCalculations[2] as XYZ) + Dirs.Z * Dims.H,
-                CenterEndTop = (preCalculations[2] as XYZ) + Dirs.X * Dims.B / 2 + Dirs.Z * Dims.H,
+                CenterEndTop = (preCalculations[2] as XYZ) + Dirs.X * Dims.L / 2 + Dirs.Z * Dims.H,
             };
         }
 
@@ -325,7 +332,7 @@ namespace RevitOSA.CoreMain.Caching
             Parameter parH = null;
             if (inst.get_Parameter(new Guid(p_Dims_Height)) != null && inst.get_Parameter(new Guid(p_Dims_Height)).HasValue) parH = inst.get_Parameter(new Guid(p_Dims_Height));
             else if (inst.get_Parameter(BuiltInParameter.GENERIC_HEIGHT) != null && inst.get_Parameter(BuiltInParameter.GENERIC_HEIGHT).HasValue) parH = inst.get_Parameter(BuiltInParameter.GENERIC_HEIGHT);
-            else if (inst.Symbol.get_Parameter(new Guid(p_Dims_Height)) != null) parH = inst.Symbol.get_Parameter(new Guid(p_Dims_Height));
+            else if (inst.Symbol.get_Parameter(new Guid(p_Dims_Height)) != null && inst.Symbol.get_Parameter(new Guid(p_Dims_Height)).HasValue) parH = inst.Symbol.get_Parameter(new Guid(p_Dims_Height));
             else if (inst.Symbol.GetParameters("Высота двери").Count > 0) parH = inst.Symbol.GetParameters("Высота двери").First();
             else if (inst.Symbol.GetParameters("Высота балки").Count > 0) parH = inst.Symbol.GetParameters("Высота балки").First();
             else if (inst.Symbol.get_Parameter(BuiltInParameter.GENERIC_HEIGHT) != null) parH = inst.Symbol.get_Parameter(BuiltInParameter.GENERIC_HEIGHT);
@@ -344,7 +351,7 @@ namespace RevitOSA.CoreMain.Caching
             else if (inst.Symbol.GetParameters("Ширина балки").Count > 0) parB = inst.Symbol.GetParameters("Ширина балки").First();
             else if (inst.Symbol.get_Parameter(BuiltInParameter.DOOR_WIDTH) != null) parB = inst.Symbol.get_Parameter(BuiltInParameter.DOOR_WIDTH);
             else if (inst.Symbol.get_Parameter(BuiltInParameter.FAMILY_ROUGH_WIDTH_PARAM) != null) parB = inst.Symbol.get_Parameter(BuiltInParameter.FAMILY_ROUGH_WIDTH_PARAM);
-            else if (inst.Symbol.get_Parameter(BuiltInParameter.STRUCTURAL_SECTION_COMMON_WIDTH) != null) parH = inst.Symbol.get_Parameter(BuiltInParameter.STRUCTURAL_SECTION_COMMON_WIDTH);
+            else if (inst.Symbol.get_Parameter(BuiltInParameter.STRUCTURAL_SECTION_COMMON_WIDTH) != null) parB = inst.Symbol.get_Parameter(BuiltInParameter.STRUCTURAL_SECTION_COMMON_WIDTH);
             else if (ElementParametersAssistant.IsParameterExistAndHasValue(inst.Symbol, "Ширина марша")) parB = inst.Symbol.GetParameters("Ширина марша").First();
             else if (ElementParametersAssistant.IsParameterExistAndHasValue(inst, "Ширина")) parB = inst.GetParameters("Ширина").First();
             else if (ElementParametersAssistant.IsParameterExistAndHasValue(inst.Symbol, "b")) parB = inst.Symbol.GetParameters("b").First();
@@ -442,12 +449,12 @@ namespace RevitOSA.CoreMain.Caching
     }
     public class GeometryColumnCache : GeometryFamilyInstanceCache
     {
-        public GeometryColumnCache(FamilyInstance column) : base(column)
+        public GeometryColumnCache(FamilyInstance column) : base(column as Element)
         {
-            List<Parameter> parsHB = GetHBParameters(column);
+            List<Parameter> parsLTH = GetLTHParameters(column);
             preCalculations = new List<object>
             {
-                parsHB.First().AsDouble(),
+                parsLTH[0].AsDouble(),
                 column.get_Parameter(BuiltInParameter.FAMILY_BASE_LEVEL_OFFSET_PARAM).AsDouble()
             };
             LvlIds = new LevelIds
@@ -464,10 +471,10 @@ namespace RevitOSA.CoreMain.Caching
             };
             Dims = new ControlDimensions
             {
-                L = column.Symbol.get_Parameter(new Guid(p_Dims_Length)).AsDouble(),
-                T = parsHB.Last().AsDouble(),
-                H = (double)preCalculations[0],
-                OffsetBot = (double)preCalculations[1],
+                L = parsLTH[0].AsDouble(),
+                T = parsLTH[1].AsDouble(),
+                H = parsLTH[2].AsDouble(),
+                OffsetBot = column.get_Parameter(BuiltInParameter.FAMILY_BASE_LEVEL_OFFSET_PARAM).AsDouble(),
                 OffsetTop = column.get_Parameter(BuiltInParameter.FAMILY_TOP_LEVEL_OFFSET_PARAM).AsDouble(),
                 ZBot = (doc.GetElement(LvlIds.Bot) as Level).Elevation + (double)preCalculations[1],
                 ZTop = (doc.GetElement(LvlIds.Bot) as Level).Elevation + (double)preCalculations[1] + (double)preCalculations[0]
@@ -478,8 +485,8 @@ namespace RevitOSA.CoreMain.Caching
             Origins.CenterEndBottom = Origins.CenterMiddleBottom + Dirs.X * Dims.L / 2;
             Origins.CenterMiddleMiddle = Origins.CenterMiddleBottom + Dirs.Z * Dims.H / 2;
             Origins.CenterMiddleTop = Origins.CenterMiddleBottom + Dirs.Z * Dims.H;
-            Origins.CenterStartTop = Origins.CenterMiddleTop - Dirs.Z * Dims.L / 2;
-            Origins.CenterEndTop = Origins.CenterMiddleTop + Dirs.Z * Dims.L / 2;
+            Origins.CenterStartTop = Origins.CenterMiddleTop - Dirs.X * Dims.L / 2;
+            Origins.CenterEndTop = Origins.CenterMiddleTop + Dirs.X * Dims.L / 2;
             
             Lines = new ControlLines
             {
@@ -498,6 +505,38 @@ namespace RevitOSA.CoreMain.Caching
         {
             base.GetSolidData(targetDoc);
             GetExtendedFacesData();
+        }
+
+        private List<Parameter> GetLTHParameters(FamilyInstance inst)
+        {
+            List<Parameter> pars = new List<Parameter>();
+
+            Parameter parL = null;
+            if (inst.Symbol.get_Parameter(new Guid(p_Dims_Length)) != null
+                && inst.Symbol.get_Parameter(new Guid(p_Dims_Length)).HasValue) parL = inst.Symbol.get_Parameter(new Guid(p_Dims_Length));
+            else if (inst.Symbol.get_Parameter(new Guid(p_Dims_Height)) != null 
+                && inst.Symbol.get_Parameter(new Guid(p_Dims_Height)).HasValue) parL = inst.Symbol.get_Parameter(new Guid(p_Dims_Height));
+            else if (inst.Symbol.get_Parameter(BuiltInParameter.STRUCTURAL_SECTION_COMMON_HEIGHT) != null
+                && inst.Symbol.get_Parameter(BuiltInParameter.STRUCTURAL_SECTION_COMMON_HEIGHT).HasValue) parL = inst.Symbol.get_Parameter(BuiltInParameter.STRUCTURAL_SECTION_COMMON_HEIGHT);
+            pars.Add(parL);
+
+            Parameter parT = null;
+            if (inst.Symbol.get_Parameter(new Guid(p_Dims_Width)) != null
+                && inst.Symbol.get_Parameter(new Guid(p_Dims_Width)).HasValue) parT = inst.Symbol.get_Parameter(new Guid(p_Dims_Width));
+            if (inst.Symbol.get_Parameter(new Guid(p_Dims_Thickness)) != null
+                && inst.Symbol.get_Parameter(new Guid(p_Dims_Thickness)).HasValue) parT = inst.Symbol.get_Parameter(new Guid(p_Dims_Thickness));
+            else if (inst.Symbol.get_Parameter(BuiltInParameter.STRUCTURAL_SECTION_COMMON_WIDTH) != null
+                && inst.Symbol.get_Parameter(BuiltInParameter.STRUCTURAL_SECTION_COMMON_WIDTH).HasValue) parT = inst.Symbol.get_Parameter(BuiltInParameter.STRUCTURAL_SECTION_COMMON_WIDTH);
+            pars.Add(parT);
+
+            Parameter parH = null;
+            if (inst.get_Parameter(new Guid(p_Dims_Height)) != null 
+                && inst.get_Parameter(new Guid(p_Dims_Height)).HasValue) parH = inst.get_Parameter(new Guid(p_Dims_Height));
+            else if (inst.get_Parameter(new Guid(p_Dims_Length)) != null 
+                && inst.get_Parameter(new Guid(p_Dims_Length)).HasValue) parH = inst.get_Parameter(new Guid(p_Dims_Length));
+            pars.Add(parH);
+
+            return pars;
         }
     }
     public class GeometryWallCache : GeometryCache
@@ -881,7 +920,7 @@ namespace RevitOSA.CoreMain.Caching
     }
     public class GeometryBeamCache : GeometryFamilyInstanceCache
     {
-        public GeometryBeamCache(FamilyInstance beam) : base()
+        public GeometryBeamCache(FamilyInstance beam) : base(beam as Element)
         { 
             List <Parameter> parsHB = GetHBParameters(beam);
             preCalculations = new List<object>

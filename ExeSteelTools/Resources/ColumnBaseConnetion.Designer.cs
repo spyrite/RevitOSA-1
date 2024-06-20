@@ -133,6 +133,15 @@ namespace RevitOSA.ExeSteelTools.Resources {
         }
         
         /// <summary>
+        ///   Ищет локализованную строку, похожую на Колонна_Сечение.
+        /// </summary>
+        internal static string column_crossSection {
+            get {
+                return ResourceManager.GetString("column_crossSection", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Ищет локализованную строку, похожую на Ребра_Отступ от края пластины.
         /// </summary>
         internal static string stiffeners_edgeOffset {

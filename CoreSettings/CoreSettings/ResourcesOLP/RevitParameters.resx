@@ -282,11 +282,11 @@
     <comment>Количество</comment>
   </data>
   <data name="p_Dims_Diameter" xml:space="preserve">
-    <value />
+    <value>9b679ab7-ea2e-49ce-90ab-0549d5aa36ff</value>
     <comment>Размер. Диаметр</comment>
   </data>
   <data name="p_Dims_Elevation" xml:space="preserve">
-    <value />
+    <value>6ca8be7d-c26e-4287-bef4-a95cbbccfe39</value>
     <comment>Размер. Отметка расположения</comment>
   </data>
   <data name="p_Dims_Height" xml:space="preserve">
@@ -294,7 +294,7 @@
     <comment>Размер. Высота</comment>
   </data>
   <data name="p_Dims_InRunningMeters" xml:space="preserve">
-    <value />
+    <value>844a01e2-19fc-4dc5-baa0-a4bda30ef1f6</value>
     <comment>Размер. В погонных метрах</comment>
   </data>
   <data name="p_Dims_Length" xml:space="preserve">
@@ -302,7 +302,7 @@
     <comment>Размер. Длина</comment>
   </data>
   <data name="p_Dims_Thickness" xml:space="preserve">
-    <value />
+    <value>293f055d-6939-4611-87b7-9a50d0c1f50e</value>
     <comment>Размер. Толщина</comment>
   </data>
   <data name="p_Dims_Width" xml:space="preserve">
@@ -318,11 +318,11 @@
     <comment>Этаж</comment>
   </data>
   <data name="p_Identity_MainElement" xml:space="preserve">
-    <value />
+    <value>8df083dd-dcf5-410c-b984-f3e38f4d4314</value>
     <comment>Главная деталь</comment>
   </data>
   <data name="p_Identity_Name" xml:space="preserve">
-    <value />
+    <value>e6e0f5cd-3e26-485b-9342-23882b20eb43</value>
     <comment>Наименование</comment>
   </data>
   <data name="p_Identity_Number_OfPile" xml:space="preserve">
@@ -334,7 +334,7 @@
     <comment>Блок</comment>
   </data>
   <data name="p_Identity_SheetReference" xml:space="preserve">
-    <value />
+    <value>9c98831b-9450-412d-b072-7d69b39f4029</value>
     <comment>Обозначение</comment>
   </data>
   <data name="p_Identity_Zone" xml:space="preserve">
@@ -355,12 +355,14 @@
   </data>
   <data name="p_Mark_Complicate_Text1" xml:space="preserve">
     <value />
+    <comment>Маркировка составная. Текст 1</comment>
   </data>
   <data name="p_Mark_Complicate_Text2" xml:space="preserve">
     <value />
+    <comment>Маркировка составная. Текст 2</comment>
   </data>
   <data name="p_Mark_Construction" xml:space="preserve">
-    <value />
+    <value>5d369dfb-17a2-4ae2-a1a1-bdfc33ba7405</value>
     <comment>Марка конструкции</comment>
   </data>
   <data name="p_Mark_Item" xml:space="preserve">
@@ -372,16 +374,16 @@
     <comment>Марка проема</comment>
   </data>
   <data name="p_Mass" xml:space="preserve">
-    <value />
+    <value>32989501-0d17-4916-8777-da950841c6d7</value>
     <comment>Масса</comment>
   </data>
   <data name="p_Material" xml:space="preserve">
-    <value />
+    <value>8b5e61a2-b091-491c-8092-0b01a55d4f44</value>
     <comment>Материал</comment>
   </data>
   <data name="p_Material_Name" xml:space="preserve">
     <value>87ce1509-068e-400f-afab-75df889463c7</value>
-    <comment>Материал.Имя</comment>
+    <comment>Материал. Имя</comment>
   </data>
   <data name="p_Reinf_A" xml:space="preserve">
     <value />

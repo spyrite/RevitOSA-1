@@ -214,5 +214,17 @@ namespace RevitOSA.ExeSteelTools.Properties {
                 this["familySymbolConnetionsName"] = value;
             }
         }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("100х100х4")]
+        public string column_crossSection {
+            get {
+                return ((string)(this["column_crossSection"]));
+            }
+            set {
+                this["column_crossSection"] = value;
+            }
+        }
     }
 }
