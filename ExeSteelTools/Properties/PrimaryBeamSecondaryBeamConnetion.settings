@@ -1,0 +1,63 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="RevitOSA.ExeSteelTools.Properties" GeneratedClassName="PrimaryBeamSecondaryBeamConnetion">
+  <Profiles />
+  <Settings>
+    <Setting Name="basePlate_L_ExtraL" Type="System.Double" Scope="User">
+      <Value Profile="(Default)">10</Value>
+    </Setting>
+    <Setting Name="basePlate_L_ExtraR" Type="System.Double" Scope="User">
+      <Value Profile="(Default)">10</Value>
+    </Setting>
+    <Setting Name="basePlate_OnOff" Type="System.Int32" Scope="User">
+      <Value Profile="(Default)">0</Value>
+    </Setting>
+    <Setting Name="basePlate_t" Type="System.Double" Scope="User">
+      <Value Profile="(Default)">8</Value>
+    </Setting>
+    <Setting Name="column_crossSection" Type="System.String" Scope="User">
+      <Value Profile="(Default)">100x100x4</Value>
+    </Setting>
+    <Setting Name="plates_Left_alignH" Type="System.Double" Scope="User">
+      <Value Profile="(Default)">80</Value>
+    </Setting>
+    <Setting Name="plates_Left_Lw" Type="System.Double" Scope="User">
+      <Value Profile="(Default)">80</Value>
+    </Setting>
+    <Setting Name="plates_Left_OnOff" Type="System.Int32" Scope="User">
+      <Value Profile="(Default)">1</Value>
+    </Setting>
+    <Setting Name="plates_Left_t" Type="System.Double" Scope="User">
+      <Value Profile="(Default)">8</Value>
+    </Setting>
+    <Setting Name="plates_Right_alignH" Type="System.Double" Scope="User">
+      <Value Profile="(Default)">80</Value>
+    </Setting>
+    <Setting Name="plates_Right_Lw" Type="System.Double" Scope="User">
+      <Value Profile="(Default)">80</Value>
+    </Setting>
+    <Setting Name="plates_Right_OnOff" Type="System.Int32" Scope="User">
+      <Value Profile="(Default)">1</Value>
+    </Setting>
+    <Setting Name="plates_Right_t" Type="System.Double" Scope="User">
+      <Value Profile="(Default)">8</Value>
+    </Setting>
+    <Setting Name="primaryBeam_crossSection" Type="System.String" Scope="User">
+      <Value Profile="(Default)">120x80x4</Value>
+    </Setting>
+    <Setting Name="secondaryBeam_Left_crossSection" Type="System.String" Scope="User">
+      <Value Profile="(Default)">80x80x4</Value>
+    </Setting>
+    <Setting Name="secondaryBeam_Right_crossSection" Type="System.String" Scope="User">
+      <Value Profile="(Default)">80x80x4</Value>
+    </Setting>
+    <Setting Name="weld_Offset" Type="System.Double" Scope="User">
+      <Value Profile="(Default)">10</Value>
+    </Setting>
+    <Setting Name="familyConnetionsName" Type="System.String" Scope="User">
+      <Value Profile="(Default)">300_Сопряжение балка-балка_Тип 1.1 (ОбщМод)</Value>
+    </Setting>
+    <Setting Name="familySymbolConnetionsName" Type="System.String" Scope="User">
+      <Value Profile="(Default)">Тип 1</Value>
+    </Setting>
+  </Settings>
+</SettingsFile>

@@ -168,6 +168,11 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Compile Update="Properties\PrimaryBeamSecondaryBeamConnetion.Designer.cs">
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>PrimaryBeamSecondaryBeamConnetion.settings</DependentUpon>
+    </Compile>
     <Compile Update="Resources\ColumnBaseConnetion.Designer.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
@@ -178,6 +183,11 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>ColumnBaseConnection.settings</DependentUpon>
     </Compile>
+    <Compile Update="Resources\PrimaryBeamSecondaryBeamConnection.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>PrimaryBeamSecondaryBeamConnection.resx</DependentUpon>
+    </Compile>
   </ItemGroup>
 
   <ItemGroup>
@@ -185,12 +195,20 @@
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>ColumnBaseConnetion.Designer.cs</LastGenOutput>
     </EmbeddedResource>
+    <EmbeddedResource Update="Resources\PrimaryBeamSecondaryBeamConnection.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>PrimaryBeamSecondaryBeamConnection.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
   </ItemGroup>
 
   <ItemGroup>
     <None Update="Properties\ColumnBaseConnection.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>ColumnBaseConnection.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="Properties\PrimaryBeamSecondaryBeamConnetion.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>PrimaryBeamSecondaryBeamConnetion.Designer.cs</LastGenOutput>
     </None>
   </ItemGroup>
 

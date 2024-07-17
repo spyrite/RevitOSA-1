@@ -254,6 +254,25 @@ namespace RevitOSA.CoreMain.FB
                 else return 1;
             }
         }
+
+        public class XYZEqualityComparer : IEqualityComparer<XYZ>
+        {
+            public bool Equals(XYZ p0, XYZ p1)
+            {
+                /*bool condition1 = Math.Round(p0.X * 304.8) == Math.Round(p1.X * 304.8);
+                  bool condition2 = Math.Round(p0.Y * 304.8) == Math.Round(p1.Y * 304.8);
+                  bool condition3 = Math.Round(p0.Z * 304.8) == Math.Round(p1.Z * 304.8);
+
+                  return condition1 & condition2 & condition3;*/
+
+                return p0.IsAlmostEqualTo(p1);
+            }
+
+            public int GetHashCode(XYZ obj)
+            {
+                return 0;
+            }
+        }
         #endregion
     }
 }

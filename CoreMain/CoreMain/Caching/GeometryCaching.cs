@@ -116,6 +116,8 @@ namespace RevitOSA.CoreMain.Caching
             Faces.SideLong = Faces.All.FindAll(face => face.FaceNormal.IsAlmostEqualTo(Dirs.Y) | face.FaceNormal.IsAlmostEqualTo(-Dirs.Y));
             Faces.Sides = Faces.All.FindAll(face => !face.FaceNormal.IsAlmostEqualTo(Dirs.Z) & !face.FaceNormal.IsAlmostEqualTo(-Dirs.Z));
             Faces.FrontContour = Faces.All.FindAll(face => !face.FaceNormal.IsAlmostEqualTo(Dirs.Y) & !face.FaceNormal.IsAlmostEqualTo(-Dirs.Y));
+            Faces.Front = Faces.All.FindAll(face => face.FaceNormal.IsAlmostEqualTo(-Dirs.Y));
+            Faces.Rear = Faces.All.FindAll(face => face.FaceNormal.IsAlmostEqualTo(Dirs.Y));
 
             UnboundFaces.Top = (from face in Faces.Top select Plane.CreateByNormalAndOrigin(face.FaceNormal, face.Origin)).ToList();
             UnboundFaces.Bottom = (from face in Faces.Bottom select Plane.CreateByNormalAndOrigin(face.FaceNormal, face.Origin)).ToList();
@@ -125,6 +127,8 @@ namespace RevitOSA.CoreMain.Caching
             UnboundFaces.SideLong = (from face in Faces.SideLong select Plane.CreateByNormalAndOrigin(face.FaceNormal, face.Origin)).ToList();
             UnboundFaces.Sides = (from face in Faces.Sides select Plane.CreateByNormalAndOrigin(face.FaceNormal, face.Origin)).ToList();
             UnboundFaces.FrontContour = (from face in Faces.FrontContour select Plane.CreateByNormalAndOrigin(face.FaceNormal, face.Origin)).ToList();
+            UnboundFaces.Front = (from face in Faces.Front select Plane.CreateByNormalAndOrigin(face.FaceNormal, face.Origin)).ToList();
+            UnboundFaces.Rear = (from face in Faces.Rear select Plane.CreateByNormalAndOrigin(face.FaceNormal, face.Origin)).ToList();
         }
 
 
@@ -146,6 +150,8 @@ namespace RevitOSA.CoreMain.Caching
             public List<PlanarFace> Sides { get; set; }
             public List<PlanarFace> All { get; set; }
             public List<PlanarFace> FrontContour { get; set; }
+            public List<PlanarFace> Front { get; set; }
+            public List<PlanarFace> Rear { get; set; }
         }
         public class UnboundElemFaces
         {
@@ -159,6 +165,8 @@ namespace RevitOSA.CoreMain.Caching
             public Plane Center { get; set; }
             public List<Plane> All { get; set; }
             public List<Plane> FrontContour { get; set; }
+            public List<Plane> Front { get; set; }
+            public List<Plane> Rear { get; set; }
         }
         public struct ControlDimensions
         {
@@ -180,7 +188,9 @@ namespace RevitOSA.CoreMain.Caching
             public XYZ CenterStartBottom { get; set; }
             public XYZ CenterMiddleBottom { get; set; }
             public XYZ CenterEndBottom { get; set; }
+            public XYZ CenterStartMiddle { get; set; }
             public XYZ CenterMiddleMiddle { get; set; }
+            public XYZ CenterEndMiddle { get; set; }
             public XYZ CenterStartTop { get; set; }
             public XYZ CenterMiddleTop { get; set; }
             public XYZ CenterEndTop { get; set; }
@@ -922,13 +932,14 @@ namespace RevitOSA.CoreMain.Caching
     {
         public GeometryBeamCache(FamilyInstance beam) : base(beam as Element)
         { 
-            List <Parameter> parsHB = GetHBParameters(beam);
+            List <Parameter> parsHB = GetLBHParameters(beam);
             preCalculations = new List<object>
             {
-                parsHB.Last().AsDouble(),
-                parsHB.First().AsDouble(),
+                parsHB[1].AsDouble(),
+                parsHB[2].AsDouble(),
                 beam.GetTransform().BasisX,
-                beam.GetTransform().BasisY
+                beam.GetTransform().BasisY,
+                parsHB[0].AsDouble()
             };
 
             LvlIds = new LevelIds
@@ -945,6 +956,7 @@ namespace RevitOSA.CoreMain.Caching
             {
                 L1 = beam.get_Parameter(BuiltInParameter.INSTANCE_LENGTH_PARAM).AsDouble(),
                 L2 = beam.get_Parameter(BuiltInParameter.STRUCTURAL_FRAME_CUT_LENGTH).AsDouble(),
+                L = (double)preCalculations[4],
                 B = (double)preCalculations[0],
                 H = (double)preCalculations[1],
                 OffsetY = GetOffsetY(beam),
@@ -954,8 +966,12 @@ namespace RevitOSA.CoreMain.Caching
             {
                 CenterStartBottom = (beam.Location as LocationCurve).Curve.GetEndPoint(0) + Dirs.Y * Dims.OffsetY + Dirs.Z * Dims.OffsetZ,
                 CenterMiddleBottom = (beam.Location as LocationCurve).Curve.Evaluate(0.5, true) + Dirs.Y * Dims.OffsetY + Dirs.Z * Dims.OffsetZ,
-                CenterEndBottom = (beam.Location as LocationCurve).Curve.GetEndPoint(1) + Dirs.Y * Dims.OffsetY + Dirs.Z * Dims.OffsetZ
+                CenterEndBottom = (beam.Location as LocationCurve).Curve.GetEndPoint(1) + Dirs.Y * Dims.OffsetY + Dirs.Z * Dims.OffsetZ,
             };
+            Origins.CenterStartMiddle = Origins.CenterStartBottom + Dirs.Z * Dims.H / 2;
+            Origins.CenterMiddleMiddle = Origins.CenterMiddleBottom + Dirs.Z * Dims.H / 2;
+            Origins.CenterEndMiddle = Origins.CenterEndBottom + Dirs.Z * Dims.H / 2;
+
             Lines = new ControlLines
             {
                 CenterBot = Line.CreateBound(Origins.CenterStartBottom, Origins.CenterEndBottom)
@@ -966,6 +982,31 @@ namespace RevitOSA.CoreMain.Caching
         {
             base.GetSolidData();
             GetExtendedFacesData();
+        }
+        private List<Parameter> GetLBHParameters(FamilyInstance inst)
+        {
+            List<Parameter> pars = new List<Parameter>();
+
+            Parameter parL = null;
+            if (inst.get_Parameter(new Guid(p_Dims_Length)) != null
+                && inst.get_Parameter(new Guid(p_Dims_Length)).HasValue) parL = inst.get_Parameter(new Guid(p_Dims_Length));
+            pars.Add(parL);
+
+            Parameter parB = null;
+            if (inst.Symbol.get_Parameter(new Guid(p_Dims_Width)) != null
+                && inst.Symbol.get_Parameter(new Guid(p_Dims_Width)).HasValue) parB = inst.Symbol.get_Parameter(new Guid(p_Dims_Width));
+            else if (inst.Symbol.get_Parameter(BuiltInParameter.STRUCTURAL_SECTION_COMMON_WIDTH) != null
+                && inst.Symbol.get_Parameter(BuiltInParameter.STRUCTURAL_SECTION_COMMON_WIDTH).HasValue) parB = inst.Symbol.get_Parameter(BuiltInParameter.STRUCTURAL_SECTION_COMMON_WIDTH);
+            pars.Add(parB);
+
+            Parameter parH = null;
+            if (inst.Symbol.get_Parameter(new Guid(p_Dims_Height)) != null
+                && inst.Symbol.get_Parameter(new Guid(p_Dims_Height)).HasValue) parH = inst.Symbol.get_Parameter(new Guid(p_Dims_Height));
+            else if (inst.Symbol.get_Parameter(BuiltInParameter.STRUCTURAL_SECTION_COMMON_HEIGHT) != null
+                && inst.Symbol.get_Parameter(BuiltInParameter.STRUCTURAL_SECTION_COMMON_HEIGHT).HasValue) parH = inst.Symbol.get_Parameter(BuiltInParameter.STRUCTURAL_SECTION_COMMON_HEIGHT);
+            pars.Add(parH);
+
+            return pars;
         }
 
         private double GetOffsetY(FamilyInstance beam)
