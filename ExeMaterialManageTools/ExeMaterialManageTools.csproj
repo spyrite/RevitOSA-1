@@ -125,19 +125,15 @@
   </PropertyGroup>
 
   <PropertyGroup>
-    <AssemblyName>$(PackageId)$(PackageAssemblyVersion)</AssemblyName>
+    <AssemblyName></AssemblyName>
     <Product>$(PackageId)</Product>
     <Copyright>Copyright © $(CopyrightYears) $(Company)</Copyright>
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Prism.Wpf" Version="8.1.97" />
     <PackageReference Include="ricaun.Revit.UI" Version="*" />
     <PackageReference Include="ricaun.Revit.Mvvm" Version="*" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <None Include="Revit\App.cs" />
-    <None Include="Revit\Commands\Command.cs" />
   </ItemGroup>
 
   <!-- Fody -->
@@ -150,10 +146,16 @@
         <PropertyChanged />
       </Weavers>
     </WeaverConfiguration>
+    <RootNamespace>RevitOSA.$(MSBuildProjectName.Replace(" ", "_"))</RootNamespace>
   </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="Revit_All_Main_Versions_API_x64" Version="$(RevitVersion).*" IncludeAssets="build; compile" PrivateAssets="All" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CoreMain\CoreMain\CoreMain.csproj" />
+    <ProjectReference Include="..\CoreSettings\CoreSettings\CoreSettings.csproj" />
   </ItemGroup>
 
 </Project>

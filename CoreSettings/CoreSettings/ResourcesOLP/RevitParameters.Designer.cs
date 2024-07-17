@@ -61,11 +61,47 @@ namespace RevitOSA.CoreSettings.ResourcesOLP {
         }
         
         /// <summary>
+        ///   Ищет локализованную строку, похожую на 86d9bdff-680f-499d-b4fe-3c15bd427464.
+        /// </summary>
+        public static string ADSK_Material_CountType {
+            get {
+                return ResourceManager.GetString("ADSK_Material_CountType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на dbe7f282-3606-44cf-ac51-0f274c34c07b.
+        /// </summary>
+        public static string ADSK_Material_Ref {
+            get {
+                return ResourceManager.GetString("ADSK_Material_Ref", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на 4289cb19-9517-45de-9c02-5a74ebf5c86d.
+        /// </summary>
+        public static string ADSK_Material_Units {
+            get {
+                return ResourceManager.GetString("ADSK_Material_Units", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Ищет локализованную строку, похожую на 8bd6f2e2-90e4-43c5-9f69-a3a4d4277238.
         /// </summary>
         public static string OLP_FamVersion {
             get {
                 return ResourceManager.GetString("OLP_FamVersion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на b5675d33-fade-46b1-921b-0cab8eec101e.
+        /// </summary>
+        public static string OLP_Material_Code {
+            get {
+                return ResourceManager.GetString("OLP_Material_Code", resourceCulture);
             }
         }
         
