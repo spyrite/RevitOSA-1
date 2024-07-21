@@ -131,6 +131,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="MaterialDesignThemes" Version="5.1.0" />
     <PackageReference Include="Prism.Wpf" Version="8.1.97" />
     <PackageReference Include="ricaun.Revit.UI" Version="*" />
     <PackageReference Include="ricaun.Revit.Mvvm" Version="*" />
@@ -154,7 +155,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\CoreMain\CoreMain\CoreMain.csproj" />
     <ProjectReference Include="..\CoreSettings\CoreSettings\CoreSettings.csproj" />
   </ItemGroup>
 

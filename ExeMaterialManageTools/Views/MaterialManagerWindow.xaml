@@ -3,18 +3,89 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:RevitOSA.ExeMaterialManageTools.Views"
+        xmlns:local="clr-namespace:RevitOSA.ExeMaterialManageTools.Views" 
+        xmlns:viewmodels="clr-namespace:RevitOSA.ExeMaterialManageTools.ViewModels" 
+        d:DataContext="{d:DesignInstance Type=viewmodels:MaterialManagerWindowViewModel}"
         mc:Ignorable="d"
-        Title="MaterialManagerWindow" Height="450" Width="850">
+        Title="Material Manager " Height="600" Width="1100"
+        MinHeight ="300" MinWidth="850" Background="AliceBlue">
+
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="40" />
-            <RowDefinition/>
+            <RowDefinition Height="30" />
+            <RowDefinition Height="50" />
+            <RowDefinition Height="60" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="50" />
         </Grid.RowDefinitions>
 
-        <Button Content="Добавить" Width="130" HorizontalAlignment="Left" IsDefault="True"/>
+        <!--Строка 0-->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
+            <TextBlock Text="Активный документ: test.rvt" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10,0,0,0"/>
+            <TextBlock Text="Пользователь: p.smirnov" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="40,0,0,0"/>
+        </StackPanel>
+        
+        <TextBlock Grid.Row="0" Text="Инструкция" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,10,0"/>
 
-        <Frame Grid.Row="1" Content="{Binding MaterialsPage}"/>
+        <!--Строка 1-->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
+            <Button Content="Обновить" Width="90" HorizontalAlignment="Left" VerticalAlignment="Center" IsDefault="True" Height="30" Margin="10,0,0,0"/>
+            <Button Content="Добавить" Width="90" HorizontalAlignment="Left" VerticalAlignment="Center" IsDefault="True" Height="30" Margin="10,0,0,0"/>
+            <Button Content="Удалить" Width="90" HorizontalAlignment="Left" VerticalAlignment="Center" IsDefault="True" Height="30" Margin="10,0,0,0"/>
+            <Button Content="Стандартизировать" Width="140" HorizontalAlignment="Left" VerticalAlignment="Center" IsDefault="True" Height="30" Margin="10,0,0,0"/>
+        </StackPanel>
+        
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+            <CheckBox Content="Поверх всех окон" VerticalAlignment="Center" Margin="0,0,20,0"/>
+            <ProgressBar Name ="pbStatus" Width="200" Height="20" VerticalAlignment="Center" Margin="0,0,10,0"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right">
+            <TextBlock Text="Завершено:" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,10,0"/>
+            <TextBlock Text="{Binding ElementName=pbStatus, Path=Value, StringFormat={}{0:0}%}" HorizontalAlignment="Right" 
+           VerticalAlignment="Center" Margin="0,0,40,0"/>
+        </StackPanel>
+
+        <!--Строка 2-->
+        <TextBox Name ="txtSearchBox" Grid.Row="2" HorizontalAlignment="Left" VerticalAlignment="Center" Width="200" Height="25" Margin="10,0,0,0"/>
+        <TextBlock Grid.Row="2" MinWidth="50" Text="Поиск" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="20,0,0,0"
+                   Visibility="{Binding ElementName=txtSearchBox, Path=Text.Empty}" IsHitTestVisible="False"/>
+
+        <GroupBox Grid.Row="2"  HorizontalAlignment="Right" Header="Свойства материалов">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Параметры" Width="90" HorizontalAlignment="Left" VerticalAlignment="Center" IsDefault="True" Height="30" Margin="0,0,10,0"/>
+                <Button Content="Графика" Width="90" HorizontalAlignment="Left" VerticalAlignment="Center" IsDefault="True" Height="30" Margin="0,0,10,0"/>
+                <Button Content="Физ. характеристики" Width="140" HorizontalAlignment="Left" VerticalAlignment="Center" IsDefault="True" Height="30" Margin="0,0,10,0"/>
+            </StackPanel>
+        </GroupBox>
+
+        <!--Строка 3-->
+        <Grid Grid.Row="3">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition MinWidth="400" MaxWidth="500"/>
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Frame Grid.Column="0" Content="{Binding MaterialsPage}" ScrollViewer.VerticalScrollBarVisibility="Disabled"/>
+            <Frame Grid.Column="1" Content="{Binding MaterialParametersPage}" ScrollViewer.VerticalScrollBarVisibility="Disabled"/>
+        </Grid>
+
+        <!--Строка 4-->
+        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
+            <StackPanel Orientation="Vertical" HorizontalAlignment="Left" Margin="10,0,0,0">
+                <TextBlock Text="Выделено: 0 материалов" HorizontalAlignment="Left" VerticalAlignment="Center" />
+                <TextBlock Text="Отредактировано: 0 материалов" HorizontalAlignment="Left" VerticalAlignment="Center" />
+            </StackPanel>
+            <StackPanel Orientation="Vertical" HorizontalAlignment="Left" Margin="40,0,0,0">
+                <TextBlock Text="Будет добавлено: 0 материалов" HorizontalAlignment="Left" VerticalAlignment="Center" />
+                <TextBlock Text="Будет удалено: 0 материалов" HorizontalAlignment="Left" VerticalAlignment="Center" />
+            </StackPanel>
+        </StackPanel>
+
+        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+            <CheckBox Content="Сформировать отчет" VerticalAlignment="Center" Margin="0,0,20,0"/>
+            <Button Content="Сброс" Width ="90" Height="30" Margin="0,0,10,0"/>
+            <Button Content="Применить" Width ="90" Height="30" Margin="0,0,10,0"/>
+        </StackPanel>
 
     </Grid>
 </Window>
