@@ -12,7 +12,7 @@ namespace RevitOSA.ExeSteelTools.Properties {
     
     
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.VisualStudio.Editors.SettingsDesigner.SettingsSingleFileGenerator", "17.10.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.VisualStudio.Editors.SettingsDesigner.SettingsSingleFileGenerator", "17.9.0.0")]
     internal sealed partial class PrimaryBeamSecondaryBeamConnetion : global::System.Configuration.ApplicationSettingsBase {
         
         private static PrimaryBeamSecondaryBeamConnetion defaultInstance = ((PrimaryBeamSecondaryBeamConnetion)(global::System.Configuration.ApplicationSettingsBase.Synchronized(new PrimaryBeamSecondaryBeamConnetion())));

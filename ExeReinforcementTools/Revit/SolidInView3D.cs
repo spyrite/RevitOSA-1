@@ -12,6 +12,9 @@ namespace RevitOSA.ExeReinforcementTools
     {
         public Result Execute(ExternalCommandData commandData, ref string message, ElementSet elementSet)
         {
+#if R2024 || R2025
+
+#else
             InputData inputData = new InputData(commandData);
 
             if (inputData.View is View3D)
@@ -28,6 +31,7 @@ namespace RevitOSA.ExeReinforcementTools
                     tx.Commit();
                 } 
             }
+#endif
 
             return Result.Succeeded;
         }
