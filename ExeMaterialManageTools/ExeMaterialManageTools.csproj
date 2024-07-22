@@ -131,7 +131,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="MaterialDesignThemes" Version="5.1.0" />
     <PackageReference Include="Prism.Wpf" Version="8.1.97" />
     <PackageReference Include="ricaun.Revit.UI" Version="*" />
     <PackageReference Include="ricaun.Revit.Mvvm" Version="*" />
@@ -155,7 +154,18 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\CoreSettings\CoreSettings\CoreSettings.csproj" />
+    <Compile Update="Revit\Resources\RevitParameters.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>RevitParameters.resx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Update="Revit\Resources\RevitParameters.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>RevitParameters.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
   </ItemGroup>
 
 </Project>

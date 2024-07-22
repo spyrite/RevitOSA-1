@@ -5,8 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-using static RevitOSA.CoreSettings.ResourcesOLP.RevitParameters;
-using RevitOSA.CoreSettings.ResourcesOLP;
+using static RevitOSA.ExeMaterialManageTools.Resources.RevitParameters;
 using System.Windows.Media.Media3D;
 using Material = Autodesk.Revit.DB.Material;
 
@@ -31,7 +30,7 @@ namespace RevitOSA.ExeMaterialManageTools.Models
             RvtMaterial = rvtMaterial;
             Name = rvtMaterial.Name;
             Id = rvtMaterial.Id;
-            if (rvtMaterial.get_Parameter(new Guid(p_Material_Name)) != null) SpecName = rvtMaterial.get_Parameter(new Guid(p_Material_Name)).AsString();
+            if (rvtMaterial.get_Parameter(new Guid(ADSK_Material_Name)) != null) SpecName = rvtMaterial.get_Parameter(new Guid(ADSK_Material_Name)).AsString();
             if (rvtMaterial.get_Parameter(new Guid(ADSK_Material_Ref)) != null) Reference = rvtMaterial.get_Parameter(new Guid(ADSK_Material_Ref)).AsString();
             if (rvtMaterial.get_Parameter(new Guid(ADSK_Material_CountType)) != null) CountType = rvtMaterial.get_Parameter(new Guid(ADSK_Material_CountType)).AsInteger();
             if (rvtMaterial.get_Parameter(new Guid(ADSK_Material_Units)) != null) Units = rvtMaterial.get_Parameter(new Guid(ADSK_Material_Units)).AsString();
