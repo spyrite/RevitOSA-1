@@ -61,6 +61,42 @@ namespace RevitOSA.CoreSettings.ResourcesOLP {
         }
         
         /// <summary>
+        ///   Ищет локализованную строку, похожую на 3de5f1a4-d560-4fa8-a74f-25d250fb3401.
+        /// </summary>
+        public static string ADSK_Data_Grouping {
+            get {
+                return ResourceManager.GetString("ADSK_Data_Grouping", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на f1314dc8-abb2-477c-bfb6-b096760b90c1.
+        /// </summary>
+        public static string ADSK_Data_StructureGrouping {
+            get {
+                return ResourceManager.GetString("ADSK_Data_StructureGrouping", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на e1b06433-f527-403c-8986-af9a01e6be7f.
+        /// </summary>
+        public static string ADSK_Identity_SheetSet {
+            get {
+                return ResourceManager.GetString("ADSK_Identity_SheetSet", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на d979a266-c540-434d-8574-f503ccbb72c1.
+        /// </summary>
+        public static string ADSK_MassPerLength {
+            get {
+                return ResourceManager.GetString("ADSK_MassPerLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Ищет локализованную строку, похожую на 86d9bdff-680f-499d-b4fe-3c15bd427464.
         /// </summary>
         public static string ADSK_Material_CountType {
@@ -93,6 +129,15 @@ namespace RevitOSA.CoreSettings.ResourcesOLP {
         public static string OLP_FamVersion {
             get {
                 return ResourceManager.GetString("OLP_FamVersion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на a0f49ffc-bf68-4ea9-a494-4e487a3cce0f.
+        /// </summary>
+        public static string OLP_MassPerSquare {
+            get {
+                return ResourceManager.GetString("OLP_MassPerSquare", resourceCulture);
             }
         }
         

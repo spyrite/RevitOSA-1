@@ -140,7 +140,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Include="Revit\Command.cs" />
+    <None Include="Revit\AddOLPMassPerSquarePar.cs" />
   </ItemGroup>
 
   <!-- Fody -->

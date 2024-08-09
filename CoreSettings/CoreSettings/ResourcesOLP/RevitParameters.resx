@@ -117,6 +117,22 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="ADSK_Data_Grouping" xml:space="preserve">
+    <value>3de5f1a4-d560-4fa8-a74f-25d250fb3401</value>
+    <comment>Группирование</comment>
+  </data>
+  <data name="ADSK_Data_StructureGrouping" xml:space="preserve">
+    <value>f1314dc8-abb2-477c-bfb6-b096760b90c1</value>
+    <comment>Группа конструкций</comment>
+  </data>
+  <data name="ADSK_Identity_SheetSet" xml:space="preserve">
+    <value>e1b06433-f527-403c-8986-af9a01e6be7f</value>
+    <comment>Комплект чертежей</comment>
+  </data>
+  <data name="ADSK_MassPerLength" xml:space="preserve">
+    <value>d979a266-c540-434d-8574-f503ccbb72c1</value>
+    <comment>Масса погонного метра</comment>
+  </data>
   <data name="ADSK_Material_CountType" xml:space="preserve">
     <value>86d9bdff-680f-499d-b4fe-3c15bd427464</value>
     <comment>Материал. Тип подсчета</comment>
@@ -132,6 +148,10 @@
   <data name="OLP_FamVersion" xml:space="preserve">
     <value>8bd6f2e2-90e4-43c5-9f69-a3a4d4277238</value>
     <comment>Версия семейства в ФМ</comment>
+  </data>
+  <data name="OLP_MassPerSquare" xml:space="preserve">
+    <value>a0f49ffc-bf68-4ea9-a494-4e487a3cce0f</value>
+    <comment>Масса квадратного метра</comment>
   </data>
   <data name="OLP_Material_Code" xml:space="preserve">
     <value>b5675d33-fade-46b1-921b-0cab8eec101e</value>
