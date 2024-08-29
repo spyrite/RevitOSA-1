@@ -149,6 +149,14 @@
     <value>8bd6f2e2-90e4-43c5-9f69-a3a4d4277238</value>
     <comment>Версия семейства в ФМ</comment>
   </data>
+  <data name="OLP_Identity_NameKM" xml:space="preserve">
+    <value>b690a529-209a-4f09-b559-c0dd46db3ab3</value>
+    <comment>Наименование КМ</comment>
+  </data>
+  <data name="OLP_Identity_SheetReferenceКМ" xml:space="preserve">
+    <value>1e85ce67-de81-4289-a254-5bac711b1adb</value>
+    <comment>Обозначение КМ</comment>
+  </data>
   <data name="OLP_MassPerSquare" xml:space="preserve">
     <value>a0f49ffc-bf68-4ea9-a494-4e487a3cce0f</value>
     <comment>Масса квадратного метра</comment>
@@ -314,7 +322,7 @@
     <comment>Эталон</comment>
   </data>
   <data name="p_Amount" xml:space="preserve">
-    <value />
+    <value>8d057bb3-6ccd-4655-9165-55526691fe3a</value>
     <comment>Количество</comment>
   </data>
   <data name="p_Dims_Diameter" xml:space="preserve">
@@ -402,7 +410,7 @@
     <comment>Марка конструкции</comment>
   </data>
   <data name="p_Mark_Item" xml:space="preserve">
-    <value />
+    <value>92ae0425-031b-40a9-8904-023f7389963b</value>
     <comment>Марка изделия</comment>
   </data>
   <data name="p_Mark_Void" xml:space="preserve">

@@ -1,0 +1,30 @@
+﻿<Window x:Class="RevitOSA.ExeFamilyManageTools.Views.FolderNavigationWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:my="clr-namespace:RevitOSA.ExeFamilyManageTools.Models"
+        xmlns:local="clr-namespace:RevitOSA.ExeFamilyManageTools.Views"
+        xmlns:models="clr-namespace:RevitOSA.ExeFamilyManageTools.Models"
+        xmlns:viewmodels="clr-namespace:RevitOSA.ExeFamilyManageTools.ViewModels"
+        xmlns:IO="clr-namespace:System.IO;assembly=WindowsBase" 
+        d:DataContext="{d:DesignInstance Type=viewmodels:FolderNavigationVM}"
+        mc:Ignorable="d"
+        
+        Title="Обзор папок" Height="450" Width="800" ShowInTaskbar="False" WindowStartupLocation="CenterScreen" Topmost="True">
+
+    <Grid>
+        <TreeView ItemsSource="{Binding RootDirectoryItems}"
+>
+            <TreeView.Resources>
+                <HierarchicalDataTemplate DataType="{x:Type my:UserDirectory}" ItemsSource="{Binding Items}">
+                    <Label Content="{Binding Name}" />
+                </HierarchicalDataTemplate>
+                <DataTemplate DataType="{x:Type my:UserFile}">
+                    <Label Content="{Binding Name}" />
+                </DataTemplate>
+            </TreeView.Resources>
+        </TreeView>
+
+    </Grid>
+</Window>

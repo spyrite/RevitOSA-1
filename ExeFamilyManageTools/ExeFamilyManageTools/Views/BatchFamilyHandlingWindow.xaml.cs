@@ -1,4 +1,6 @@
-﻿using System;
+﻿using MahApps.Metro.Controls;
+using RevitOSA.ExeFamilyManageTools.ViewModels;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -12,16 +14,18 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 
-namespace RevitOSA.ExeFamilyManageTools
+namespace RevitOSA.ExeFamilyManageTools.Views
 {
-    /// <summary>
-    /// Логика взаимодействия для MainWindowVM.xaml
-    /// </summary>
-    public partial class MainWindow : Window
+    public partial class BatchFamilyHandlingWindow : MetroWindow
     {
-        public MainWindow()
+        private BatchFamilyHandlingVM _mainVM;
+
+        public BatchFamilyHandlingWindow()
         {
             InitializeComponent();
+
+            _mainVM = new BatchFamilyHandlingVM();
+            DataContext = _mainVM;
         }
     }
 }

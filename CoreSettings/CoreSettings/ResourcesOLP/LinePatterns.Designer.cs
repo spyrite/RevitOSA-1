@@ -61,29 +61,29 @@ namespace RevitOSA.CoreSettings.ResourcesOLP {
         }
         
         /// <summary>
-        ///   Ищет локализованную строку, похожую на 1П_Штриховая 4 мм.
+        ///   Ищет локализованную строку, похожую на 01_Штриховая_ш3 п2.
         /// </summary>
-        public static string dash4_Name {
+        public static string dash3_Name {
             get {
-                return ResourceManager.GetString("dash4_Name", resourceCulture);
+                return ResourceManager.GetString("dash3_Name", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Ищет локализованную строку, похожую на 3.5.
+        ///   Ищет локализованную строку, похожую на 3.
         /// </summary>
-        public static string dash4_Segment1 {
+        public static string dash3_Segment1 {
             get {
-                return ResourceManager.GetString("dash4_Segment1", resourceCulture);
+                return ResourceManager.GetString("dash3_Segment1", resourceCulture);
             }
         }
         
         /// <summary>
         ///   Ищет локализованную строку, похожую на 2.
         /// </summary>
-        public static string dash4_Segment2 {
+        public static string dash3_Segment2 {
             get {
-                return ResourceManager.GetString("dash4_Segment2", resourceCulture);
+                return ResourceManager.GetString("dash3_Segment2", resourceCulture);
             }
         }
     }

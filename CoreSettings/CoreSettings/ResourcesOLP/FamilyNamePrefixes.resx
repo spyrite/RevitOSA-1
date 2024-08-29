@@ -121,20 +121,52 @@
     <value>220</value>
     <comment>Закладные детали</comment>
   </data>
+  <data name="structure_ConcreteDetail" xml:space="preserve">
+    <value>352 353</value>
+    <comment>Детали КЖ</comment>
+  </data>
   <data name="structure_Fabric" xml:space="preserve">
-    <value>106 118 202 203 204</value>
+    <value>200 201 202 204 205 206 207 210 211</value>
     <comment>Заводские изделия (сборный железобетон, решетки, анкерные болты и т. п.)</comment>
+  </data>
+  <data name="structure_RebarIFC" xml:space="preserve">
+    <value>350 351</value>
+    <comment>IFC арматура</comment>
   </data>
   <data name="structure_RebarShape" xml:space="preserve">
     <value>260</value>
     <comment>Формы арматурных стержней</comment>
   </data>
+  <data name="structure_SteelBeam" xml:space="preserve">
+    <value>250 252 253 254 257</value>
+    <comment>Стальные балки</comment>
+  </data>
+  <data name="structure_SteelColumn" xml:space="preserve">
+    <value>240 242 243 244 247</value>
+    <comment>Стальные колонны</comment>
+  </data>
+  <data name="structure_SteelConnection" xml:space="preserve">
+    <value>300</value>
+    <comment>Стальные зулы</comment>
+  </data>
+  <data name="structure_SteelConnector" xml:space="preserve">
+    <value>311 314</value>
+    <comment>Стальные метизы</comment>
+  </data>
   <data name="structure_SteelDetail" xml:space="preserve">
-    <value>240 241 242 243 244 250 251 252 253 254 256 263 264 265 266 267 269</value>
+    <value>310</value>
     <comment>Стальные детали (уголки, пластины и т. п.)</comment>
   </data>
+  <data name="structure_SteelDetail_Child" xml:space="preserve">
+    <value>312 313</value>
+    <comment>Стальные детали вложенные (уголки, пластины и т. п.)</comment>
+  </data>
+  <data name="structure_SteelTruss" xml:space="preserve">
+    <value>248</value>
+    <comment>Стальные фермы</comment>
+  </data>
   <data name="structure_SteelUnit" xml:space="preserve">
-    <value>116 117 245 246 255 268 314</value>
+    <value>301 303 304 305 307 308</value>
     <comment>Стальные изделия (ограждения, стремянки и т. п.)</comment>
   </data>
   <data name="structure_Void" xml:space="preserve">

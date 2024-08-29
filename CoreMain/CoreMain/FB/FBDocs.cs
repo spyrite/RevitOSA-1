@@ -4,8 +4,14 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Document = Autodesk.Revit.DB.Document;
-using RevitOSA.CoreSettings.ResourcesFP;
+
 using RevitOSA.CoreMain.Caching;
+
+#if COMPANY_FP
+    using RevitOSA.CoreSettings.ResourcesFP;
+#else
+    using RevitOSA.CoreSettings.ResourcesOLP;
+#endif
 
 namespace RevitOSA.CoreMain.FB
 {
@@ -17,7 +23,15 @@ namespace RevitOSA.CoreMain.FB
         Fabric,
         ConcreteInsert,
         Void,
-        Unknow
+        Unknow,
+
+        ConcreteDetail,
+        RebarIFC,
+        SteelBeam,
+        SteelColumn,
+        SteelConnection,
+        SteelConnector,
+        SteelDetail_Child,
     }
 
     public enum WorksetStructureSuffix
@@ -221,7 +235,7 @@ namespace RevitOSA.CoreMain.FB
             public Int32 Right;
             public Int32 Bottom;
         }
-        #endregion*/
+#endregion*/
 
         /*public static void AddNewPaperSize(string printerName, string paperName, string paperSize)
         {
@@ -325,11 +339,19 @@ namespace RevitOSA.CoreMain.FB
                 {
                     LinePattern lp = lpe.GetLinePattern();
                     List<LinePatternSegment> lpSegments = lp.GetSegments().ToList();
+#if COMPANY_FP
                     lpSegments.First().Length = 3.5 / 304.8;
+#else
+                    lpSegments.First().Length = 3 / 304.8;
+#endif
                     lpSegments.Last().Length = 2 / 304.8;
                     lp.SetSegments(lpSegments);
                     lpe.SetLinePattern(lp);
+#if COMPANY_FP
                     lpe.Name = LinePatterns.dash4_Name;
+#else
+                    lpe.Name = LinePatterns.dash3_Name;
+#endif
                 }
             }
         }
@@ -362,10 +384,10 @@ namespace RevitOSA.CoreMain.FB
                 for (int i = 0; i < fDocCache.SharedFamilyParameterDatas.Count; i++)
                 {
                     FamilyParameterData data = fDocCache.SharedFamilyParameterDatas[i];
-#if R2024 || R2025
+
                     data.Parameter = doc.FamilyManager.ReplaceParameter(data.Parameter, data.SourceName + "_temp", data.GroupTypeId, data.IsInstance);
                     doc.FamilyManager.RenameParameter(data.Parameter, data.SourceName);
-#endif
+
                 }
 
                 List<ElementId> allSPEIds = new FilteredElementCollector(doc).OfClass(typeof(SharedParameterElement)).ToElementIds().ToList();
@@ -390,7 +412,7 @@ namespace RevitOSA.CoreMain.FB
                     {
                         ExternalDefinition extDef = definitionsByGuids[data.GuidAsString] as ExternalDefinition;
                         data.NewName = extDef.Name;
-#if R2024||R2025
+#if R2024 || R2025
                         data.Parameter = doc.FamilyManager.ReplaceParameter(data.Parameter, extDef, data.GroupTypeId, data.IsInstance);
                         fDocCache.ResharedFamilyParameterNames.Add(data.SourceName, data.NewName);
 #endif
@@ -463,6 +485,7 @@ namespace RevitOSA.CoreMain.FB
             {
                 case FamilyStructureClassification.RebarShape: break;
                 case FamilyStructureClassification.SteelDetail:
+#if COMPANY_FP
                     familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.p_Mark_Complicate_Length1, true));
                     familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.p_Mark_Complicate_Length2, true));
                     familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.p_Mark_Complicate_Length3, true));
@@ -471,12 +494,16 @@ namespace RevitOSA.CoreMain.FB
                     familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.p_Identity_Zone, true));
                     familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.p_Identity_Section, true));
                     familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.p_Amount, false));
+#endif
                     familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.p_Dims_InRunningMeters, false));
                     familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.p_Dims_Length, true));
                     familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.p_Mass, true));
                     familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.p_Mark_Construction, true));
                     familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.p_Mark_Item, true));
                     familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.p_Material, true));
+
+
+
                     List<FamilyParameterData> standardFPDs = new List<FamilyParameterData>
                     {
                         FamilyStandardParameters.MassDensity,
@@ -490,28 +517,44 @@ namespace RevitOSA.CoreMain.FB
                     }
                     break;
                 case FamilyStructureClassification.SteelUnit:
+
+#if COMPANY_FP
                     familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.p_Identity_Zone, true));
                     familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.p_Identity_Section, true));
                     familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.p_Amount, false));
+#else
+                    //ќбщие параметры
                     familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.p_Dims_InRunningMeters, false));
                     familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.p_Mass, true));
                     familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.p_Mark_Construction, true));
                     familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.p_Mark_Item, true));
                     familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.p_Identity_Name, false));
+                    familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.p_Identity_SheetReference, false));
+                    familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.ADSK_Data_Grouping, true));
+                    familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.ADSK_Data_StructureGrouping, true));
+                    familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.ADSK_Identity_SheetSet, true));
+                    familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.p_Identity_MainElement, true));
+                    familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.p_Identity_Level, true));
+
+#endif
+                    //ѕараметры семейства
                     standardFPDs = new List<FamilyParameterData>
                     {
                         FamilyStandardParameters.MassDensity,
                         FamilyStandardParameters.SubComponentVisibility,
                         FamilyStandardParameters.SubComponentMaterial
                     };
+
+                    //ќпределение параметра как параметр экземлп€ра или как параметр типа
                     for (int i = 0; i < standardFPDs.Count; i++)
                     {
                         FamilyParameterData fpd = standardFPDs[i];
-                        if (i == 1) fpd.IsInstance = true;
-                        else fpd.IsInstance = false;
+                        if (i == 0) fpd.IsInstance = false;
+                        else fpd.IsInstance = true;
                         familyParameterDatas.Add(fpd);
                     }
                     break;
+
                 case FamilyStructureClassification.Fabric:
                     familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.p_Identity_Zone, true));
                     familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.p_Identity_Section, true));
@@ -543,14 +586,12 @@ namespace RevitOSA.CoreMain.FB
             }
             foreach (FamilyParameterData fpd in familyParameterDatas)
             {
-#if R2024 || R2025
                 if (fpd.ExternalDefinition != null)
                     try { fm.AddParameter(fpd.ExternalDefinition, fpd.GroupTypeId, fpd.IsInstance); }
                     catch { }
                 else
                     try { fm.AddParameter(fpd.SourceName, fpd.GroupTypeId, fpd.SpecTypeId, fpd.IsInstance); }
                     catch { }
-#endif
             }
         }
 
@@ -583,10 +624,14 @@ namespace RevitOSA.CoreMain.FB
             List<Definition> defs = new List<Definition>();
             foreach (DefinitionGroup gr in spf.Groups) defs.AddRange(gr.Definitions);
             Dictionary<string, Definition> definitionsByGuids = new Dictionary<string, Definition>();
-            foreach (Definition def in defs) definitionsByGuids.Add((def as ExternalDefinition).GUID.ToString(), def);
+            foreach (Definition def in defs)
+            {
+                string guid = (def as ExternalDefinition).GUID.ToString();
+                if (!definitionsByGuids.Keys.Contains(guid)) definitionsByGuids.Add(guid, def);
+            }
+                
             return definitionsByGuids;
         }
-
     }
 
     public static class SchemaCreator

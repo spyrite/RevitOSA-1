@@ -70,11 +70,29 @@ namespace RevitOSA.CoreSettings.ResourcesOLP {
         }
         
         /// <summary>
-        ///   Ищет локализованную строку, похожую на 106 118 202 203 204.
+        ///   Ищет локализованную строку, похожую на 352 353.
+        /// </summary>
+        public static string structure_ConcreteDetail {
+            get {
+                return ResourceManager.GetString("structure_ConcreteDetail", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на 200 201 202 204 205 206 207 210 211.
         /// </summary>
         public static string structure_Fabric {
             get {
                 return ResourceManager.GetString("structure_Fabric", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на 350 351.
+        /// </summary>
+        public static string structure_RebarIFC {
+            get {
+                return ResourceManager.GetString("structure_RebarIFC", resourceCulture);
             }
         }
         
@@ -88,7 +106,43 @@ namespace RevitOSA.CoreSettings.ResourcesOLP {
         }
         
         /// <summary>
-        ///   Ищет локализованную строку, похожую на 240 241 242 243 244 250 251 252 253 254 256 263 264 265 266 267 269.
+        ///   Ищет локализованную строку, похожую на 250 252 253 254 257.
+        /// </summary>
+        public static string structure_SteelBeam {
+            get {
+                return ResourceManager.GetString("structure_SteelBeam", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на 240 242 243 244 247.
+        /// </summary>
+        public static string structure_SteelColumn {
+            get {
+                return ResourceManager.GetString("structure_SteelColumn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на 300.
+        /// </summary>
+        public static string structure_SteelConnection {
+            get {
+                return ResourceManager.GetString("structure_SteelConnection", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на 311 314.
+        /// </summary>
+        public static string structure_SteelConnector {
+            get {
+                return ResourceManager.GetString("structure_SteelConnector", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на 310.
         /// </summary>
         public static string structure_SteelDetail {
             get {
@@ -97,7 +151,25 @@ namespace RevitOSA.CoreSettings.ResourcesOLP {
         }
         
         /// <summary>
-        ///   Ищет локализованную строку, похожую на 116 117 245 246 255 268 314.
+        ///   Ищет локализованную строку, похожую на 312 313.
+        /// </summary>
+        public static string structure_SteelDetail_Child {
+            get {
+                return ResourceManager.GetString("structure_SteelDetail_Child", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на 248.
+        /// </summary>
+        public static string structure_SteelTruss {
+            get {
+                return ResourceManager.GetString("structure_SteelTruss", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на 301 303 304 305 307 308.
         /// </summary>
         public static string structure_SteelUnit {
             get {

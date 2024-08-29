@@ -21,7 +21,9 @@ namespace RevitOSA.ExeFamilyManageTools
             new Guid(ADSK_Data_StructureGrouping),
             new Guid(ADSK_Identity_SheetSet),
             new Guid(p_Mark_Construction),
-            new Guid(p_Identity_Level)
+            new Guid(p_Mark_Item),
+            new Guid(p_Identity_Level),
+            new Guid(p_Identity_MainElement),
         };
 
         private List<string> _paramterStrKeys = new List<string>
@@ -57,11 +59,14 @@ namespace RevitOSA.ExeFamilyManageTools
                             Element elem = inputData.Doc.GetElement(id);
                             foreach (Guid guid in _parameterGuids)
                             {
-                                FamilyParameter famSharedPar = fm.get_Parameter(guid);
                                 Parameter elemSharedPar = elem.get_Parameter(guid);
-                                int i = _parameterGuids.IndexOf(guid);
-                                if (i < 2 && famPars[i] != null) fm.AssociateElementParameterToFamilyParameter(elemSharedPar, famPars[i]);
-                                else if (elemSharedPar != null && famSharedPar != null) fm.AssociateElementParameterToFamilyParameter(elemSharedPar, famSharedPar);
+                                if (elemSharedPar != null)
+                                {
+                                    FamilyParameter famSharedPar = fm.get_Parameter(guid);
+                                    int i = _parameterGuids.IndexOf(guid);
+                                    if (i < 2 && famPars[i] != null) fm.AssociateElementParameterToFamilyParameter(elemSharedPar, famPars[i]);
+                                    else if (elemSharedPar != null && famSharedPar != null) fm.AssociateElementParameterToFamilyParameter(elemSharedPar, famSharedPar);
+                                }    
                             }
                         }
 

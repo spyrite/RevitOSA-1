@@ -117,13 +117,13 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="dash4_Name" xml:space="preserve">
-    <value>1П_Штриховая 4 мм</value>
+  <data name="dash3_Name" xml:space="preserve">
+    <value>01_Штриховая_ш3 п2</value>
   </data>
-  <data name="dash4_Segment1" xml:space="preserve">
-    <value>3.5</value>
+  <data name="dash3_Segment1" xml:space="preserve">
+    <value>3</value>
   </data>
-  <data name="dash4_Segment2" xml:space="preserve">
+  <data name="dash3_Segment2" xml:space="preserve">
     <value>2</value>
   </data>
 </root>

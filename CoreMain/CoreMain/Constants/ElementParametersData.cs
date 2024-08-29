@@ -65,7 +65,11 @@ namespace RevitOSA.CoreMain.FB
 
         public static FamilyParameterData MassDensity = new FamilyParameterData
         {
+#if COMPANY_FP
             SourceName = "Плотность материала",
+#else
+            SourceName = "Материал_Плотность",
+#endif
 #if R2024 || R2025
             GroupTypeId = GroupTypeId.Materials,
             SpecTypeId = SpecTypeId.MassDensity
@@ -196,6 +200,7 @@ namespace RevitOSA.CoreMain.FB
 #else
         private static readonly Dictionary<string, BuiltInParameterGroup> definitionGroupTypeIds = new Dictionary<string, BuiltInParameterGroup>
         {
+#if COMPANY_FP
             { p_Mark_Complicate_Length1, BuiltInParameterGroup.PG_OVERALL_LEGEND },
             { p_Mark_Complicate_Length2, BuiltInParameterGroup.PG_OVERALL_LEGEND },
             { p_Mark_Complicate_Length3, BuiltInParameterGroup.PG_OVERALL_LEGEND },
@@ -211,16 +216,51 @@ namespace RevitOSA.CoreMain.FB
             { p_Mark_Item, BuiltInParameterGroup.PG_IDENTITY_DATA },
             { p_Material, BuiltInParameterGroup.PG_MATERIALS },
             { p_Identity_Name, BuiltInParameterGroup.PG_OVERALL_LEGEND },
-            { p_Identity_SheetReference, BuiltInParameterGroup.PG_OVERALL_LEGEND }
-        };
+            { p_Identity_SheetReference, BuiltInParameterGroup.PG_OVERALL_LEGEND },
+#else
+            { p_Amount, BuiltInParameterGroup.PG_COUPLER_ARRAY },
+            { p_Mass, BuiltInParameterGroup.PG_DATA },
+            { p_Mark_Construction, BuiltInParameterGroup.PG_IDENTITY_DATA },
+            { p_Mark_Item, BuiltInParameterGroup.PG_IDENTITY_DATA },
+            { p_Material, BuiltInParameterGroup.PG_MATERIALS },
+            { ADSK_Data_Grouping, BuiltInParameterGroup.PG_GENERAL },
+            { ADSK_Data_StructureGrouping, BuiltInParameterGroup.PG_DATA },
+            { ADSK_Identity_SheetSet, BuiltInParameterGroup.PG_GENERAL },
+            { ADSK_MassPerLength, BuiltInParameterGroup.PG_DATA },
+            { ADSK_Material_CountType, BuiltInParameterGroup.PG_MATERIALS },
+            { ADSK_Material_Ref, BuiltInParameterGroup.PG_MATERIALS },
+            { ADSK_Material_Units, BuiltInParameterGroup.PG_MATERIALS },
+            { OLP_FamVersion, BuiltInParameterGroup.INVALID },
+            { OLP_MassPerSquare, BuiltInParameterGroup.PG_DATA },
+            { OLP_Material_Code, BuiltInParameterGroup.PG_MATERIALS },
+            { p_Dims_Diameter, BuiltInParameterGroup.PG_GEOMETRY },
+            { p_Dims_Elevation, BuiltInParameterGroup.PG_GEOMETRY },
+            { p_Dims_Height, BuiltInParameterGroup.PG_GEOMETRY },
+            { p_Dims_InRunningMeters, BuiltInParameterGroup.PG_DATA },
+            { p_Dims_Length, BuiltInParameterGroup.PG_GEOMETRY },
+            { p_Dims_Thickness, BuiltInParameterGroup.PG_GEOMETRY },
+            { p_Dims_Width, BuiltInParameterGroup.PG_GEOMETRY },
+            { p_Identity_Building, BuiltInParameterGroup.PG_GENERAL },
+            { p_Identity_Level, BuiltInParameterGroup.PG_GENERAL },
+            { p_Identity_MainElement, BuiltInParameterGroup.PG_DATA },
+            { p_Identity_Name, BuiltInParameterGroup.PG_TEXT },
+            { p_Identity_SheetReference, BuiltInParameterGroup.PG_TEXT },
 #endif
+#endif
+        };
+
 
         private static Dictionary<string, Definition> definitionsByGuid;
 
         public static void InitializeForShared(Document doc)
         {
             DefinitionFile spf = doc.Application.OpenSharedParameterFile();
+#if COMPANY_FP
             if (spf != null && spf.Filename == "P:\\Общие параметры\\1П_Общие параметры.txt")
+#else
+
+            if (spf != null && spf.Filename == "\\\\DISKSTATION\\Производство\\Ревит\\REVIT_SETUP\\06_Файл_общих_параметров\\OLP_ФОП_2019.txt")
+#endif
             {
                 definitionsByGuid = AdaptUtils.GetDefinitionsByGuids(spf);
             }
@@ -231,9 +271,7 @@ namespace RevitOSA.CoreMain.FB
             if (Guid.TryParse(guid, out _) && definitionsByGuid != null && definitionsByGuid.ContainsKey(guid))
             {
                 fpd.ExternalDefinition = definitionsByGuid[guid] as ExternalDefinition;
-#if R2024 || R2025
                 fpd.GroupTypeId = definitionGroupTypeIds[guid];
-#endif
                 fpd.IsInstance = isInstance;
             }
             return fpd;

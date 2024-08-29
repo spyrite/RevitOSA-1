@@ -133,6 +133,24 @@ namespace RevitOSA.CoreSettings.ResourcesOLP {
         }
         
         /// <summary>
+        ///   Ищет локализованную строку, похожую на b690a529-209a-4f09-b559-c0dd46db3ab3.
+        /// </summary>
+        public static string OLP_Identity_NameKM {
+            get {
+                return ResourceManager.GetString("OLP_Identity_NameKM", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на 1e85ce67-de81-4289-a254-5bac711b1adb.
+        /// </summary>
+        public static string OLP_Identity_SheetReferenceКМ {
+            get {
+                return ResourceManager.GetString("OLP_Identity_SheetReferenceКМ", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Ищет локализованную строку, похожую на a0f49ffc-bf68-4ea9-a494-4e487a3cce0f.
         /// </summary>
         public static string OLP_MassPerSquare {
@@ -151,7 +169,7 @@ namespace RevitOSA.CoreSettings.ResourcesOLP {
         }
         
         /// <summary>
-        ///   Ищет локализованную строку, похожую на .
+        ///   Ищет локализованную строку, похожую на 8d057bb3-6ccd-4655-9165-55526691fe3a.
         /// </summary>
         public static string p_Amount {
             get {
@@ -349,7 +367,7 @@ namespace RevitOSA.CoreSettings.ResourcesOLP {
         }
         
         /// <summary>
-        ///   Ищет локализованную строку, похожую на .
+        ///   Ищет локализованную строку, похожую на 92ae0425-031b-40a9-8904-023f7389963b.
         /// </summary>
         public static string p_Mark_Item {
             get {

@@ -12,7 +12,7 @@ namespace RevitOSA.CoreSettings.Properties {
     
     
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.VisualStudio.Editors.SettingsDesigner.SettingsSingleFileGenerator", "17.9.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.VisualStudio.Editors.SettingsDesigner.SettingsSingleFileGenerator", "17.10.0.0")]
     public sealed partial class Docs : global::System.Configuration.ApplicationSettingsBase {
         
         private static Docs defaultInstance = ((Docs)(global::System.Configuration.ApplicationSettingsBase.Synchronized(new Docs())));
@@ -85,7 +85,7 @@ namespace RevitOSA.CoreSettings.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        [global::System.Configuration.DefaultSettingValueAttribute("True")]
         public bool families_stuctClass_DeterminateAuto {
             get {
                 return ((bool)(this["families_stuctClass_DeterminateAuto"]));

@@ -152,8 +152,7 @@ namespace RevitOSA.CoreMain.Caching
         private void GetFamilyStructureClassification()
         {
             StructureClassification = FamilyStructureClassification.Unknow;
-            Family family = Doc.OwnerFamily;
-            string prefix = family.Name.Split('_').FirstOrDefault();
+            string prefix = Doc.Title.Split('_').FirstOrDefault();
             if (prefix != null)
             {
                 if (FamilyNamePrefixes.structure_RebarShape.Contains(prefix)) StructureClassification = FamilyStructureClassification.RebarShape;
@@ -162,6 +161,16 @@ namespace RevitOSA.CoreMain.Caching
                 else if (FamilyNamePrefixes.structure_Fabric.Contains(prefix)) StructureClassification = FamilyStructureClassification.Fabric;
                 else if (FamilyNamePrefixes.structure_CI.Contains(prefix)) StructureClassification = FamilyStructureClassification.ConcreteInsert;
                 else if (FamilyNamePrefixes.structure_Void.Contains(prefix)) StructureClassification = FamilyStructureClassification.Void;
+
+#if COMPANY_OLP
+                else if (FamilyNamePrefixes.structure_ConcreteDetail.Contains(prefix)) StructureClassification = FamilyStructureClassification.ConcreteDetail;
+                else if (FamilyNamePrefixes.structure_RebarIFC.Contains(prefix)) StructureClassification = FamilyStructureClassification.RebarIFC;
+                else if (FamilyNamePrefixes.structure_SteelBeam.Contains(prefix)) StructureClassification = FamilyStructureClassification.SteelBeam;
+                else if (FamilyNamePrefixes.structure_SteelColumn.Contains(prefix)) StructureClassification = FamilyStructureClassification.SteelColumn;
+                else if (FamilyNamePrefixes.structure_SteelConnection.Contains(prefix)) StructureClassification = FamilyStructureClassification.SteelConnection;
+                else if (FamilyNamePrefixes.structure_SteelConnector.Contains(prefix)) StructureClassification = FamilyStructureClassification.SteelConnector;
+                else if (FamilyNamePrefixes.structure_SteelDetail_Child.Contains(prefix)) StructureClassification = FamilyStructureClassification.SteelDetail_Child;
+#endif
             }
         }
     }
