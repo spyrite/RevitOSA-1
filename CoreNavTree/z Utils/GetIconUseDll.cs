@@ -45,7 +45,7 @@ namespace Utils
         }
 
         public ShellIcon() { }
-        public static Icon GetSmallIcon(string fileName)
+        /*public static Icon GetSmallIcon(string fileName)
         {
             IntPtr hImgSmall; //the handle to the system image list
             SHFILEINFO shinfo = new SHFILEINFO();
@@ -71,6 +71,6 @@ namespace Utils
                 // to do, test registry??
                 return null;
             }
-        }
+        }*/
     }
 }

@@ -1244,7 +1244,7 @@ namespace RevitOSA.CoreMain.FB
                 origin + XYZ.BasisX * 10 + XYZ.BasisY * 10,
                 origin + XYZ.BasisX * 10 - XYZ.BasisY * 10
             };
-#if R2024 || R2025
+#if R2023 || R2024 || R2025
             List<CurveLoop> tempHostProfile = new List<CurveLoop> { new CurveLoop() };
             tempHostProfile.First().Append(Line.CreateBound(points[0], points[1]));
             tempHostProfile.First().Append(Line.CreateBound(points[1], points[2]));
@@ -1269,7 +1269,7 @@ namespace RevitOSA.CoreMain.FB
             double tokenY = 1;
             if (movement.RD.Angle2 < 0) tokenY = -1;
             Line slopeArrow = Line.CreateBound(origin, origin + XYZ.BasisX * Math.Cos(tempFloorHostAngleData.Last()) * tokenX + XYZ.BasisY * Math.Sin(tempFloorHostAngleData.Last()) * tokenY);
-#if R2024 || R2025
+#if R2023 || R2024 || R2025
             Floor tempFloorHost = Floor.Create(doc, tempHostProfile, floorTypeId, levelId, true, slopeArrow, 0);
 #else
             Floor tempFloorHost = doc.Create.NewFloor(tempHostProfile, floorType, level, true);

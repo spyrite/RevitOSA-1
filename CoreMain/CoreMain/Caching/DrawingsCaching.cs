@@ -2,7 +2,7 @@
 using RevitOSA.CoreMain.Assistants;
 using RevitOSA.CoreMain.Caching;
 using RevitOSA.CoreMain.FB;
-using RevitOSA.CoreSettings.ResourcesOLP;
+
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -13,8 +13,11 @@ using System.Text;
 using System.Threading.Tasks;
 
 #if COMPANY_FP
+using RevitOSA.CoreSettings.ResourcesFP;
 using static RevitOSA.CoreSettings.ResourcesFP.RevitParameters;
+
 #else
+using RevitOSA.CoreSettings.ResourcesOLP;
 using static RevitOSA.CoreSettings.ResourcesOLP.RevitParameters;
 #endif
 
@@ -305,7 +308,7 @@ namespace RevitOSA.CoreMain.Caching
             public Dictionary<string, string> CalculatedValues;
             public ScheduleSortOrder Order;
 
-#if R2024 || R2025
+#if R2023 || R2024 || R2025
             public ForgeTypeId DataType;
 #else
             public ParameterType DataType;
@@ -391,7 +394,21 @@ namespace RevitOSA.CoreMain.Caching
 
                 if (sgfData.Field.ParameterId != ElementId.InvalidElementId)
                 {
-#if R2024 || R2025
+#if R2023
+                    if (sgfData.Field.ParameterId.IntegerValue < 0)
+                    {
+                        Element elem = new FilteredElementCollector(doc, Schedule.Id).WhereElementIsNotElementType().First();
+                        Parameter par = ElementParametersAssistant.GetParameterFromElement(elem, sgfData.Field.ParameterId);
+                        sgfData.DataType = par.Definition.GetDataType();
+                    }
+                    else
+                    {
+                        ParameterElement parElem = doc.GetElement(sgfData.Field.ParameterId) as ParameterElement;
+                        InternalDefinition def = parElem.GetDefinition();
+                        sgfData.DataType = def.GetDataType();
+                    }
+
+#elif R2024 || R2025
                     if (sgfData.Field.ParameterId.Value < 0)
                     {
                         Element elem = new FilteredElementCollector(doc, Schedule.Id).WhereElementIsNotElementType().First();
@@ -404,6 +421,7 @@ namespace RevitOSA.CoreMain.Caching
                         InternalDefinition def = parElem.GetDefinition();
                         sgfData.DataType = def.GetDataType();
                     }
+
 #else
                     if (sgfData.Field.ParameterId.IntegerValue < 0)
                     {
@@ -583,7 +601,7 @@ namespace RevitOSA.CoreMain.Caching
                 if (re != null)
                 {
                     ParameterValueProvider pvp = new ParameterValueProvider(filterData.ParId);
-#if R2024 || R2025
+#if R2023 || R2024 || R2025
                     filterRule = new FilterStringRule(pvp, re, filterData.Value.ToString());
 #else
                     filterRule = new FilterStringRule(pvp, re, filterData.Value.ToString(), true);

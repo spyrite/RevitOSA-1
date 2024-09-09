@@ -1234,7 +1234,7 @@ namespace RevitOSA.CoreMain.FB
         }
 
 
-        internal static void UpdateExistAssemblyTypeList(Document doc)
+        public static void UpdateExistAssemblyTypeList(Document doc)
         {
             FilteredElementCollector collector = new FilteredElementCollector(doc).OfClass(typeof(AssemblyType));
             ExistAssemblyTypeIds = collector.ToElementIds().ToList();

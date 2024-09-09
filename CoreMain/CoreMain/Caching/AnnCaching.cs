@@ -38,7 +38,7 @@ namespace RevitOSA.CoreMain.Caching
             TagType = _doc.GetElement(tag.GetTypeId()) as FamilySymbol;
 
             GetTaggedElementXY();
-#if R2024 || R2025
+#if R2023 || R2024 || R2025
             List<Reference> taggedRefs = tag.GetTaggedReferences().ToList();
 #else
             Reference taggedRef = tag.GetTaggedReference();
@@ -48,7 +48,7 @@ namespace RevitOSA.CoreMain.Caching
             HasLeader = tag.HasLeader;
             if (HasLeader)
             {
-#if R2024 || R2025
+#if R2023 || R2024 || R2025
                 if (tag.HasLeaderElbow(taggedRefs.First())) LeaderElbow = tag.GetLeaderElbow(taggedRefs.First());
                 if (tag.LeaderEndCondition == LeaderEndCondition.Free) LeaderEnd = tag.GetLeaderEnd(taggedRefs.First());
 #else
@@ -64,7 +64,7 @@ namespace RevitOSA.CoreMain.Caching
 
         private void GetTaggedElementXY()
         {
-#if R2024 || R2025
+#if R2023 || R2024 || R2025
             Element elem = (from id in Tag.GetTaggedLocalElementIds()
                                    select _doc.GetElement(id)).FirstOrDefault();
 #else

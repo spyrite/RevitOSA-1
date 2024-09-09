@@ -20,6 +20,11 @@ namespace RevitOSA.ExeFamilyManageTools
         
         public Result Execute(ExternalCommandData commandData, ref string message, ElementSet elementSet)
         {
+
+#if R2023 || R2024 || R2025
+            message = "Данной версией REVIT команда не поддерживается";
+            return Result.Failed;
+#else
             InputData inputData = new(commandData);
 
             if (inputData.Doc.IsFamilyDocument)
@@ -78,6 +83,7 @@ namespace RevitOSA.ExeFamilyManageTools
                 message = "Активный документ не является семейством";
                 return Result.Failed;
             }
+#endif
         }
     }
 }

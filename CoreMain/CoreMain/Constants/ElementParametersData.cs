@@ -70,7 +70,7 @@ namespace RevitOSA.CoreMain.FB
 #else
             SourceName = "Материал_Плотность",
 #endif
-#if R2024 || R2025
+#if R2023 || R2024 || R2025
             GroupTypeId = GroupTypeId.Materials,
             SpecTypeId = SpecTypeId.MassDensity
 #else
@@ -81,7 +81,7 @@ namespace RevitOSA.CoreMain.FB
         public static FamilyParameterData SectionArea = new FamilyParameterData
         {
             SourceName = "Площадь сечения",
-#if R2024 || R2025
+#if R2023 || R2024 || R2025
             GroupTypeId = GroupTypeId.AnalysisResults,
             SpecTypeId = SpecTypeId.Area,
 #else
@@ -92,7 +92,7 @@ namespace RevitOSA.CoreMain.FB
         public static FamilyParameterData SubComponentVisibility = new FamilyParameterData
         {
             SourceName = "Видимость деталей",
-#if R2024 || R2025
+#if R2023 || R2024 || R2025
             GroupTypeId = GroupTypeId.Visibility,
             SpecTypeId = SpecTypeId.Boolean.YesNo,
 #else
@@ -103,7 +103,7 @@ namespace RevitOSA.CoreMain.FB
         public static FamilyParameterData SubComponentMaterial = new FamilyParameterData
         {
             SourceName = "Материал деталей",
-#if R2024 || R2025
+#if R2023 || R2024 || R2025
             GroupTypeId = GroupTypeId.Materials,
             SpecTypeId = SpecTypeId.Reference.Material,
 #else
@@ -114,7 +114,7 @@ namespace RevitOSA.CoreMain.FB
         public static FamilyParameterData Material = new FamilyParameterData
         {
             SourceName = "Материал",
-#if R2024 || R2025
+#if R2023 || R2024 || R2025
             GroupTypeId = GroupTypeId.Materials,
             SpecTypeId = SpecTypeId.Reference.Material
 #else
@@ -125,7 +125,7 @@ namespace RevitOSA.CoreMain.FB
         public static FamilyParameterData Length_Nominal = new FamilyParameterData
         {
             SourceName = "Длина_Номинальная",
-#if R2024 || R2025
+#if R2023 || R2024 || R2025
             GroupTypeId = GroupTypeId.Geometry,
             SpecTypeId = SpecTypeId.Length,
 #else
@@ -136,7 +136,7 @@ namespace RevitOSA.CoreMain.FB
         public static FamilyParameterData Length_Model = new FamilyParameterData
         {
             SourceName = "Длина_Конструктивная",
-#if R2024 || R2025
+#if R2023 || R2024 || R2025
             GroupTypeId = GroupTypeId.Geometry,
             SpecTypeId = SpecTypeId.Length,
 #else
@@ -147,7 +147,7 @@ namespace RevitOSA.CoreMain.FB
         public static FamilyParameterData Width_Nominal = new FamilyParameterData
         {
             SourceName = "Ширина_Номинальная",
-#if R2024 || R2025
+#if R2023 || R2024 || R2025
             GroupTypeId = GroupTypeId.Geometry,
             SpecTypeId = SpecTypeId.Length,
 #else
@@ -158,7 +158,7 @@ namespace RevitOSA.CoreMain.FB
         public static FamilyParameterData Width_Model = new FamilyParameterData
         {
             SourceName = "Ширина_Конструктивная",
-#if R2024 || R2025
+#if R2023 || R2024 || R2025
             GroupTypeId = GroupTypeId.Geometry,
             SpecTypeId = SpecTypeId.Length,
 #else
@@ -169,7 +169,7 @@ namespace RevitOSA.CoreMain.FB
         public static FamilyParameterData Height = new FamilyParameterData
         {
             SourceName = "Высота",
-#if R2024 || R2025
+#if R2023 || R2024 || R2025
             GroupTypeId = GroupTypeId.Geometry,
             SpecTypeId = SpecTypeId.Length,
 #else
@@ -177,7 +177,7 @@ namespace RevitOSA.CoreMain.FB
             SpecTypeId = ParameterType.Length
 #endif
         };
-#if R2024 || R2025
+#if R2023 || R2024 || R2025
         private static readonly Dictionary<string, ForgeTypeId> definitionGroupTypeIds = new Dictionary<string, ForgeTypeId>
         {
             { p_Mark_Complicate_Length1, GroupTypeId.OverallLegend },
@@ -246,9 +246,8 @@ namespace RevitOSA.CoreMain.FB
             { p_Identity_Name, BuiltInParameterGroup.PG_TEXT },
             { p_Identity_SheetReference, BuiltInParameterGroup.PG_TEXT },
 #endif
-#endif
         };
-
+#endif
 
         private static Dictionary<string, Definition> definitionsByGuid;
 
