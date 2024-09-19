@@ -20,12 +20,13 @@ namespace RevitOSA.TestDrive
             List<Element> elems = (from id in inputData.SelectedElemIds
                                   select inputData.Doc.GetElement(id)).ToList();
 
-            using(Transaction tx = new(inputData.Doc, "RevitOSA: Мониторинг маркировки"))
+            using (Transaction tx = new(inputData.Doc, "RevitOSA: Мониторинг маркировки"))
             {
                 foreach (Element elem in elems)
                 {
-                    
-                }    
+
+                }
+            }
 
             return Result.Succeeded;
         }
