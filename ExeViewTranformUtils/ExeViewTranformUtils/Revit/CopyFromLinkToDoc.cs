@@ -54,7 +54,14 @@ namespace RevitOSA.ExeViewTranformUtils
                 foreach (RevitLinkInstance link in links)
                 {
                     Document linkDoc = link.GetLinkDocument();
+
+#if R2019
+                    XYZ movementVec = (new FilteredElementCollector(linkDoc).OfCategory(BuiltInCategory.OST_ProjectBasePoint).FirstElement() as BasePoint).SharedPosition;
+#else
+
                     XYZ movementVec = BasePoint.GetProjectBasePoint(linkDoc).SharedPosition;
+#endif                    
+
                     Transform transform = Transform.CreateTranslation(movementVec);
 
                     
