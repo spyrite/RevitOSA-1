@@ -8,7 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace RevitOSA.ExeSelectionTools.Revit
+namespace RevitOSA.ExeSelectionTools
 {
     [Transaction(TransactionMode.ReadOnly)]
     public class SelectOutOfGroupElements : IExternalCommand
