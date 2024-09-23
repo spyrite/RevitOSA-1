@@ -13,7 +13,7 @@ using static System.Windows.Forms.LinkLabel;
 namespace RevitOSA.ExeScheduleTools
 {
     [Transaction(TransactionMode.Manual)]
-    public class SetScheduleFilters : IExternalCommand
+    public class SetScheduleFilterIncludeToSchedule : IExternalCommand
     {
         public Result Execute(ExternalCommandData commandData, ref string message, ElementSet elements)
         {
