@@ -58,6 +58,10 @@ EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ExeScheduleTools", "ExeScheduleTools\ExeScheduleTools.csproj", "{A86CC0DF-64E8-45C9-AA3F-FAF04C962058}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ExeProjectTools", "ExeProjectTools\ExeProjectTools.csproj", "{7C8F12BE-6C07-4B87-9606-D295CA17785D}"
+	ProjectSection(ProjectDependencies) = postProject
+		{31B331A3-9BD4-4CA6-B75F-467AB3F95238} = {31B331A3-9BD4-4CA6-B75F-467AB3F95238}
+		{5285E836-E185-4D04-9305-00B9FF7F1CBA} = {5285E836-E185-4D04-9305-00B9FF7F1CBA}
+	EndProjectSection
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ExeWoodenTools", "ExeWoodenTools\ExeWoodenTools.csproj", "{1A1FBD21-DDCE-4094-9540-6028B0EFE410}"
 EndProject

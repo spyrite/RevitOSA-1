@@ -133,11 +133,47 @@ namespace RevitOSA.CoreSettings.ResourcesOLP {
         }
         
         /// <summary>
+        ///   Ищет локализованную строку, похожую на 8041b079-cbc7-478a-90bc-4bdcfbf29f7e.
+        /// </summary>
+        public static string OLP_Identity_NameConstr {
+            get {
+                return ResourceManager.GetString("OLP_Identity_NameConstr", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на 9e7310f9-6100-41d4-aba0-df76a5b7f32b.
+        /// </summary>
+        public static string OLP_Identity_NameItem {
+            get {
+                return ResourceManager.GetString("OLP_Identity_NameItem", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Ищет локализованную строку, похожую на b690a529-209a-4f09-b559-c0dd46db3ab3.
         /// </summary>
         public static string OLP_Identity_NameKM {
             get {
                 return ResourceManager.GetString("OLP_Identity_NameKM", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на 5b4cdc84-360d-4dde-b0fb-60c8a26d9043.
+        /// </summary>
+        public static string OLP_Identity_SheetReferenceConstr {
+            get {
+                return ResourceManager.GetString("OLP_Identity_SheetReferenceConstr", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на a1b2ab58-d5e7-45bf-b811-2611101d7d4c.
+        /// </summary>
+        public static string OLP_Identity_SheetReferenceItem {
+            get {
+                return ResourceManager.GetString("OLP_Identity_SheetReferenceItem", resourceCulture);
             }
         }
         
@@ -165,6 +201,24 @@ namespace RevitOSA.CoreSettings.ResourcesOLP {
         public static string OLP_Material_Code {
             get {
                 return ResourceManager.GetString("OLP_Material_Code", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на 476aa446-b9ab-4f3c-99ea-7d2740b0ed8b.
+        /// </summary>
+        public static string OLP_Name_Len1 {
+            get {
+                return ResourceManager.GetString("OLP_Name_Len1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на 48fbbced-b848-4a55-9f48-154f582579f1.
+        /// </summary>
+        public static string OLP_Name_Suffix {
+            get {
+                return ResourceManager.GetString("OLP_Name_Suffix", resourceCulture);
             }
         }
         

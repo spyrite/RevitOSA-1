@@ -457,4 +457,28 @@
     <value>fde0eeec-96b1-43ab-bfc7-e9725052835e</value>
     <comment>Штамп. Раздел проекта</comment>
   </data>
+  <data name="OLP_Identity_NameItem" xml:space="preserve">
+    <value>9e7310f9-6100-41d4-aba0-df76a5b7f32b</value>
+    <comment>Наименование изделия</comment>
+  </data>
+  <data name="OLP_Identity_SheetReferenceItem" xml:space="preserve">
+    <value>a1b2ab58-d5e7-45bf-b811-2611101d7d4c</value>
+    <comment>Обозначение изделия</comment>
+  </data>
+  <data name="OLP_Identity_NameConstr" xml:space="preserve">
+    <value>8041b079-cbc7-478a-90bc-4bdcfbf29f7e</value>
+    <comment>Наименование конструкции</comment>
+  </data>
+  <data name="OLP_Identity_SheetReferenceConstr" xml:space="preserve">
+    <value>5b4cdc84-360d-4dde-b0fb-60c8a26d9043</value>
+    <comment>Обозначение конструкции</comment>
+  </data>
+  <data name="OLP_Name_Len1" xml:space="preserve">
+    <value>476aa446-b9ab-4f3c-99ea-7d2740b0ed8b</value>
+    <comment>Наименование. Длина 1</comment>
+  </data>
+  <data name="OLP_Name_Suffix" xml:space="preserve">
+    <value>48fbbced-b848-4a55-9f48-154f582579f1</value>
+    <comment>Наименование. Суффикс</comment>
+  </data>
 </root>

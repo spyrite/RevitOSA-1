@@ -184,4 +184,9 @@
     <PackageReference Include="Revit_All_Main_Versions_API_x64" Version="$(RevitVersion).*" IncludeAssets="build; compile" PrivateAssets="All" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\CoreMain\CoreMain\CoreMain.csproj" />
+    <ProjectReference Include="..\CoreSettings\CoreSettings\CoreSettings.csproj" />
+  </ItemGroup>
+
 </Project>

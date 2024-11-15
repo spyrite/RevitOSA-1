@@ -5,7 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace ExeProjectTools.Revit.Commands
+namespace RevitOSA.ExeProjectTools
 {
     [Transaction(TransactionMode.Manual)]
     public class ReloadProjectBindings : IExternalCommand
