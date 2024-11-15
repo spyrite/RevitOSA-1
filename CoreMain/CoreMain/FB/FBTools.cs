@@ -1880,6 +1880,14 @@ namespace RevitOSA.CoreMain.FB
             tempHost.SetShape(new List<GeometryObject> { solid });
             doc.Regenerate();
         }
+        public static DirectShape CreateDirectShapeFromSolid(Document doc, Solid solid, BuiltInCategory category)
+        {
+            Category cat = Category.GetCategory(doc, category);
+            DirectShape tempHost = DirectShape.CreateElement(doc, cat.Id);
+            tempHost.SetShape(new List<GeometryObject> { solid });
+            doc.Regenerate();
+            return tempHost;
+        }
         public static void CreateLine(Document doc, XYZ p0, XYZ p1, XYZ yVec)
         {
             Line line = Line.CreateBound(p0, p1);
