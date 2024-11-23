@@ -54,7 +54,7 @@ namespace RevitOSA.TestDrive
                             FilteredElementCollector groupToModifyBeamsCol = new FilteredElementCollector(doc, groupToModify.GetMemberIds()).OfCategory(BuiltInCategory.OST_StructuralFraming);
                             foreach (Element beam in groupToModifyBeamsCol)
                             {
-                                Parameter par = beam.get_Parameter(new Guid(p_Amount));
+                                Parameter par = beam.get_Parameter(new Guid("8d057bb3-6ccd-4655-9165-55526691fe3a"));
                                 par.Set(444);
                             }
                         }
