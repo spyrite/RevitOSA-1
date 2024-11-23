@@ -10,7 +10,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace CoreMain.Selection
+namespace RevitOSA.CoreMain.Selection
 {
     public static class SetElemIds
     {
@@ -151,7 +151,7 @@ namespace CoreMain.Selection
         public static void FamilyInstancesFromFamilySymbolSelection(InputData inputData, out List<Element> sourceElems)
         {
             List<Element> elems = (from id in inputData.SelectedElemIds select inputData.Doc.GetElement(id)).ToList();
-            List<FamilySymbol> syms = elems.FindAll(elem => (elem is FamilySymbol)).Cast<FamilySymbol>().ToList();
+            List<FamilySymbol> syms = elems.FindAll(elem => elem is FamilySymbol).Cast<FamilySymbol>().ToList();
             sourceElems = new List<Element>();
             foreach (FamilySymbol sym in syms)
             {

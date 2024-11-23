@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Autodesk.Revit.UI.Selection;
 using Autodesk.Revit.UI;
+using RevitOSA.CoreMain.Selection;
 
 using DocsSettings = RevitOSA.CoreSettings.Properties.Docs;
 
@@ -44,7 +45,7 @@ namespace RevitOSA.CoreMain.Caching
         public Autodesk.Revit.ApplicationServices.Application App;
         public UIDocument UIDoc;
         public Document Doc;
-        public Selection UISel;
+        public Autodesk.Revit.UI.Selection.Selection UISel;
         public List<ElementId> SelectedElemIds;
         public ElementId SelectedElemId;
         public View View;

@@ -8,7 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace RevitOSA.TestDrive.Revit
+namespace RevitOSA.TestDrive
 {
     [Transaction(TransactionMode.Manual)]
     public class Command5 : IExternalCommand

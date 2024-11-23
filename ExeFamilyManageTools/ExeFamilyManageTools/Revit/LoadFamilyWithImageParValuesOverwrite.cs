@@ -1,6 +1,7 @@
 ﻿using Autodesk.Revit.Attributes;
 using Autodesk.Revit.DB;
 using Autodesk.Revit.UI;
+using RestSharp;
 using RevitOSA.CoreMain.Caching;
 using System;
 using System.Collections.Generic;
@@ -9,6 +10,7 @@ using System.Linq;
 using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
+using Parameter = Autodesk.Revit.DB.Parameter;
 
 namespace RevitOSA.ExeFamilyManageTools
 {
@@ -23,9 +25,19 @@ namespace RevitOSA.ExeFamilyManageTools
         {
             public Family Fam = fam;
             public string Name = fam.Name;
+
+#if R2023 || R2024 || R2025
+            public List<string> ImageParNames = fam.Document.GetElement(fam.GetFamilySymbolIds().First()).Parameters.Cast<Parameter>().ToList()
+                                                            .FindAll(par => (par.Definition as InternalDefinition).GetParameterTypeId() == ParameterTypeId.AllModelImage
+                                                            && (par.Definition as InternalDefinition).BuiltInParameter == BuiltInParameter.INVALID).Select(par => par.Definition.Name).ToList();
+
+#else
             public List<string> ImageParNames = fam.Document.GetElement(fam.GetFamilySymbolIds().First()).Parameters.Cast<Parameter>().ToList()
                                                             .FindAll(par => par.Definition.ParameterType == ParameterType.Image
                                                             && (par.Definition as InternalDefinition).BuiltInParameter == BuiltInParameter.INVALID).Select(par => par.Definition.Name).ToList();
+#endif
+
+
             public List<string> TempSymNames = fam.GetFamilySymbolIds().Select(id => fam.Document.GetElement(id).get_Parameter(BuiltInParameter.SYMBOL_NAME_PARAM).AsString() + "_temp").ToList();
             public string TempFamilyPath = TempDirectory + fam.Name + ".rfa";
             public string TempFamilyTypeCatalogPath = TempDirectory + fam.Name + ".txt";

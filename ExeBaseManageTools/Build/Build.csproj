@@ -11,11 +11,12 @@
 
   <ItemGroup>
     <PackageReference Include="ricaun.Nuke.PackageBuilder" Version="*" />
+    <PackageReference Include="System.Formats.Asn1" Version="6.0.1" />
   </ItemGroup>
 
   <ItemGroup>
     <None Include="..\.github\workflows\*.yml" LinkBase="ci" />
-    <None Include=".github\**\*"/>
-    <None Include=".nuke\*"/>
+    <None Include=".github\**\*" />
+    <None Include=".nuke\*" />
   </ItemGroup>
 </Project>

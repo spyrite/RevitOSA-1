@@ -1991,7 +1991,7 @@ namespace RevitOSA.CoreMain.FB
                 targetElem.get_Parameter(BuiltInParameter.ELEM_PARTITION_PARAM).Set(worksetId);
         }
 
-        public static void HostsHighlight(Selection uiSel, List<Element> reinf)
+        public static void HostsHighlight(Autodesk.Revit.UI.Selection.Selection uiSel, List<Element> reinf)
         {
             List<ElementId> hostIds = new List<ElementId>();
             foreach (Element elem in reinf)
@@ -2076,7 +2076,7 @@ namespace RevitOSA.CoreMain.FB
             {
                 if (reinfIds.Count > 0) hosts[0].Document.Delete(reinfIds);
             }
-            public void Highlight(Selection uiSel) { uiSel.SetElementIds(reinfIds); }
+            public void Highlight(Autodesk.Revit.UI.Selection.Selection uiSel) { uiSel.SetElementIds(reinfIds); }
 
             private void SetReinfIds()
             {
