@@ -328,6 +328,8 @@ namespace RevitOSA.CoreMain.FB
             public double Segment2Length;
         }
 
+
+
         public static void ReplaceRefPlaneLinePatternElementByDash4(Document doc, out ElementId rpCatLPEId)
         {
             rpCatLPEId = Category.GetCategory(doc, BuiltInCategory.OST_CLines).GetLinePatternId(GraphicsStyleType.Projection);

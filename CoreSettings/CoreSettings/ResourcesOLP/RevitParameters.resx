@@ -355,7 +355,7 @@
   </data>
   <data name="p_Identity_Building" xml:space="preserve">
     <value>eaa57141-68d3-4f89-8272-246328f8e77b</value>
-    <comment>Здание</comment>
+    <comment>Номер здания</comment>
   </data>
   <data name="p_Identity_Level" xml:space="preserve">
     <value>f59036bb-fa3d-40a8-bcf6-f6bbc54f26b6</value>
@@ -363,7 +363,7 @@
   </data>
   <data name="p_Identity_MainElement" xml:space="preserve">
     <value>8df083dd-dcf5-410c-b984-f3e38f4d4314</value>
-    <comment>Главная деталь</comment>
+    <comment>Главная деталь конструкции</comment>
   </data>
   <data name="p_Identity_Name" xml:space="preserve">
     <value>e6e0f5cd-3e26-485b-9342-23882b20eb43</value>
@@ -480,5 +480,13 @@
   <data name="OLP_Name_Suffix" xml:space="preserve">
     <value>48fbbced-b848-4a55-9f48-154f582579f1</value>
     <comment>Наименование. Суффикс</comment>
+  </data>
+  <data name="ADSK_Identity_MainItemElement" xml:space="preserve">
+    <value>7b011a82-6ead-45ee-a188-7a7721dfb452</value>
+    <comment>Главная деталь изделия</comment>
+  </data>
+  <data name="OLP_Identity_BuildingSection" xml:space="preserve">
+    <value>4f9a558c-61b9-4c38-a08c-a25465aa8abd</value>
+    <comment>Номер секции</comment>
   </data>
 </root>

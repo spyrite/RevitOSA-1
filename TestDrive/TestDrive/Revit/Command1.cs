@@ -18,28 +18,30 @@ namespace RevitOSA.TestDrive
 {
     [Transaction(TransactionMode.Manual)]
     public class Command1 : IExternalCommand
-    {       
+    {
         public Result Execute(ExternalCommandData commandData, ref string message, ElementSet elementSet)
         {
             InputData inputData = new InputData(commandData);
 
-            string matName = "55_ПВХ Ø50_ГОСТ 19034-82";
+            Dictionary<string, string> matNames = new Dictionary<string, string>()
+            {
+                { "30_Гидроизоляция_Праймер ТЕХНОНИКОЛЬ №01", "Праймер битумный ТЕХНОНИКОЛЬ №01" },
+                { "30_Гидроизоляция_Мембрана ПЛАНТЕР Д", "Геосинтетическая мембрана ПЛАНТЕР Д" },
+                { "30_Гидроизоляция_Мастика ТЕХНОНИКОЛЬ №21", "Мастика кровельная и гидроизоляционная ТЕХНОНИКОЛЬ №21" },
+                { "30_Гидроизоляция_Лента PLANTERBAND DUO", "Лента самоклеящаяся PLANTERBAND DUO" },
+                { "90_Прочее_ПВХ D50", "ПВХ ⌀50"}
+            };
 
-            List<string> matNames = (from mat in new FilteredElementCollector(inputData.Doc).OfClass(typeof(Material)).Cast<Material>()
-                                     select mat.Name).ToList();
-
-            Material material = (from mat in new FilteredElementCollector(inputData.Doc).OfClass(typeof(Material)).Cast<Material>()
-                                 where mat.Name == matName
-                                 select mat).FirstOrDefault();
-
-            if (material != null) 
+            List<Material> materials = new FilteredElementCollector(inputData.Doc).OfClass(typeof(Material)).Cast<Material>().ToList().FindAll(m => matNames.Keys.Contains(m.Name));
+            
+            if (materials.Any()) 
             {
                 using (Transaction tx = new Transaction(inputData.Doc, "RevitOSA: Тестовый процесс"))
                 {
                     tx.Start();
 
+                    foreach (Material mat in materials) mat.get_Parameter(new Guid(p_Material_Name)).Set(matNames[mat.Name]);
                     //material.get_Parameter(new Guid(p_Material_Name)).Set(matName.Split('_').Last().Replace(":", ""));
-                    material.get_Parameter(new Guid(p_Material_Name)).Set("Трубка 305 ТВ-40, 50");
 
                     tx.Commit();
                 }

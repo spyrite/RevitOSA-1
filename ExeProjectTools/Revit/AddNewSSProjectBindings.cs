@@ -60,13 +60,16 @@ namespace RevitOSA.ExeProjectTools
             {
                 tx.Start();
 
-                for (int i = 0; i < 5; i++)
+                for (int i = 0; i < 4; i++)
                 {
                     Definition def = definitions.Find(d => (d is ExternalDefinition) && (d as ExternalDefinition).GUID == _parameterGuids[i]);
                     if (def != null)
                     {
                         InstanceBinding binding = new InstanceBinding(_parameterCategorySets[i]);
-                        map.Insert(def, binding);
+                        map.Insert(def, binding, BuiltInParameterGroup.PG_TEXT);
+
+                        InternalDefinition intDef = SharedParameterElement.Lookup(doc, _parameterGuids[i])?.GetDefinition();
+                        if(intDef.ParameterType == ParameterType.Text) intDef.SetAllowVaryBetweenGroups(doc, true);
                     }
                 }
 

@@ -79,6 +79,15 @@ namespace RevitOSA.CoreSettings.ResourcesOLP {
         }
         
         /// <summary>
+        ///   Ищет локализованную строку, похожую на 7b011a82-6ead-45ee-a188-7a7721dfb452.
+        /// </summary>
+        public static string ADSK_Identity_MainItemElement {
+            get {
+                return ResourceManager.GetString("ADSK_Identity_MainItemElement", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Ищет локализованную строку, похожую на e1b06433-f527-403c-8986-af9a01e6be7f.
         /// </summary>
         public static string ADSK_Identity_SheetSet {
@@ -129,6 +138,15 @@ namespace RevitOSA.CoreSettings.ResourcesOLP {
         public static string OLP_FamVersion {
             get {
                 return ResourceManager.GetString("OLP_FamVersion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на 4f9a558c-61b9-4c38-a08c-a25465aa8abd.
+        /// </summary>
+        public static string OLP_Identity_BuildingSection {
+            get {
+                return ResourceManager.GetString("OLP_Identity_BuildingSection", resourceCulture);
             }
         }
         
