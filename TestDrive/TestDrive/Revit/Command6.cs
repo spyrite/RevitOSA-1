@@ -9,7 +9,6 @@ using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows.Controls;
-using static RevitOSA.CoreSettings.ResourcesOLP.RevitParameters;
 using Group = Autodesk.Revit.DB.Group;
 
 namespace RevitOSA.TestDrive
