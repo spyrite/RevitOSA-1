@@ -3,12 +3,13 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:mah="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:RevitOSA.ExeViewTranformUtils.Views"
         xmlns:viewmodels="clr-namespace:RevitOSA.ExeViewTranformUtils.ViewModels" 
         d:DataContext="{d:DesignInstance Type=viewmodels:CopyRVTViewVM}"
         mc:Ignorable="d"
-        Title="Копирование видов" Height="450" Width="800">
+        Title="Копирование видов" Height="600" Width="550">
 
     <mah:MetroWindow.Resources>
         <ResourceDictionary>
@@ -21,6 +22,9 @@
                 <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Controls.AnimatedTabControl.xaml" />
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
+        
+
+
     </mah:MetroWindow.Resources>
 
     <Grid>
@@ -31,8 +35,68 @@
         </Grid.RowDefinitions>
 
         <!--Строка 0-->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
+            <TextBlock Text="Выбранная связь:" 
+                       HorizontalAlignment="Left" 
+                       VerticalAlignment="Center" 
+                       Margin="10,0,0,0"/>
+            <ComboBox ItemsSource="{Binding Path = RVTLinks}"
+                      DisplayMemberPath="Title"
+                      SelectedItem="{Binding Path = SelectedRVTLinkDoc}"
+                      HorizontalAlignment="Left" 
+                      VerticalAlignment="Center" 
+                      Margin="10,0,0,0"
+                      Width="370">
+            </ComboBox>
+        </StackPanel>
+
         <!--Строка 1-->
-        <!--Строка 2-->
+        <ListView x:Name ="listView1" Grid.Row="1" 
+                  ItemsSource="{Binding RVTLinkViewPlans}"
+                  Style="{StaticResource MetroListView}"
+                  Margin="0,0,0,20">
+
+            <ListView.View>
+                <GridView>
+                    <GridView.ColumnHeaderContainerStyle>
+                        <Style TargetType="GridViewColumnHeader"
+                               BasedOn="{StaticResource MetroGridViewColumnHeader}">
+                            <Setter Property="HorizontalContentAlignment" Value="Center" />
+                            <Setter Property="BorderThickness" Value="1"/>
+                            <Setter Property="Height" Value="40"/>
+                        </Style>
+
+                    </GridView.ColumnHeaderContainerStyle>
+                    <GridView.Columns>
+                        <GridViewColumn Header="Имя вида в плане"
+                                        Width="350"
+                                        DisplayMemberBinding="{Binding Path=Name}"/>
+                        <GridViewColumn Header="Связанный уровень"
+                                        Width="150"
+                                        DisplayMemberBinding="{Binding Path=GenLevel.Name}"/>
+
+                    </GridView.Columns>
+                </GridView>
+            </ListView.View>
+        </ListView>
         
+        <!--Строка 2-->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+            <Button CommandParameter="{Binding SelectedItems, ElementName=listView1}"
+                    Command ="{Binding CopyViewsCommand}"
+                    Content="Копировать" 
+                    Width ="90" 
+                    Height="30" 
+                    Margin="0,0,10,0"/>
+            <Button Content="Отмена" Width ="90" Height="30" Margin="0,0,10,0">
+                <i:Interaction.Triggers>
+                    <i:EventTrigger EventName="Click">
+                        <i:CallMethodAction MethodName="Close"
+                                            TargetObject="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Window }}"/>
+                    </i:EventTrigger>
+                </i:Interaction.Triggers>
+            </Button>
+        </StackPanel>
+
     </Grid>
 </mah:MetroWindow>

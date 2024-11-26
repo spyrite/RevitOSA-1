@@ -1,4 +1,5 @@
 ﻿using MahApps.Metro.Controls;
+using RevitOSA.ExeViewTranformUtils.ViewModels;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -17,13 +18,13 @@ namespace RevitOSA.ExeViewTranformUtils.Views
 {
     public partial class CopyRVTViewView : MetroWindow
     {
-        private CopyRVTViewView _mainVM;
+        private CopyRVTViewVM _mainVM;
 
         public CopyRVTViewView()
         {
             InitializeComponent();
 
-            _mainVM = new CopyRVTViewView();
+            _mainVM = new CopyRVTViewVM();
             DataContext = _mainVM;
         }
     }

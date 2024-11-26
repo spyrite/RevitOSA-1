@@ -2,6 +2,8 @@
 using Autodesk.Revit.DB;
 using Autodesk.Revit.UI;
 using RevitOSA.CoreMain.Caching;
+using RevitOSA.ExeViewTranformUtils.ViewModels;
+using RevitOSA.ExeViewTranformUtils.Views;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,6 +15,15 @@ namespace RevitOSA.ExeViewTranformUtils
     [Transaction(TransactionMode.Manual)]
     public class CopyFromLinkToDoc : IExternalCommand
     {
+        public static Autodesk.Revit.ApplicationServices.Application App;
+        public static Document Doc;
+        public static List<Document> RVTLinks;
+
+        internal static CopyRVTViewVM ViewModel;
+        internal static CopyRVTViewView View;
+
+        public List<ViewSection> SourceViewPlans;
+
         private List<ViewSection> _sourceViewSections;
         private List<ViewSchedule> _sourceViewSchedules;
         private ElementFilter viewerFilter = new ElementCategoryFilter(BuiltInCategory.OST_Viewers);
@@ -21,8 +32,38 @@ namespace RevitOSA.ExeViewTranformUtils
         public Result Execute(ExternalCommandData commandData, ref string message, ElementSet elements)
         {
             InputData inputData = new(commandData);
+            App = inputData.App;
+            Doc = inputData.Doc;
+            RVTLinks = new FilteredElementCollector(Doc).OfClass(typeof(RevitLinkInstance))
+                                                        .Cast<RevitLinkInstance>()
+                                                        .Select(link => link.GetLinkDocument())
+                                                        .Distinct()
+                                                        .Where(doc => doc != null)
+                                                        .ToList();
 
-            List<RevitLinkInstance> links = (from id in inputData.SelectedElemIds
+            if (!RVTLinks.Any())
+            {
+                message = "Для выполнения команды активный документ должен содержать хотя бы одну связь Revit.";
+                return Result.Failed;
+            }
+
+            View = new CopyRVTViewView();
+            ViewModel = View.DataContext as CopyRVTViewVM;
+            try
+            {
+                View.Show();
+                return Result.Succeeded;
+            }
+            catch (Exception ex)
+            {
+                TaskDialog.Show("Ошибка запуска", ex.StackTrace);
+                return Result.Failed;
+            }
+
+
+
+
+            /*List<RevitLinkInstance> links = (from id in inputData.SelectedElemIds
                                              where inputData.Doc.GetElement(id) is RevitLinkInstance
                                              select inputData.Doc.GetElement(id) as RevitLinkInstance).ToList();
 
@@ -95,6 +136,31 @@ namespace RevitOSA.ExeViewTranformUtils
                 tx.Commit();
             }
 
+            return Result.Succeeded;*/
+        }
+        public static Result CopyViews()
+        {
+            Document linkDoc = ViewModel.SelectedRVTLinkDoc;
+
+#if R2019
+            YZ movementVec = (new FilteredElementCollector(linkDoc).OfCategory(BuiltInCategory.OST_ProjectBasePoint).FirstElement() as BasePoint).SharedPosition;
+#else
+            XYZ movementVec = BasePoint.GetProjectBasePoint(linkDoc).SharedPosition;
+#endif               
+            Transform transform = Transform.CreateTranslation(movementVec);
+
+            using (Transaction tx = new Transaction(Doc, "RevitOSA: Копирование видов"))
+            {
+                FailureHandlingOptions failureOpt = tx.GetFailureHandlingOptions();
+                failureOpt.SetForcedModalHandling(false);
+                tx.SetFailureHandlingOptions(failureOpt);
+
+                tx.Start();
+
+     
+
+                tx.Commit();
+            }
             return Result.Succeeded;
         }
     }
