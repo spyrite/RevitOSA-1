@@ -10,6 +10,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
+using static RevitOSA.CoreSettings.ResourcesOLP.RevitParameters;
+
 namespace RevitOSA.ExeViewTranformUtils
 {
     [Transaction(TransactionMode.Manual)]
@@ -22,12 +24,13 @@ namespace RevitOSA.ExeViewTranformUtils
         internal static CopyRVTViewVM ViewModel;
         internal static CopyRVTViewView View;
 
-        public List<ViewSection> SourceViewPlans;
+        private List<Level> _levels;
 
-        private List<ViewSection> _sourceViewSections;
+        //Поля от старого кода
+        /*private List<ViewSection> _sourceViewSections;
         private List<ViewSchedule> _sourceViewSchedules;
         private ElementFilter viewerFilter = new ElementCategoryFilter(BuiltInCategory.OST_Viewers);
-        private ElementFilter viewSectionFilter = new ElementClassFilter(typeof(ViewSection));
+        private ElementFilter viewSectionFilter = new ElementClassFilter(typeof(ViewSection));*/
 
         public Result Execute(ExternalCommandData commandData, ref string message, ElementSet elements)
         {
@@ -43,8 +46,10 @@ namespace RevitOSA.ExeViewTranformUtils
 
             if (!RVTLinks.Any())
             {
-                message = "Для выполнения команды активный документ должен содержать хотя бы одну связь Revit.";
-                return Result.Failed;
+                TaskDialog.Show("RevitOSA: Копирование видов",
+                                "Для выполнения команды активный документ должен содержать хотя бы одну связь Revit.",
+                                TaskDialogCommonButtons.Ok);
+                return Result.Cancelled;
             }
 
             View = new CopyRVTViewView();
@@ -56,13 +61,14 @@ namespace RevitOSA.ExeViewTranformUtils
             }
             catch (Exception ex)
             {
-                TaskDialog.Show("Ошибка запуска", ex.StackTrace);
+                TaskDialog taskDialog = new TaskDialog("RevitOSA: Копирование видов");
+                taskDialog.MainContent = "Ошибка запуска: " + ex.Message;
+                taskDialog.MainInstruction = ex.StackTrace;
+                taskDialog.Show();
                 return Result.Failed;
             }
 
-
-
-
+            //Старый код
             /*List<RevitLinkInstance> links = (from id in inputData.SelectedElemIds
                                              where inputData.Doc.GetElement(id) is RevitLinkInstance
                                              select inputData.Doc.GetElement(id) as RevitLinkInstance).ToList();
@@ -138,30 +144,78 @@ namespace RevitOSA.ExeViewTranformUtils
 
             return Result.Succeeded;*/
         }
-        public static Result CopyViews()
-        {
-            Document linkDoc = ViewModel.SelectedRVTLinkDoc;
 
-#if R2019
-            YZ movementVec = (new FilteredElementCollector(linkDoc).OfCategory(BuiltInCategory.OST_ProjectBasePoint).FirstElement() as BasePoint).SharedPosition;
+        public Result CopyViews()
+        {
+            int copiedViewsSuccess = 0;
+            int copiedViewsFailed = 0;
+            Document linkDoc = ViewModel.SelectedRVTLinkDoc;
+            List<ViewPlan> sourceViewPlans = ViewModel.SelectedRVTViews;
+            _levels = new FilteredElementCollector(Doc).OfClass(typeof(Level)).Cast<Level>().ToList();
+
+            //Надо ли?
+/*#if R2019
+            XYZ movementVec1 = (new FilteredElementCollector(linkDoc).OfCategory(BuiltInCategory.OST_ProjectBasePoint).FirstElement() as BasePoint).SharedPosition;
 #else
-            XYZ movementVec = BasePoint.GetProjectBasePoint(linkDoc).SharedPosition;
-#endif               
-            Transform transform = Transform.CreateTranslation(movementVec);
+            XYZ movementVec1 = BasePoint.GetProjectBasePoint(linkDoc).SharedPosition;
+#endif*/
+
+            
 
             using (Transaction tx = new Transaction(Doc, "RevitOSA: Копирование видов"))
             {
-                FailureHandlingOptions failureOpt = tx.GetFailureHandlingOptions();
-                failureOpt.SetForcedModalHandling(false);
-                tx.SetFailureHandlingOptions(failureOpt);
+                FailureHandlingOptions failureHandlingOptions = tx.GetFailureHandlingOptions();
+                failureHandlingOptions.SetFailuresPreprocessor(new SupressWarnings());
+                tx.SetFailureHandlingOptions(failureHandlingOptions);
 
                 tx.Start();
 
-     
+                foreach (ViewPlan sourceViewPlan in sourceViewPlans)
+                {
+                    Transform transform = Transform.CreateTranslation(GetMovementVec2(sourceViewPlan));
+                    try
+                    {
+                        ElementTransformUtils.CopyElements(linkDoc, [sourceViewPlan.Id], Doc, transform, null);
+                        copiedViewsSuccess++;
+                    }
+                    catch (Exception ex) { copiedViewsFailed++; }
+                }
+                
 
                 tx.Commit();
             }
+
+            TaskDialog.Show("RevitOSA: Копирование видов",
+                            $"Скопированных успешно видов: {copiedViewsSuccess}\n" +
+                            $"Нескопированных видов:       {copiedViewsFailed}\n",
+                            TaskDialogCommonButtons.Ok);
+
             return Result.Succeeded;
+        }
+
+
+        private XYZ GetMovementVec2(ViewPlan sourceViewPlan)
+        {
+            Level sourceLevel = sourceViewPlan.GenLevel;
+            double n_Level = sourceLevel.get_Parameter(new Guid(p_Identity_Level)).AsDouble();
+            Level targetLevel = _levels.Find(l => l.get_Parameter(new Guid(p_Identity_Level)).AsDouble() == n_Level);
+
+            XYZ movementVec = new XYZ (0, 0, targetLevel.Elevation - sourceLevel.Elevation);
+            return movementVec;
+        }
+
+        public class SupressWarnings : IFailuresPreprocessor
+        {
+            public FailureProcessingResult PreprocessFailures(FailuresAccessor failuresAccessor)
+            {
+                IList<FailureMessageAccessor> failures = failuresAccessor.GetFailureMessages();
+
+                foreach (FailureMessageAccessor fail in failures)
+                    if (fail.GetSeverity() == FailureSeverity.Warning)
+                        failuresAccessor.DeleteWarning(fail);
+
+                return FailureProcessingResult.Continue;
+            }
         }
     }
 }
