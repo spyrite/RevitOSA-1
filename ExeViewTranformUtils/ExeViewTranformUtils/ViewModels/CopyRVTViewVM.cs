@@ -51,10 +51,7 @@ namespace RevitOSA.ExeViewTranformUtils.ViewModels
         private void CopyViews(object selectedItems)
         {
             SelectedRVTViews = ((IList)selectedItems).Cast<ViewPlan>().ToList();
-            /*await RevitTask.RunAsync((uiApp) =>
-            {
-                CopyFromLinkToDoc.CopyViews();
-            });*/
+            CopyFromLinkToDoc.CopyViews();
         }
     }
 }

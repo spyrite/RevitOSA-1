@@ -10,8 +10,6 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-using static RevitOSA.CoreSettings.ResourcesOLP.RevitParameters;
-
 namespace RevitOSA.ExeViewTranformUtils
 {
     [Transaction(TransactionMode.Manual)]
@@ -24,7 +22,7 @@ namespace RevitOSA.ExeViewTranformUtils
         internal static CopyRVTViewVM ViewModel;
         internal static CopyRVTViewView View;
 
-        private List<Level> _levels;
+        private static List<Level> _levels;
 
         //Поля от старого кода
         /*private List<ViewSection> _sourceViewSections;
@@ -47,7 +45,7 @@ namespace RevitOSA.ExeViewTranformUtils
             if (!RVTLinks.Any())
             {
                 TaskDialog.Show("RevitOSA: Копирование видов",
-                                "Для выполнения команды активный документ должен содержать хотя бы одну связь Revit.",
+                                "Для выполнения команды активный документ должен содержать хотя бы одну загруженную связь Revit.",
                                 TaskDialogCommonButtons.Ok);
                 return Result.Cancelled;
             }
@@ -56,7 +54,7 @@ namespace RevitOSA.ExeViewTranformUtils
             ViewModel = View.DataContext as CopyRVTViewVM;
             try
             {
-                View.Show();
+                View.ShowDialog();
                 return Result.Succeeded;
             }
             catch (Exception ex)
@@ -145,8 +143,9 @@ namespace RevitOSA.ExeViewTranformUtils
             return Result.Succeeded;*/
         }
 
-        public Result CopyViews()
+        public static Result CopyViews()
         {
+            View.Close();
             int copiedViewsSuccess = 0;
             int copiedViewsFailed = 0;
             Document linkDoc = ViewModel.SelectedRVTLinkDoc;
@@ -165,6 +164,8 @@ namespace RevitOSA.ExeViewTranformUtils
             using (Transaction tx = new Transaction(Doc, "RevitOSA: Копирование видов"))
             {
                 FailureHandlingOptions failureHandlingOptions = tx.GetFailureHandlingOptions();
+                failureHandlingOptions.SetForcedModalHandling(false);
+                failureHandlingOptions.SetDelayedMiniWarnings(false);
                 failureHandlingOptions.SetFailuresPreprocessor(new SupressWarnings());
                 tx.SetFailureHandlingOptions(failureHandlingOptions);
 
@@ -172,9 +173,10 @@ namespace RevitOSA.ExeViewTranformUtils
 
                 foreach (ViewPlan sourceViewPlan in sourceViewPlans)
                 {
-                    Transform transform = Transform.CreateTranslation(GetMovementVec2(sourceViewPlan));
+                    
                     try
                     {
+                        Transform transform = Transform.CreateTranslation(GetMovementVec2(sourceViewPlan));
                         ElementTransformUtils.CopyElements(linkDoc, [sourceViewPlan.Id], Doc, transform, null);
                         copiedViewsSuccess++;
                     }
@@ -187,21 +189,30 @@ namespace RevitOSA.ExeViewTranformUtils
 
             TaskDialog.Show("RevitOSA: Копирование видов",
                             $"Скопированных успешно видов: {copiedViewsSuccess}\n" +
-                            $"Нескопированных видов:       {copiedViewsFailed}\n",
+                            $"Нескопированных видов: {copiedViewsFailed}\n",
                             TaskDialogCommonButtons.Ok);
 
             return Result.Succeeded;
         }
 
 
-        private XYZ GetMovementVec2(ViewPlan sourceViewPlan)
+        private static XYZ GetMovementVec2(ViewPlan sourceViewPlan)
         {
+            Guid levelParGuid = new ("f59036bb-fa3d-40a8-bcf6-f6bbc54f26b6");
+            Guid buildingParGuid = new("eaa57141-68d3-4f89-8272-246328f8e77b");
             Level sourceLevel = sourceViewPlan.GenLevel;
-            double n_Level = sourceLevel.get_Parameter(new Guid(p_Identity_Level)).AsDouble();
-            Level targetLevel = _levels.Find(l => l.get_Parameter(new Guid(p_Identity_Level)).AsDouble() == n_Level);
+            double n_Level = sourceLevel.get_Parameter(levelParGuid).AsDouble();
+            string n_Building = sourceLevel.get_Parameter(buildingParGuid).AsString();
+            Level targetLevel = _levels.Find(l => l.get_Parameter(levelParGuid).AsDouble() == n_Level
+                                                  && l.get_Parameter(buildingParGuid).AsString() == n_Building);
 
-            XYZ movementVec = new XYZ (0, 0, targetLevel.Elevation - sourceLevel.Elevation);
-            return movementVec;
+            if (targetLevel != null)
+            {
+                XYZ movementVec = new (0, 0, targetLevel.Elevation - sourceLevel.Elevation);
+                return movementVec;
+            }
+
+            else return new XYZ();
         }
 
         public class SupressWarnings : IFailuresPreprocessor
@@ -211,7 +222,7 @@ namespace RevitOSA.ExeViewTranformUtils
                 IList<FailureMessageAccessor> failures = failuresAccessor.GetFailureMessages();
 
                 foreach (FailureMessageAccessor fail in failures)
-                    if (fail.GetSeverity() == FailureSeverity.Warning)
+                    if (fail.GetSeverity() == FailureSeverity.Warning || fail.GetSeverity() == FailureSeverity.None)
                         failuresAccessor.DeleteWarning(fail);
 
                 return FailureProcessingResult.Continue;

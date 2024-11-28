@@ -11,6 +11,7 @@ using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 using Parameter = Autodesk.Revit.DB.Parameter;
+using ParameterType = Autodesk.Revit.DB.ParameterType;
 
 namespace RevitOSA.ExeFamilyManageTools
 {
