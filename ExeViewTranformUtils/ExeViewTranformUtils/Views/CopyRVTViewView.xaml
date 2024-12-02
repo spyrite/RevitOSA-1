@@ -96,7 +96,7 @@
                         <GridViewColumn Header="Связанный уровень"
                                         Width="150"
                                         DisplayMemberBinding="{Binding Path=GenLevel.Name}"/>
-
+                        
                     </GridView.Columns>
                 </GridView>
             </ListView.View>
