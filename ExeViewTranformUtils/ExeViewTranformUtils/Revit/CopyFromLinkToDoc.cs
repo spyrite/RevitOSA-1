@@ -145,7 +145,17 @@ namespace RevitOSA.ExeViewTranformUtils
             return Result.Succeeded;*/
         }
 
-        public Result CopyViews()
+        public Result CopyViewSections()
+        {
+            int copiedViewsSuccess = 0;
+            int copiedViewsFailed = 0;
+            Document linkDoc = ViewModel.SelectedRVTLinkDoc;
+
+
+            return Result.Succeeded;
+        }
+
+        public Result CopyViewPlans()
         {
             int copiedViewsSuccess = 0;
             int copiedViewsFailed = 0;

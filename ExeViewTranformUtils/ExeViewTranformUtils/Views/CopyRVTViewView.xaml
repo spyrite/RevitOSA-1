@@ -30,6 +30,7 @@
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="50" />
+            <RowDefinition Height="50" />
             <RowDefinition Height="*" />
             <RowDefinition Height="50" />
         </Grid.RowDefinitions>
@@ -51,7 +52,28 @@
         </StackPanel>
 
         <!--Строка 1-->
-        <ListView x:Name ="listView1" Grid.Row="1" 
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
+            <Button Content="Планы" Width ="90" Height="30" Margin="10,0,0,0">
+                <i:Interaction.Triggers>
+                    <i:EventTrigger EventName="Click">
+                        <i:CallMethodAction MethodName="Close"
+                                            TargetObject="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Window }}"/>
+                    </i:EventTrigger>
+                </i:Interaction.Triggers>
+            </Button>
+            <Button Content="Сечения" Width ="90" Height="30" Margin="10,0,0,0">
+                <i:Interaction.Triggers>
+                    <i:EventTrigger EventName="Click">
+                        <i:CallMethodAction MethodName="Close"
+                                            TargetObject="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Window }}"/>
+                    </i:EventTrigger>
+                </i:Interaction.Triggers>
+            </Button>
+        </StackPanel>
+
+
+        <!--Строка 2-->
+        <ListView x:Name ="listView1" Grid.Row="2" 
                   ItemsSource="{Binding RVTLinkViewPlans}"
                   Style="{StaticResource MetroListView}"
                   Margin="0,0,0,20">
@@ -68,7 +90,7 @@
 
                     </GridView.ColumnHeaderContainerStyle>
                     <GridView.Columns>
-                        <GridViewColumn Header="Имя вида в плане"
+                        <GridViewColumn Header="Имя вида"
                                         Width="350"
                                         DisplayMemberBinding="{Binding Path=Name}"/>
                         <GridViewColumn Header="Связанный уровень"
@@ -80,8 +102,8 @@
             </ListView.View>
         </ListView>
         
-        <!--Строка 2-->
-        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+        <!--Строка 3-->
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
             <Button CommandParameter="{Binding SelectedItems, ElementName=listView1}"
                     Command ="{Binding CopyViewsCommand}"
                     Content="Копировать" 
