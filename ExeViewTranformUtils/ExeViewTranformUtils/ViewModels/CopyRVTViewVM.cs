@@ -31,12 +31,13 @@ namespace RevitOSA.ExeViewTranformUtils.ViewModels
         }
 
         
-        public List<ViewPlan> RVTLinkViewPlans
+        public List<RVTViewModel> RVTLinkViewPlans
         {
             get => new FilteredElementCollector(_selectedRVTLinkDoc).OfClass(typeof(ViewPlan))
                                                                     .Cast<ViewPlan>()
                                                                     .Where(view => !view.IsTemplate)
                                                                     .OrderBy(view => view.Name)
+                                                                    .Select(view => new RVTViewModel(view))
                                                                     .ToList();
         }
 

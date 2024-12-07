@@ -19,6 +19,7 @@ namespace RevitOSA.ExeProjectTools
             //public Guid GUID;
         }
 
+        private Dictionary<string, string> _failedPPD;
 
         public Result Execute(ExternalCommandData commandData, ref string message, ElementSet elementSet)
         {
@@ -50,7 +51,7 @@ namespace RevitOSA.ExeProjectTools
                 ProjectParameterData ppd = new ProjectParameterData
                 {
                     Definition = iterator.Key,
-                    //Name = iterator.Key.Name,
+                    Name = iterator.Key.Name,
                     Binding = iterator.Current as Binding
                 };
                 /*if (spes.Select(spe => spe.Name).Contains(ppd.Name))
@@ -65,35 +66,71 @@ namespace RevitOSA.ExeProjectTools
             List<ProjectParameterData> filteredPPDatas = ppDatas.FindAll(ppd => ppd.Binding is ElementBinding
             && (ppd.Binding as ElementBinding).Categories.Contains(Category.GetCategory(doc, BuiltInCategory.OST_Rebar)));
 
+            _failedPPD = new Dictionary<string, string>();
+
             //Перезагрузка
             using (Transaction tx = new(doc, "RevitOSA: Перезагрузка параметров"))
             {
                 FailureHandlingOptions failureOpt = tx.GetFailureHandlingOptions();
                 failureOpt.SetForcedModalHandling(false);
                 failureOpt.SetDelayedMiniWarnings(true);
+                failureOpt.SetFailuresPreprocessor(new SupressWarnings());
                 tx.SetFailureHandlingOptions(failureOpt);
 
                 tx.Start();
 
-                try
+                
+                foreach (ProjectParameterData ppd in filteredPPDatas)
                 {
-                    foreach (ProjectParameterData ppd in filteredPPDatas) 
+
+                    try
+                    {
                         map.ReInsert(ppd.Definition, ppd.Binding);
-                }
-                catch (Exception ex) 
-                {
-                    TaskDialog diag = new TaskDialog("RevitOSA: Перезагрузка параметров");
-                    diag.MainInstruction = "В ходе выполнения команды получено исключение. Команда отменена.";
-                    diag.MainContent = ex.Message;
-                    return Result.Succeeded;
+                    }
+
+                    catch (Exception ex)
+                    {
+                        _failedPPD[ppd.Name] = ex.Message;
+                    }
+
                 }
 
                 tx.Commit();
             }
 
-            TaskDialog.Show("RevitOSA: Перезагрузка параметров", "Параметры проекта успешно перезагружены.");
+            if (_failedPPD.Any())
+            {
+                TaskDialog diag = new TaskDialog("RevitOSA: Перезагрузка параметров");
+                diag.MainInstruction = "В ходе выполнения команды cледующие параметры не были перезагружены из-за ошибок:";
+
+                string failContent = string.Empty;
+                foreach (string key in _failedPPD.Keys)
+                {
+                    failContent += $"{key}: {_failedPPD[key]};\n";
+                }
+
+                diag.MainContent = failContent;
+                diag.Show();                
+            }
+
+            else TaskDialog.Show("RevitOSA: Перезагрузка параметров", "Параметры проекта успешно перезагружены.");
 
             return Result.Succeeded;
+        }
+    }
+
+
+    public class SupressWarnings : IFailuresPreprocessor
+    {
+        public FailureProcessingResult PreprocessFailures(FailuresAccessor failuresAccessor)
+        {
+            IList<FailureMessageAccessor> failures = failuresAccessor.GetFailureMessages();
+
+            foreach (FailureMessageAccessor fail in failures)
+                if (fail.GetSeverity() == FailureSeverity.Warning)
+                    failuresAccessor.DeleteWarning(fail);
+
+            return FailureProcessingResult.Continue;
         }
     }
 }

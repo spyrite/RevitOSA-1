@@ -169,4 +169,8 @@
     <ProjectReference Include="..\..\CoreSettings\CoreSettings\CoreSettings.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Reference Include="Microsoft.VisualBasic" />
+  </ItemGroup>
+
 </Project>

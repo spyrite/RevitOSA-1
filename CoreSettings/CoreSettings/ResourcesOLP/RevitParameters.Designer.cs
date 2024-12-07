@@ -61,11 +61,29 @@ namespace RevitOSA.CoreSettings.ResourcesOLP {
         }
         
         /// <summary>
+        ///   Ищет локализованную строку, похожую на e44ced8e-6502-4492-90ed-a9277be479db.
+        /// </summary>
+        public static string ADSK_Data_ElemTypeKM {
+            get {
+                return ResourceManager.GetString("ADSK_Data_ElemTypeKM", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Ищет локализованную строку, похожую на 3de5f1a4-d560-4fa8-a74f-25d250fb3401.
         /// </summary>
         public static string ADSK_Data_Grouping {
             get {
                 return ResourceManager.GetString("ADSK_Data_Grouping", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на aaea38b7-2a20-497c-af36-7f1261617260.
+        /// </summary>
+        public static string ADSK_Data_MassCountType {
+            get {
+                return ResourceManager.GetString("ADSK_Data_MassCountType", resourceCulture);
             }
         }
         
@@ -88,11 +106,47 @@ namespace RevitOSA.CoreSettings.ResourcesOLP {
         }
         
         /// <summary>
+        ///   Ищет локализованную строку, похожую на 3aa2840f-b18e-4ca0-95bb-9784cc9b532f.
+        /// </summary>
+        public static string ADSK_Identity_Name_Prefix {
+            get {
+                return ResourceManager.GetString("ADSK_Identity_Name_Prefix", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на 3601a2b2-2cdc-4e35-bb35-1de1737c45a8.
+        /// </summary>
+        public static string ADSK_Identity_Name_Text1 {
+            get {
+                return ResourceManager.GetString("ADSK_Identity_Name_Text1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на c43fa9f2-df70-412d-aa0b-2c6106d5d7c0.
+        /// </summary>
+        public static string ADSK_Identity_NameStructureProfile {
+            get {
+                return ResourceManager.GetString("ADSK_Identity_NameStructureProfile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Ищет локализованную строку, похожую на e1b06433-f527-403c-8986-af9a01e6be7f.
         /// </summary>
         public static string ADSK_Identity_SheetSet {
             get {
                 return ResourceManager.GetString("ADSK_Identity_SheetSet", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на 3e5e3615-7f31-4464-93db-2e53bb3f99e2.
+        /// </summary>
+        public static string ADSK_Mark_ElemTakeoff {
+            get {
+                return ResourceManager.GetString("ADSK_Mark_ElemTakeoff", resourceCulture);
             }
         }
         
@@ -129,6 +183,15 @@ namespace RevitOSA.CoreSettings.ResourcesOLP {
         public static string ADSK_Material_Units {
             get {
                 return ResourceManager.GetString("ADSK_Material_Units", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на 82ce3700-d9cf-4c34-9250-fe919853c3aa.
+        /// </summary>
+        public static string ADSK_RowHeight {
+            get {
+                return ResourceManager.GetString("ADSK_RowHeight", resourceCulture);
             }
         }
         

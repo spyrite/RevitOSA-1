@@ -9,7 +9,7 @@
         xmlns:viewmodels="clr-namespace:RevitOSA.ExeViewTranformUtils.ViewModels" 
         d:DataContext="{d:DesignInstance Type=viewmodels:CopyRVTViewVM}"
         mc:Ignorable="d"
-        Title="Копирование видов" Height="600" Width="550">
+        Title="Копирование видов" Height="600" Width="950">
 
     <mah:MetroWindow.Resources>
         <ResourceDictionary>
@@ -95,8 +95,20 @@
                                         DisplayMemberBinding="{Binding Path=Name}"/>
                         <GridViewColumn Header="Связанный уровень"
                                         Width="150"
-                                        DisplayMemberBinding="{Binding Path=GenLevel.Name}"/>
-                        
+                                        DisplayMemberBinding="{Binding Path=LevelName}"/>
+                        <GridViewColumn Header="С.Д. Верх"
+                                        Width="100"
+                                        DisplayMemberBinding="{Binding Path=TopClipPlane}"/>
+                        <GridViewColumn Header="С.Д. Плоск"
+                                        Width="100"
+                                        DisplayMemberBinding="{Binding Path=CutPlane}"/>
+                        <GridViewColumn Header="С.Д. Низ"
+                                        Width="100"
+                                        DisplayMemberBinding="{Binding Path=BotClipPlane}"/>
+                        <GridViewColumn Header="С.Д. Глубина"
+                                        Width="100"
+                                        DisplayMemberBinding="{Binding Path=ViewDeplane}"/>
+
                     </GridView.Columns>
                 </GridView>
             </ListView.View>

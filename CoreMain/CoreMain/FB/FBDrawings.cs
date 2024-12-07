@@ -1826,9 +1826,7 @@ namespace RevitOSA.CoreMain.FB
                 doc = currentDoc;
                 foreach (string newSheetNumber in NewSheetNumbers)
                 {
-#pragma warning disable CS0618 // Тип или член устарел
                     sheet = ViewSheet.Create(doc, new ElementId(DrawSettings.Default.user_TitleBlockType_IntId));
-#pragma warning restore CS0618 // Тип или член устарел
                     sheetNumber = newSheetNumber;
                     SetSheetParameters();
                 }

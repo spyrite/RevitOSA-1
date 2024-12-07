@@ -219,32 +219,52 @@ namespace RevitOSA.CoreMain.FB
             { p_Identity_SheetReference, BuiltInParameterGroup.PG_OVERALL_LEGEND },
 #else
             { p_Amount, BuiltInParameterGroup.PG_COUPLER_ARRAY },
-            { p_Mass, BuiltInParameterGroup.PG_DATA },
-            { p_Mark_Construction, BuiltInParameterGroup.PG_IDENTITY_DATA },
-            { p_Mark_Item, BuiltInParameterGroup.PG_IDENTITY_DATA },
-            { p_Material, BuiltInParameterGroup.PG_MATERIALS },
-            { ADSK_Data_Grouping, BuiltInParameterGroup.PG_GENERAL },
-            { ADSK_Data_StructureGrouping, BuiltInParameterGroup.PG_DATA },
-            { ADSK_Identity_SheetSet, BuiltInParameterGroup.PG_GENERAL },
-            { ADSK_MassPerLength, BuiltInParameterGroup.PG_DATA },
-            { ADSK_Material_CountType, BuiltInParameterGroup.PG_MATERIALS },
+            { ADSK_RowHeight, BuiltInParameterGroup.PG_GRAPHICS },
+
+            { p_Identity_SheetReference, BuiltInParameterGroup.PG_TEXT },
+            { p_Identity_Name, BuiltInParameterGroup.PG_TEXT },
+            { OLP_Identity_SheetReferenceКМ, BuiltInParameterGroup.PG_TEXT },
+            { OLP_Identity_NameKM, BuiltInParameterGroup.PG_TEXT },
+            { ADSK_Identity_NameStructureProfile, BuiltInParameterGroup.PG_TEXT },
+            { ADSK_Identity_Name_Text1, BuiltInParameterGroup.PG_TEXT },
+            { ADSK_Identity_Name_Prefix, BuiltInParameterGroup.PG_TEXT },
+            { OLP_Identity_SheetReferenceItem, BuiltInParameterGroup.PG_TEXT },
+            { OLP_Identity_NameItem, BuiltInParameterGroup.PG_TEXT },
+
             { ADSK_Material_Ref, BuiltInParameterGroup.PG_MATERIALS },
+            { ADSK_Material_CountType, BuiltInParameterGroup.PG_MATERIALS },
             { ADSK_Material_Units, BuiltInParameterGroup.PG_MATERIALS },
-            { OLP_FamVersion, BuiltInParameterGroup.INVALID },
-            { OLP_MassPerSquare, BuiltInParameterGroup.PG_DATA },
+            { p_Material, BuiltInParameterGroup.PG_MATERIALS },
             { OLP_Material_Code, BuiltInParameterGroup.PG_MATERIALS },
+
             { p_Dims_Diameter, BuiltInParameterGroup.PG_GEOMETRY },
             { p_Dims_Elevation, BuiltInParameterGroup.PG_GEOMETRY },
             { p_Dims_Height, BuiltInParameterGroup.PG_GEOMETRY },
-            { p_Dims_InRunningMeters, BuiltInParameterGroup.PG_DATA },
             { p_Dims_Length, BuiltInParameterGroup.PG_GEOMETRY },
             { p_Dims_Thickness, BuiltInParameterGroup.PG_GEOMETRY },
             { p_Dims_Width, BuiltInParameterGroup.PG_GEOMETRY },
-            { p_Identity_Building, BuiltInParameterGroup.PG_GENERAL },
+
+            { ADSK_Identity_SheetSet, BuiltInParameterGroup.PG_GENERAL },
             { p_Identity_Level, BuiltInParameterGroup.PG_GENERAL },
+            { OLP_Identity_BuildingSection, BuiltInParameterGroup.PG_GENERAL },
+            { p_Identity_Building, BuiltInParameterGroup.PG_GENERAL },
+            
+
+            { p_Dims_InRunningMeters, BuiltInParameterGroup.PG_DATA },
+            { ADSK_Data_ElemTypeKM, BuiltInParameterGroup.PG_DATA },
+            { ADSK_Data_StructureGrouping, BuiltInParameterGroup.PG_DATA },
+            { ADSK_Data_MassCountType, BuiltInParameterGroup.PG_DATA },
+            { ADSK_MassPerLength, BuiltInParameterGroup.PG_DATA },
+            { OLP_MassPerSquare, BuiltInParameterGroup.PG_DATA },
+            { p_Mass, BuiltInParameterGroup.PG_DATA },
+            { ADSK_Identity_MainItemElement, BuiltInParameterGroup.PG_DATA },
             { p_Identity_MainElement, BuiltInParameterGroup.PG_DATA },
-            { p_Identity_Name, BuiltInParameterGroup.PG_TEXT },
-            { p_Identity_SheetReference, BuiltInParameterGroup.PG_TEXT },
+            { OLP_FamVersion, BuiltInParameterGroup.PG_DATA },
+
+            { ADSK_Mark_ElemTakeoff, BuiltInParameterGroup.PG_IDENTITY_DATA },
+            { p_Mark_Item, BuiltInParameterGroup.PG_IDENTITY_DATA },
+            { p_Mark_Construction, BuiltInParameterGroup.PG_IDENTITY_DATA },
+            
 #endif
         };
 #endif

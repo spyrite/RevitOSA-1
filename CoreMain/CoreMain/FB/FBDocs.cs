@@ -486,7 +486,7 @@ namespace RevitOSA.CoreMain.FB
             switch (fDocCache.StructureClassification)
             {
                 case FamilyStructureClassification.RebarShape: break;
-                case FamilyStructureClassification.SteelDetail:
+                case FamilyStructureClassification.SteelDetail_Child:
 #if COMPANY_FP
                     familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.p_Mark_Complicate_Length1, true));
                     familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.p_Mark_Complicate_Length2, true));
@@ -497,19 +497,45 @@ namespace RevitOSA.CoreMain.FB
                     familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.p_Identity_Section, true));
                     familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.p_Amount, false));
 #endif
-                    familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.p_Dims_InRunningMeters, false));
-                    familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.p_Dims_Length, true));
-                    familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.p_Mass, true));
-                    familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.p_Mark_Construction, true));
-                    familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.p_Mark_Item, true));
+                    familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.ADSK_RowHeight, false));
+
+                    familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.p_Identity_SheetReference, false));
+                    familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.OLP_Identity_SheetReference Ã, false));
+                    familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.p_Identity_Name, true));
+                    familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.OLP_Identity_NameKM, true));
+                    familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.ADSK_Identity_NameStructureProfile, false));
+                    familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.ADSK_Identity_Name_Text1, false));
+                    familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.ADSK_Identity_Name_Prefix, false));
+                    familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.OLP_Identity_SheetReferenceItem, true));
+                    familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.OLP_Identity_NameItem, true));
+
+                    familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.ADSK_Material_Ref, false));
                     familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.p_Material, true));
 
+                    familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.p_Dims_Length, true));
 
+                    familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.ADSK_Identity_SheetSet, true));
+                    familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.p_Identity_Level, true));
+                    familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.OLP_Identity_BuildingSection, true));
+                    familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.p_Identity_Building, true));
+
+                    familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.p_Dims_InRunningMeters, true));
+                    familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.ADSK_Data_ElemTypeKM, true));
+                    familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.ADSK_Data_StructureGrouping, true));
+                    familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.ADSK_Data_MassCountType, false));
+                    familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.ADSK_MassPerLength, true));
+                    familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.OLP_MassPerSquare, true));
+                    familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.p_Mass, true));
+                    familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.ADSK_Identity_MainItemElement, true));
+                    familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.p_Identity_MainElement, true));
+
+                    familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.ADSK_Mark_ElemTakeoff, true));
+                    familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.p_Mark_Construction, true));
+                    familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.p_Mark_Item, true));
 
                     List<FamilyParameterData> standardFPDs = new List<FamilyParameterData>
                     {
                         FamilyStandardParameters.MassDensity,
-                        FamilyStandardParameters.SectionArea
                     };
                     for (int i = 0; i < standardFPDs.Count; i++)
                     {
