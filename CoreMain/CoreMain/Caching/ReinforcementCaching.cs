@@ -245,8 +245,13 @@ namespace RevitOSA.CoreMain.Caching
                 reinfData.BarType = RebarBarTypeAssistant.GetOrCreateRebarBarType(doc, reinfData.D, 0, reinfData.RClass, false);
             }
             else if (ReinfSettings.Default.reinf_Voids_X_Type_IntId != -1)
+
+ 
             {
-#if R2024 || R2025
+#if R2023
+                reinfData.BarType = doc.GetElement(new ElementId(ReinfSettings.Default.reinf_Voids_X_Type_IntId)) as RebarBarType;
+                reinfData.D = reinfData.BarType.BarNominalDiameter;
+#elif R2024 || R2025
                 reinfData.BarType = doc.GetElement(new ElementId((long)ReinfSettings.Default.reinf_Voids_X_Type_IntId)) as RebarBarType;
                 reinfData.D = reinfData.BarType.BarNominalDiameter;
 #else
@@ -282,7 +287,10 @@ namespace RevitOSA.CoreMain.Caching
             }
             else if (ReinfSettings.Default.reinf_Voids_Y_Type_IntId != -1)
             {
-#if R2024 || R2025
+#if R2023
+                reinfData.BarType = doc.GetElement(new ElementId(ReinfSettings.Default.reinf_Voids_Y_Type_IntId)) as RebarBarType;
+                reinfData.D = reinfData.BarType.BarNominalDiameter;
+#elif R2024 || R2025
                 reinfData.BarType = doc.GetElement(new ElementId((long)ReinfSettings.Default.reinf_Voids_Y_Type_IntId)) as RebarBarType;
                 reinfData.D = reinfData.BarType.BarNominalDiameter;
 #else
@@ -333,7 +341,10 @@ namespace RevitOSA.CoreMain.Caching
             }
             else if (ReinfSettings.Default.reinf_Walls_X_Type_IntId != -1)
             {
-#if R2024 || R2025
+#if R2023
+                reinfData.BarType = doc.GetElement(new ElementId(ReinfSettings.Default.reinf_Walls_X_Type_IntId)) as RebarBarType;
+                reinfData.D = reinfData.BarType.BarNominalDiameter;
+#elif R2024 || R2025
                 reinfData.BarType = doc.GetElement(new ElementId((long)ReinfSettings.Default.reinf_Walls_X_Type_IntId)) as RebarBarType;
                 reinfData.D = reinfData.BarType.BarNominalDiameter;
 #else
@@ -376,7 +387,10 @@ namespace RevitOSA.CoreMain.Caching
                 }
                 else if (ReinfSettings.Default.reinf_Walls_Y_Type_IntId != -1)
                 {
-#if R2024 || R2025
+#if R2023
+                    reinfData.BarType = doc.GetElement(new ElementId(ReinfSettings.Default.reinf_Walls_Y_Type_IntId)) as RebarBarType;
+                    reinfData.D = reinfData.BarType.BarNominalDiameter;
+#elif R2024 || R2025
                     reinfData.BarType = doc.GetElement(new ElementId((long)ReinfSettings.Default.reinf_Walls_Y_Type_IntId)) as RebarBarType;
                     reinfData.D = reinfData.BarType.BarNominalDiameter;
 #else
@@ -421,7 +435,10 @@ namespace RevitOSA.CoreMain.Caching
                 }
                 else if (ReinfSettings.Default.reinf_Walls_Y_Type_IntId != -1)
                 {
-#if R2024 || R2025
+#if R2023
+                    reinfData.BarType = doc.GetElement(new ElementId(ReinfSettings.Default.reinf_Walls_Y_Type_IntId)) as RebarBarType;
+                    reinfData.D = reinfData.BarType.BarNominalDiameter;
+#elif R2024 || R2025
                     reinfData.BarType = doc.GetElement(new ElementId((long)ReinfSettings.Default.reinf_Walls_Y_Type_IntId)) as RebarBarType;
                     reinfData.D = reinfData.BarType.BarNominalDiameter;
 #else
@@ -471,7 +488,10 @@ namespace RevitOSA.CoreMain.Caching
                 }
                 else if (ReinfSettings.Default.reinf_Walls_Y_Type_IntId != -1)
                 {
-#if R2024 || R2025
+#if R2023
+                    reinfData.BarType = doc.GetElement(new ElementId(ReinfSettings.Default.reinf_Walls_Y_Type_IntId)) as RebarBarType;
+                    reinfData.D = reinfData.BarType.BarNominalDiameter;
+#elif R2024 || R2025
                     reinfData.BarType = doc.GetElement(new ElementId((long)ReinfSettings.Default.reinf_Walls_Y_Type_IntId)) as RebarBarType;
                     reinfData.D = reinfData.BarType.BarNominalDiameter;
                 
@@ -522,7 +542,12 @@ namespace RevitOSA.CoreMain.Caching
             }
             else if (ReinfSettings.Default.reinf_Columns_Stirrup_Type_IntId != -1)
             {
-#if R2024 || R2025
+#if R2023
+                reinfData.BarType = doc.GetElement(new ElementId(ReinfSettings.Default.reinf_Columns_Stirrup_Type_IntId)) as RebarBarType;
+                RebarBarType yBarType = doc.GetElement(new ElementId(ReinfSettings.Default.reinf_Columns_Y_Type_IntId)) as RebarBarType;
+                reinfData.D = reinfData.BarType.BarNominalDiameter;
+                reinfData.Bend = yBarType.BarNominalDiameter;
+#elif R2024 || R2025
                 reinfData.BarType = doc.GetElement(new ElementId((long)ReinfSettings.Default.reinf_Columns_Stirrup_Type_IntId)) as RebarBarType;
                 RebarBarType yBarType = doc.GetElement(new ElementId((long)ReinfSettings.Default.reinf_Columns_Y_Type_IntId)) as RebarBarType;
                 reinfData.D = reinfData.BarType.BarNominalDiameter;
@@ -555,7 +580,10 @@ namespace RevitOSA.CoreMain.Caching
             }
             else if (ReinfSettings.Default.reinf_Columns_Stirrup_Type_IntId != -1)
             {
-#if R2024 || R2025
+#if R2023
+                reinfData.BarType = doc.GetElement(new ElementId(ReinfSettings.Default.reinf_Columns_Y_Type_IntId)) as RebarBarType;
+                reinfData.D = reinfData.BarType.BarNominalDiameter;
+#elif R2024 || R2025
                 reinfData.BarType = doc.GetElement(new ElementId((long)ReinfSettings.Default.reinf_Columns_Y_Type_IntId)) as RebarBarType;
                 reinfData.D = reinfData.BarType.BarNominalDiameter;
 #else
@@ -705,7 +733,7 @@ namespace RevitOSA.CoreMain.Caching
             Rule = rebar.LayoutRule;
             HookTypes = new List<RebarHookType> { (RebarHookType)doc.GetElement(rebar.GetHookTypeId(0)), (RebarHookType)doc.GetElement(rebar.GetHookTypeId(1)) };
             HookOrients = new List<RebarHookOrientation> { rebar.GetHookOrientation(0), rebar.GetHookOrientation(1) };
-#if R2024 || R2025
+#if R2023 || R2024 || R2025
             HookAngles = new List<double> { rebar.GetHookRotationAngle(0), rebar.GetHookRotationAngle(1) };
 #else
             HookAngles = new List<double> 
@@ -919,7 +947,7 @@ namespace RevitOSA.CoreMain.Caching
 #endif
             };
 
-#if R2024 || R2025
+#if R2023 || R2024 || R2025
             data.D = data.BarType.BarNominalDiameter;
 #else
             data.D = data.BarType.BarDiameter;
@@ -942,7 +970,7 @@ namespace RevitOSA.CoreMain.Caching
                 N = rci.Quantity,
             };
 
-#if R2024 || R2025
+#if R2023 || R2024 || R2025
             data.D = data.BarType.BarNominalDiameter;
 #else
             data.D = data.BarType.BarDiameter;

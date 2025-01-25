@@ -45,8 +45,8 @@ namespace RevitOSA.CoreNavTree.Model
                 // For using IWshRuntimeLibrary add reference, Com tab, choose Microsoft Shell Controls and Automation
                 // Question: must we dispose shell, I assume this is a Managed wrapper around com
 
-                IWshRuntimeLibrary.WshShell shell = new IWshRuntimeLibrary.WshShell();
-                IWshRuntimeLibrary.IWshShortcut link = (IWshRuntimeLibrary.IWshShortcut)shell.CreateShortcut(path);
+                /*IWshRuntimeLibrary.WshShell shell = new IWshRuntimeLibrary.WshShell();
+                IWshRuntimeLibrary.IWshShortcut link = (IWshRuntimeLibrary.IWshShortcut)shell.CreateShortcut(path);*/
 
                 string target = link.TargetPath;
                 return target;

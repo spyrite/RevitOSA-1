@@ -30,7 +30,7 @@ namespace RevitOSA.TestDrive
                 {
                     Curve curve = (elem as ModelCurve).GeometryCurve;
                     if (curve is Line line)
-                    {
+                {
                         XYZ dir = GeometryTools.VecABS(line.Direction);
                         if (dir.IsAlmostEqualTo(XYZ.BasisX)) sumX += Math.Round(line.Length*304.8);
                         else if (dir.IsAlmostEqualTo(XYZ.BasisY)) sumY += Math.Round(line.Length * 304.8);

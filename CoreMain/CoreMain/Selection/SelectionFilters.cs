@@ -8,7 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace CoreMain.Selection
+namespace RevitOSA.CoreMain.Selection
 {
     public class FamilyInstanceSelectionFilter : ISelectionFilter
     {
@@ -172,7 +172,7 @@ namespace CoreMain.Selection
         public bool AllowElement(Element elem)
         {
             bool condition1 = RebarHostTools.IsHostIsReinforced(elem);
-            bool condition2 = (elem is AssemblyInstance) && AssemblyTools.IsAIConsistOfRebarOnly(elem as AssemblyInstance);
+            bool condition2 = elem is AssemblyInstance && AssemblyTools.IsAIConsistOfRebarOnly(elem as AssemblyInstance);
             bool condition3 = elem is Rebar;
             return condition1 || condition2 || condition3;
         }
@@ -195,5 +195,17 @@ namespace CoreMain.Selection
             return false;
         }
     }
+    public class LineElementSelectionFilter : ISelectionFilter
+    {
+        public bool AllowElement(Element elem)
+        {
+            bool condition = elem.Location is LocationCurve;
+            return condition;
+        }
 
+        public bool AllowReference(Reference reference, XYZ position)
+        {
+            return false;
+        }
+    }
 }

@@ -142,10 +142,12 @@
       </Weavers>
     </WeaverConfiguration>
     <RootNamespace>RevitOSA.$(MSBuildProjectName.Replace(" ", "_"))</RootNamespace>
+    <UserSecretsId>0e7b1e34-7ac1-4d80-87a6-7dc4b8d7dc44</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="Revit_All_Main_Versions_API_x64" Version="$(RevitVersion).*" IncludeAssets="build; compile" PrivateAssets="All" />
+    <PackageReference Include="System.Text.Json" Version="9.0.0" />
   </ItemGroup>
 
   <ItemGroup>

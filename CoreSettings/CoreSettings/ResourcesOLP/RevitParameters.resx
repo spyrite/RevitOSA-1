@@ -355,7 +355,7 @@
   </data>
   <data name="p_Identity_Building" xml:space="preserve">
     <value>eaa57141-68d3-4f89-8272-246328f8e77b</value>
-    <comment>Здание</comment>
+    <comment>Номер здания</comment>
   </data>
   <data name="p_Identity_Level" xml:space="preserve">
     <value>f59036bb-fa3d-40a8-bcf6-f6bbc54f26b6</value>
@@ -363,7 +363,7 @@
   </data>
   <data name="p_Identity_MainElement" xml:space="preserve">
     <value>8df083dd-dcf5-410c-b984-f3e38f4d4314</value>
-    <comment>Главная деталь</comment>
+    <comment>Главная деталь конструкции</comment>
   </data>
   <data name="p_Identity_Name" xml:space="preserve">
     <value>e6e0f5cd-3e26-485b-9342-23882b20eb43</value>
@@ -456,5 +456,65 @@
   <data name="p_TitleBlock_SheetSet" xml:space="preserve">
     <value>fde0eeec-96b1-43ab-bfc7-e9725052835e</value>
     <comment>Штамп. Раздел проекта</comment>
+  </data>
+  <data name="OLP_Identity_NameItem" xml:space="preserve">
+    <value>9e7310f9-6100-41d4-aba0-df76a5b7f32b</value>
+    <comment>Наименование изделия</comment>
+  </data>
+  <data name="OLP_Identity_SheetReferenceItem" xml:space="preserve">
+    <value>a1b2ab58-d5e7-45bf-b811-2611101d7d4c</value>
+    <comment>Обозначение изделия</comment>
+  </data>
+  <data name="OLP_Identity_NameConstr" xml:space="preserve">
+    <value>8041b079-cbc7-478a-90bc-4bdcfbf29f7e</value>
+    <comment>Наименование конструкции</comment>
+  </data>
+  <data name="OLP_Identity_SheetReferenceConstr" xml:space="preserve">
+    <value>5b4cdc84-360d-4dde-b0fb-60c8a26d9043</value>
+    <comment>Обозначение конструкции</comment>
+  </data>
+  <data name="OLP_Name_Len1" xml:space="preserve">
+    <value>476aa446-b9ab-4f3c-99ea-7d2740b0ed8b</value>
+    <comment>Наименование. Длина 1</comment>
+  </data>
+  <data name="OLP_Name_Suffix" xml:space="preserve">
+    <value>48fbbced-b848-4a55-9f48-154f582579f1</value>
+    <comment>Наименование. Суффикс</comment>
+  </data>
+  <data name="ADSK_Identity_MainItemElement" xml:space="preserve">
+    <value>7b011a82-6ead-45ee-a188-7a7721dfb452</value>
+    <comment>Главная деталь изделия</comment>
+  </data>
+  <data name="OLP_Identity_BuildingSection" xml:space="preserve">
+    <value>4f9a558c-61b9-4c38-a08c-a25465aa8abd</value>
+    <comment>Номер секции</comment>
+  </data>
+  <data name="ADSK_Identity_NameStructureProfile" xml:space="preserve">
+    <value>c43fa9f2-df70-412d-aa0b-2c6106d5d7c0</value>
+    <comment>Наименование профиля</comment>
+  </data>
+  <data name="ADSK_Identity_Name_Text1" xml:space="preserve">
+    <value>3601a2b2-2cdc-4e35-bb35-1de1737c45a8</value>
+    <comment>Наименование текст1</comment>
+  </data>
+  <data name="ADSK_Identity_Name_Prefix" xml:space="preserve">
+    <value>3aa2840f-b18e-4ca0-95bb-9784cc9b532f</value>
+    <comment>Наименование префикс</comment>
+  </data>
+  <data name="ADSK_Data_ElemTypeKM" xml:space="preserve">
+    <value>e44ced8e-6502-4492-90ed-a9277be479db</value>
+    <comment>Тип элемента КМ</comment>
+  </data>
+  <data name="ADSK_Data_MassCountType" xml:space="preserve">
+    <value>aaea38b7-2a20-497c-af36-7f1261617260</value>
+    <comment>Способ подсчета массы</comment>
+  </data>
+  <data name="ADSK_Mark_ElemTakeoff" xml:space="preserve">
+    <value>3e5e3615-7f31-4464-93db-2e53bb3f99e2</value>
+    <comment>Позиция ведомость элементов</comment>
+  </data>
+  <data name="ADSK_RowHeight" xml:space="preserve">
+    <value>82ce3700-d9cf-4c34-9250-fe919853c3aa</value>
+    <comment>Высота строки - изображение</comment>
   </data>
 </root>

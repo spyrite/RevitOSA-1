@@ -1064,7 +1064,7 @@ namespace RevitOSA.CoreMain.FB
                     {
                         calculatedValueSets.Add(null);
                         SetParDef(sgfData.Field);
-#if R2024 || R2025
+#if R2023 || R2024 || R2025
                         if (sgfData.DataType == SpecTypeId.String.Text)
 #else
                         if (sgfData.DataType == ParameterType.Text)
@@ -1190,7 +1190,7 @@ namespace RevitOSA.CoreMain.FB
                 {
                     ParameterElement parElem = doc.GetElement(parId) as ParameterElement;
                     InternalDefinition def = parElem.GetDefinition();
-#if R2024 || R2025
+#if R2023 || R2024 || R2025
                     ForgeTypeId dt = def.GetDataType();
                     parDef = def.Name;
                     if (dt == SpecTypeId.Length || dt == SpecTypeId.ReinforcementLength) defaultValue = (double)0;
@@ -1826,9 +1826,7 @@ namespace RevitOSA.CoreMain.FB
                 doc = currentDoc;
                 foreach (string newSheetNumber in NewSheetNumbers)
                 {
-#pragma warning disable CS0618 // Тип или член устарел
                     sheet = ViewSheet.Create(doc, new ElementId(DrawSettings.Default.user_TitleBlockType_IntId));
-#pragma warning restore CS0618 // Тип или член устарел
                     sheetNumber = newSheetNumber;
                     SetSheetParameters();
                 }

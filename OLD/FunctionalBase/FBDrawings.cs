@@ -627,12 +627,8 @@ namespace RevitOSA.FunctionalBase.Drawings
                 sectionBox.Min = -XYZ.BasisX * (mainElemCache.Geom.Dims.L / 2 + offsets.Side) - XYZ.BasisY * (mainElemCache.Geom.Dims.H / 2 + offsets.Bottom);
                 sectionBox.Max = XYZ.BasisX * (mainElemCache.Geom.Dims.L / 2 + offsets.Side) + XYZ.BasisY * (mainElemCache.Geom.Dims.H / 2 + offsets.Top) + XYZ.BasisZ * (offsets.Front + offsets.Rear);
 
-#pragma warning disable CS0618 // Тип или член устарел
                 viewSectionTypeId = new ElementId(DrawSettings.Default.vertViewSectionType_IntId);
-#pragma warning restore CS0618 // Тип или член устарел
-#pragma warning disable CS0618 // Тип или член устарел
                 templateId = new ElementId(DrawSettings.Default.vertViewSectionTemplate_IntId);
-#pragma warning restore CS0618 // Тип или член устарел
                 viewName = DrawSettings.Default.sheetSetCurrent_Mark + "_" + mainElemCache.HostMark + "_" + doc.GetElement(templateId).Name.Split('_').Last();
 
                 CreateViewSection();

@@ -61,11 +61,29 @@ namespace RevitOSA.CoreSettings.ResourcesOLP {
         }
         
         /// <summary>
+        ///   Ищет локализованную строку, похожую на e44ced8e-6502-4492-90ed-a9277be479db.
+        /// </summary>
+        public static string ADSK_Data_ElemTypeKM {
+            get {
+                return ResourceManager.GetString("ADSK_Data_ElemTypeKM", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Ищет локализованную строку, похожую на 3de5f1a4-d560-4fa8-a74f-25d250fb3401.
         /// </summary>
         public static string ADSK_Data_Grouping {
             get {
                 return ResourceManager.GetString("ADSK_Data_Grouping", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на aaea38b7-2a20-497c-af36-7f1261617260.
+        /// </summary>
+        public static string ADSK_Data_MassCountType {
+            get {
+                return ResourceManager.GetString("ADSK_Data_MassCountType", resourceCulture);
             }
         }
         
@@ -79,11 +97,56 @@ namespace RevitOSA.CoreSettings.ResourcesOLP {
         }
         
         /// <summary>
+        ///   Ищет локализованную строку, похожую на 7b011a82-6ead-45ee-a188-7a7721dfb452.
+        /// </summary>
+        public static string ADSK_Identity_MainItemElement {
+            get {
+                return ResourceManager.GetString("ADSK_Identity_MainItemElement", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на 3aa2840f-b18e-4ca0-95bb-9784cc9b532f.
+        /// </summary>
+        public static string ADSK_Identity_Name_Prefix {
+            get {
+                return ResourceManager.GetString("ADSK_Identity_Name_Prefix", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на 3601a2b2-2cdc-4e35-bb35-1de1737c45a8.
+        /// </summary>
+        public static string ADSK_Identity_Name_Text1 {
+            get {
+                return ResourceManager.GetString("ADSK_Identity_Name_Text1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на c43fa9f2-df70-412d-aa0b-2c6106d5d7c0.
+        /// </summary>
+        public static string ADSK_Identity_NameStructureProfile {
+            get {
+                return ResourceManager.GetString("ADSK_Identity_NameStructureProfile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Ищет локализованную строку, похожую на e1b06433-f527-403c-8986-af9a01e6be7f.
         /// </summary>
         public static string ADSK_Identity_SheetSet {
             get {
                 return ResourceManager.GetString("ADSK_Identity_SheetSet", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на 3e5e3615-7f31-4464-93db-2e53bb3f99e2.
+        /// </summary>
+        public static string ADSK_Mark_ElemTakeoff {
+            get {
+                return ResourceManager.GetString("ADSK_Mark_ElemTakeoff", resourceCulture);
             }
         }
         
@@ -124,6 +187,15 @@ namespace RevitOSA.CoreSettings.ResourcesOLP {
         }
         
         /// <summary>
+        ///   Ищет локализованную строку, похожую на 82ce3700-d9cf-4c34-9250-fe919853c3aa.
+        /// </summary>
+        public static string ADSK_RowHeight {
+            get {
+                return ResourceManager.GetString("ADSK_RowHeight", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Ищет локализованную строку, похожую на 8bd6f2e2-90e4-43c5-9f69-a3a4d4277238.
         /// </summary>
         public static string OLP_FamVersion {
@@ -133,11 +205,56 @@ namespace RevitOSA.CoreSettings.ResourcesOLP {
         }
         
         /// <summary>
+        ///   Ищет локализованную строку, похожую на 4f9a558c-61b9-4c38-a08c-a25465aa8abd.
+        /// </summary>
+        public static string OLP_Identity_BuildingSection {
+            get {
+                return ResourceManager.GetString("OLP_Identity_BuildingSection", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на 8041b079-cbc7-478a-90bc-4bdcfbf29f7e.
+        /// </summary>
+        public static string OLP_Identity_NameConstr {
+            get {
+                return ResourceManager.GetString("OLP_Identity_NameConstr", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на 9e7310f9-6100-41d4-aba0-df76a5b7f32b.
+        /// </summary>
+        public static string OLP_Identity_NameItem {
+            get {
+                return ResourceManager.GetString("OLP_Identity_NameItem", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Ищет локализованную строку, похожую на b690a529-209a-4f09-b559-c0dd46db3ab3.
         /// </summary>
         public static string OLP_Identity_NameKM {
             get {
                 return ResourceManager.GetString("OLP_Identity_NameKM", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на 5b4cdc84-360d-4dde-b0fb-60c8a26d9043.
+        /// </summary>
+        public static string OLP_Identity_SheetReferenceConstr {
+            get {
+                return ResourceManager.GetString("OLP_Identity_SheetReferenceConstr", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на a1b2ab58-d5e7-45bf-b811-2611101d7d4c.
+        /// </summary>
+        public static string OLP_Identity_SheetReferenceItem {
+            get {
+                return ResourceManager.GetString("OLP_Identity_SheetReferenceItem", resourceCulture);
             }
         }
         
@@ -165,6 +282,24 @@ namespace RevitOSA.CoreSettings.ResourcesOLP {
         public static string OLP_Material_Code {
             get {
                 return ResourceManager.GetString("OLP_Material_Code", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на 476aa446-b9ab-4f3c-99ea-7d2740b0ed8b.
+        /// </summary>
+        public static string OLP_Name_Len1 {
+            get {
+                return ResourceManager.GetString("OLP_Name_Len1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на 48fbbced-b848-4a55-9f48-154f582579f1.
+        /// </summary>
+        public static string OLP_Name_Suffix {
+            get {
+                return ResourceManager.GetString("OLP_Name_Suffix", resourceCulture);
             }
         }
         

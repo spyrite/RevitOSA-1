@@ -17,19 +17,22 @@ namespace RevitOSA.ExeFamilyManageTools
     {
         private List<Guid> _parameterGuids = new List<Guid>
         {
-            new Guid(ADSK_Data_Grouping),
             new Guid(ADSK_Data_StructureGrouping),
             new Guid(ADSK_Identity_SheetSet),
             new Guid(p_Mark_Construction),
             new Guid(p_Mark_Item),
             new Guid(p_Identity_Level),
-            new Guid(p_Identity_MainElement),
+            new Guid(p_Identity_Building),
+            new Guid(OLP_Identity_BuildingSection),
+            new Guid(OLP_Identity_NameItem),
+            new Guid(OLP_Identity_SheetReferenceItem),
         };
 
         private List<string> _paramterStrKeys = new List<string>
         {
-            "Группирование",
-            "Группа конструкций"
+            "Группа конструкций",
+            "НаименованиеИзделия",
+            "ОбозначениеИзделия"
         };
 
         public Result Execute(ExternalCommandData commandData, ref string message, ElementSet elements)

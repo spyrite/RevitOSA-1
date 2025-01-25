@@ -1234,7 +1234,7 @@ namespace RevitOSA.CoreMain.FB
         }
 
 
-        internal static void UpdateExistAssemblyTypeList(Document doc)
+        public static void UpdateExistAssemblyTypeList(Document doc)
         {
             FilteredElementCollector collector = new FilteredElementCollector(doc).OfClass(typeof(AssemblyType));
             ExistAssemblyTypeIds = collector.ToElementIds().ToList();
@@ -1880,6 +1880,14 @@ namespace RevitOSA.CoreMain.FB
             tempHost.SetShape(new List<GeometryObject> { solid });
             doc.Regenerate();
         }
+        public static DirectShape CreateDirectShapeFromSolid(Document doc, Solid solid, BuiltInCategory category)
+        {
+            Category cat = Category.GetCategory(doc, category);
+            DirectShape tempHost = DirectShape.CreateElement(doc, cat.Id);
+            tempHost.SetShape(new List<GeometryObject> { solid });
+            doc.Regenerate();
+            return tempHost;
+        }
         public static void CreateLine(Document doc, XYZ p0, XYZ p1, XYZ yVec)
         {
             Line line = Line.CreateBound(p0, p1);
@@ -1983,7 +1991,7 @@ namespace RevitOSA.CoreMain.FB
                 targetElem.get_Parameter(BuiltInParameter.ELEM_PARTITION_PARAM).Set(worksetId);
         }
 
-        public static void HostsHighlight(Selection uiSel, List<Element> reinf)
+        public static void HostsHighlight(Autodesk.Revit.UI.Selection.Selection uiSel, List<Element> reinf)
         {
             List<ElementId> hostIds = new List<ElementId>();
             foreach (Element elem in reinf)
@@ -2068,7 +2076,7 @@ namespace RevitOSA.CoreMain.FB
             {
                 if (reinfIds.Count > 0) hosts[0].Document.Delete(reinfIds);
             }
-            public void Highlight(Selection uiSel) { uiSel.SetElementIds(reinfIds); }
+            public void Highlight(Autodesk.Revit.UI.Selection.Selection uiSel) { uiSel.SetElementIds(reinfIds); }
 
             private void SetReinfIds()
             {

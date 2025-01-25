@@ -55,13 +55,34 @@
         <TargetFramework>net8.0-windows</TargetFramework>
       </PropertyGroup>
     </When>
-    <Otherwise>
-      <PropertyGroup>
-        <RevitVersion>2019</RevitVersion>
-        <TargetFramework>net47</TargetFramework>
-      </PropertyGroup>
-    </Otherwise>
+	  <Otherwise>
+		  <PropertyGroup>
+			  <RevitVersion>2019</RevitVersion>
+			  <TargetFramework>net47</TargetFramework>
+		  </PropertyGroup>
+	  </Otherwise> 
   </Choose>
+    <Choose>
+	    <When Condition="$(Configuration.Contains('FP'))">
+		    <PropertyGroup>
+			    <Company>FP</Company>
+		    </PropertyGroup>
+	    </When>
+	    <When Condition="$(Configuration.Contains('OLP'))">
+		    <PropertyGroup>
+			    <Company>OLP</Company>
+		    </PropertyGroup>
+	    </When>
+	    <Otherwise>
+		    <PropertyGroup>
+			    <Company>OLP</Company>
+		    </PropertyGroup>
+	    </Otherwise>
+    </Choose>
+	  
+	  
+
+
 
   <!-- Net Core -->
   <PropertyGroup Condition="!$(TargetFramework.StartsWith('net4'))">
@@ -74,7 +95,7 @@
   <PropertyGroup Condition="!$(Configuration.Contains('Debug'))">
     <Optimize>true</Optimize>
     <OutputPath>bin\Release\$(RevitVersion)</OutputPath>
-    <DefineConstants>REVIT$(RevitVersion)</DefineConstants>
+    <DefineConstants>R$(RevitVersion);COMPANY_$(Company)</DefineConstants>
     <NoWarn>MSB3052</NoWarn>
     <DebugType>None</DebugType>
   </PropertyGroup>
@@ -83,7 +104,7 @@
   <PropertyGroup Condition="$(Configuration.Contains('Debug'))">
     <DebugSymbols>true</DebugSymbols>
     <OutputPath>bin\Debug\</OutputPath>
-    <DefineConstants>DEBUG;TRACE;REVIT$(RevitVersion)</DefineConstants>
+    <DefineConstants>DEBUG;TRACE;R$(RevitVersion);COMPANY_$(Company)</DefineConstants>
     <DebugType>Full</DebugType>
   </PropertyGroup>
 
@@ -123,6 +144,9 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="MahApps.Metro" Version="1.6.5" />
+    <PackageReference Include="Prism.Wpf" Version="9.0.537" />
+    <PackageReference Include="Revit.Async" Version="2.1.1" />
     <PackageReference Include="ricaun.Revit.UI" Version="*" />
     <PackageReference Include="ricaun.Revit.Mvvm" Version="*" />
   </ItemGroup>
@@ -146,6 +170,7 @@
 
   <ItemGroup>
     <PackageReference Include="Revit_All_Main_Versions_API_x64" Version="$(RevitVersion).*" IncludeAssets="build; compile" PrivateAssets="All" />
+    <PackageReference Include="System.Text.Json" Version="9.0.0" />
   </ItemGroup>
 
   <ItemGroup>
@@ -155,6 +180,13 @@
 
   <ItemGroup>
     <Reference Include="Microsoft.VisualBasic" />
+    <Reference Include="System.Windows.Forms" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="Forms\HowManySheetsCreateForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
   </ItemGroup>
 
 </Project>

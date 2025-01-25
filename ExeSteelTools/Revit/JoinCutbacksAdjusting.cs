@@ -9,7 +9,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace RevitOSA.ExeSteelTools.Revit
+namespace RevitOSA.ExeSteelTools
 {
     [Transaction (TransactionMode.Manual)]
     public class JoinCutbacksAdjusting : IExternalCommand
