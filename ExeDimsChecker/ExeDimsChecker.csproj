@@ -125,7 +125,7 @@
   </PropertyGroup>
 
   <PropertyGroup>
-    <AssemblyName>$(PackageId)$(PackageAssemblyVersion)</AssemblyName>
+    <AssemblyName></AssemblyName>
     <Product>$(PackageId)</Product>
     <Copyright>Copyright © $(CopyrightYears) $(Company)</Copyright>
   </PropertyGroup>
@@ -161,7 +161,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Views\" />
     <Folder Include="ViewModels\" />
   </ItemGroup>
 

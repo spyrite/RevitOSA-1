@@ -9,6 +9,14 @@ namespace RevitOSA.ExeDimsChecker.Models
 {
     public class DimensionModel
     {
-        public DimensionModel(Dimes)
+        public readonly int IdIntValue; 
+        public readonly List<XYZ> LeaderEndPositions; 
+
+        public DimensionModel(Dimension dimension)
+        {
+            IdIntValue = dimension.Id.IntegerValue;
+            LeaderEndPositions = (from seg in dimension.Segments.Cast<DimensionSegment>()
+                                 select seg.LeaderEndPosition).ToList();
+        }
     }
 }

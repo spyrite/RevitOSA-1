@@ -1,0 +1,40 @@
+﻿using Autodesk.Revit.DB;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Shapes;
+
+namespace RevitOSA.ExeDimsChecker.Views
+{
+    /// <summary>
+    /// Логика взаимодействия для SelectDocumentView.xaml
+    /// </summary>
+    public partial class SelectDocumentView : Window
+    {
+        public SelectDocumentView()
+        {
+            InitializeComponent();
+            ComboBox1.Items. = Revit.CloneDimsFromProjectToProject.AllDocs.ToDictionary(doc => doc.PathName);
+        }
+
+        private void OK_Button_Click(object sender, RoutedEventArgs e)
+        {
+            Revit.CloneDimsFromProjectToProject.SourceDoc = (Document)ComboBox1.SelectedValue;
+            Close();
+        }
+
+        private void Cancel_Button_Click(object sender, RoutedEventArgs e)
+        {
+           Close();
+        }
+    }
+}

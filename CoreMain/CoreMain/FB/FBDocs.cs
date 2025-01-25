@@ -496,7 +496,7 @@ namespace RevitOSA.CoreMain.FB
                     familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.p_Identity_Zone, true));
                     familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.p_Identity_Section, true));
                     familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.p_Amount, false));
-#endif
+#else
                     familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.ADSK_RowHeight, false));
 
                     familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.p_Identity_SheetReference, false));
@@ -532,6 +532,7 @@ namespace RevitOSA.CoreMain.FB
                     familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.ADSK_Mark_ElemTakeoff, true));
                     familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.p_Mark_Construction, true));
                     familyParameterDatas.Add(FamilyStandardParameters.GetFPDOfGuid(RevitParameters.p_Mark_Item, true));
+#endif
 
                     List<FamilyParameterData> standardFPDs = new List<FamilyParameterData>
                     {
