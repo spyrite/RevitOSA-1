@@ -10,21 +10,23 @@ namespace RevitOSA.ExeDimsChecker.Models
     public class DimensionModel
     {
         public readonly ElementId Id;
-        public readonly int IdIntValue; 
-        public readonly List<XYZ> LeaderEndPositions;
         public readonly List<XYZ> TextPositions;
 
         public DimensionModel(Dimension dimension)
         {
             Id = dimension.Id;
-            IdIntValue = dimension.Id.IntegerValue;
-            if (dimension.Segments != null)
+
+            if (dimension.HasOneSegment())
             {
-                LeaderEndPositions = (from seg in dimension.Segments.Cast<DimensionSegment>()
-                                      select seg.LeaderEndPosition).ToList();
+                TextPositions = [dimension.TextPosition];
+            }
+
+            else if (dimension.NumberOfSegments > 0)
+            {
                 TextPositions = (from seg in dimension.Segments.Cast<DimensionSegment>()
                                  select seg.TextPosition).ToList();
             }
+
         }
     }
 }

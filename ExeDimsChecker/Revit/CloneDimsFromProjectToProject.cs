@@ -15,8 +15,10 @@ namespace RevitOSA.ExeDimsChecker.Revit
     [Transaction(TransactionMode.Manual)]
     public class CloneDimsFromProjectToProject : IExternalCommand
     {
+        private readonly ElementFilter filter = new LogicalAndFilter([new ElementClassFilter(typeof(Dimension)), new ElementClassFilter(typeof(SpotDimension), true)]);
         public static Document SourceDoc { get; set; }
         public static List<Document> AllDocs { get; set; }
+        
 
 
         public Result Execute(ExternalCommandData commandData, ref string message, ElementSet elementSet)
@@ -42,7 +44,7 @@ namespace RevitOSA.ExeDimsChecker.Revit
             if (result == true && SourceDoc != null)
             {
                 List<ElementId> dimIds = [];
-                ElementFilter filter = new ElementClassFilter(typeof(Dimension));
+               
 
                 foreach (ViewSheet sheet in selectedSheets)
                 {
@@ -66,15 +68,18 @@ namespace RevitOSA.ExeDimsChecker.Revit
                     foreach (DimensionModel dimModel in dimSourceData)
                     {
                         Dimension targetDimension = inputData.Doc.GetElement(dimModel.Id) as Dimension;
-                        if (dimModel.LeaderEndPositions != null)
+                        
+                        if (targetDimension.HasOneSegment())
                         {
-                            for (int i = 0; i < dimModel.LeaderEndPositions.Count; i++)
+                            targetDimension.TextPosition = dimModel.TextPositions[0];
+                        }
+
+                        else if (targetDimension.NumberOfSegments > 0)
+                            for (int i = 0; i < targetDimension.NumberOfSegments; i++)
                             {
                                 DimensionSegment sourceSeg = targetDimension.Segments.get_Item(i);
-                                sourceSeg.LeaderEndPosition = dimModel.LeaderEndPositions[i];
                                 sourceSeg.TextPosition = dimModel.TextPositions[i];
                             }
-                        }
                     }
 
                     tx.Commit();
