@@ -5,8 +5,9 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:RevitOSA.ExeDimsChecker.Views"
         mc:Ignorable="d"
-        Title="Выбор проекта-источника" Height="200" Width="500"
-        ShowInTaskbar="False" WindowStartupLocation="CenterScreen">
+        Title="Восстановление размеров на выбранных листах" Height="200" Width="600"
+        ShowInTaskbar="False" WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition/>
@@ -24,7 +25,9 @@
                   x:Name="ComboBox1"
                   Margin="20,10,20,10"
                   DisplayMemberPath="Key"
-                  SelectedValuePath="Value"/>
+                  SelectedValuePath="Value"
+                  VerticalContentAlignment="Center"
+                  HorizontalContentAlignment="Stretch"/>
         <Grid Grid.Row="2">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition/>

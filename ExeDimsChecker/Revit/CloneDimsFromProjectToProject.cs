@@ -27,14 +27,20 @@ namespace RevitOSA.ExeDimsChecker.Revit
                        where doc.IsLinked == false && doc.PathName != inputData.Doc.PathName
                        select doc).ToList();
 
+            List<ViewSheet> selectedSheets = (from id in inputData.SelectedElemIds
+                                              where inputData.Doc.GetElement(id) is ViewSheet
+                                              select inputData.Doc.GetElement(id) as ViewSheet).ToList();
+
+            if (selectedSheets.Count == 0)
+            {
+                message = "Для выполнения команды необходимо выбрать хотя бы один лист в диспетчере проекта. Команда отменена.";
+                return Result.Cancelled;
+            }
+
             bool? result = new SelectDocumentView().ShowDialog();
 
             if (result == true && SourceDoc != null)
             {
-                List<ViewSheet> selectedSheets = (from id in inputData.SelectedElemIds
-                                                  where inputData.Doc.GetElement(id) is ViewSheet
-                                                  select inputData.Doc.GetElement(id) as ViewSheet).ToList();
-
                 List<ElementId> dimIds = [];
                 ElementFilter filter = new ElementClassFilter(typeof(Dimension));
 
