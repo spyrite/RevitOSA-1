@@ -23,17 +23,19 @@ namespace RevitOSA.ExeDimsChecker.Views
         public SelectDocumentView()
         {
             InitializeComponent();
-            ComboBox1.Items. = Revit.CloneDimsFromProjectToProject.AllDocs.ToDictionary(doc => doc.PathName);
+            ComboBox1.ItemsSource = Revit.CloneDimsFromProjectToProject.AllDocs.ToDictionary(doc => doc.PathName);
         }
 
         private void OK_Button_Click(object sender, RoutedEventArgs e)
         {
-            Revit.CloneDimsFromProjectToProject.SourceDoc = (Document)ComboBox1.SelectedValue;
+            Revit.CloneDimsFromProjectToProject.SourceDoc = (Document)ComboBox1.SelectedValue ;
+            DialogResult = true;
             Close();
         }
 
         private void Cancel_Button_Click(object sender, RoutedEventArgs e)
         {
+            DialogResult = false;
            Close();
         }
     }
