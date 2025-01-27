@@ -67,19 +67,22 @@ namespace RevitOSA.ExeDimsChecker.Revit
 
                     foreach (DimensionModel dimModel in dimSourceData)
                     {
-                        Dimension targetDimension = inputData.Doc.GetElement(dimModel.Id) as Dimension;
                         
-                        if (targetDimension.HasOneSegment())
+                        Dimension targetDimension = inputData.Doc.GetElement(dimModel.Id) as Dimension;
+
+                        if (targetDimension.NumberOfSegments == 0 && dimModel.TextPositions != null)
                         {
                             targetDimension.TextPosition = dimModel.TextPositions[0];
                         }
 
-                        else if (targetDimension.NumberOfSegments > 0)
+                        else if (targetDimension.NumberOfSegments > 0 && targetDimension.NumberOfSegments == dimModel.TextPositions.Count)
                             for (int i = 0; i < targetDimension.NumberOfSegments; i++)
                             {
                                 DimensionSegment sourceSeg = targetDimension.Segments.get_Item(i);
-                                sourceSeg.TextPosition = dimModel.TextPositions[i];
+                                try { sourceSeg.TextPosition = dimModel.TextPositions[i]; }
+                                catch { }
                             }
+                        
                     }
 
                     tx.Commit();

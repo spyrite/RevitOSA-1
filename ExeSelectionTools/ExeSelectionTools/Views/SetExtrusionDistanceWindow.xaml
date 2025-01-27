@@ -1,0 +1,27 @@
+﻿<Window x:Class="RevitOSA.ExeSelectionTools.Views.SetExtrusionDistanceWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:RevitOSA.ExeSelectionTools.Views"
+        mc:Ignorable="d"
+        Title="Задайте глубину выдавливания" Height="70" Width="300">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width=" 80"/>
+        </Grid.ColumnDefinitions>
+
+        <Slider Grid.Column="0"
+                Height="20"
+                VerticalAlignment="Center"
+                HorizontalAlignment="Stretch"
+                Margin="5"/>
+
+        <TextBox Grid.Column="1"
+                 Height="30"
+                 Margin="5"
+                 Text=""/>
+
+    </Grid>
+</Window>

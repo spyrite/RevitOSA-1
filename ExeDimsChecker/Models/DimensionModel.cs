@@ -16,17 +16,21 @@ namespace RevitOSA.ExeDimsChecker.Models
         {
             Id = dimension.Id;
 
-            if (dimension.HasOneSegment())
+            try
             {
-                TextPositions = [dimension.TextPosition];
+                if (dimension.NumberOfSegments == 0)
+                {
+                    TextPositions = [dimension.TextPosition];
+                }
+
+                else if (dimension.NumberOfSegments > 0)
+                {
+                    TextPositions = (from seg in dimension.Segments.Cast<DimensionSegment>()
+                                     select seg.TextPosition).ToList();
+                }
             }
 
-            else if (dimension.NumberOfSegments > 0)
-            {
-                TextPositions = (from seg in dimension.Segments.Cast<DimensionSegment>()
-                                 select seg.TextPosition).ToList();
-            }
-
+            catch { }
         }
     }
 }

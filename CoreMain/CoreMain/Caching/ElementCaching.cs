@@ -117,8 +117,12 @@ namespace RevitOSA.CoreMain.Caching
 #endif
             PhaseId = elem.get_Parameter(BuiltInParameter.PHASE_CREATED).AsElementId();
             if (elem.get_Parameter(BuiltInParameter.ALL_MODEL_MARK).HasValue) HostMark = elem.get_Parameter(BuiltInParameter.ALL_MODEL_MARK).AsString();
+
+#if COMPANY_FP
             if (elem.get_Parameter(Guid.Parse(p_Identity_Zone)) != null) Zone = elem.get_Parameter(Guid.Parse(p_Identity_Zone)).AsString();
             if (elem.get_Parameter(Guid.Parse(p_Identity_Section)) != null) Section = elem.get_Parameter(Guid.Parse(p_Identity_Section)).AsString();
+#endif
+
             if (ElementParametersAssistant.IsParameterExistAndHasValue(elem, pp_BClass)) BClass = elem.GetParameters(pp_BClass).First().AsString();
             if (RebarHostData.IsValidHost(elem)) ExistReinfData = RebarHostData.GetRebarHostData(elem);
             GetSheetSetNames();
