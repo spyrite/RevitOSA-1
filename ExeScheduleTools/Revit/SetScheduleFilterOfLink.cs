@@ -4,6 +4,7 @@ using Autodesk.Revit.DB.ExtensibleStorage;
 using Autodesk.Revit.UI;
 using RevitOSA.CoreMain.Caching;
 using RevitOSA.CoreSettings.Properties;
+using RevitOSA.ExeScheduleTools.Resources;
 using RevitOSA.ExeScheduleTools.Views;
 using System;
 using System.Collections.Generic;
@@ -216,7 +217,7 @@ namespace RevitOSA.ExeScheduleTools.Revit
                 }
                 List<FilterData> filtersData = GetFiltersData(schedule);
                 FilterData sourceFilterData = filtersData.Find(data => data.ParId.IntegerValue == definition.Id.IntegerValue);
-                string levelValue = schedule.Name.
+                string levelValue = LevelKeyWords.FromScheduleName[LevelKeyWords.FromScheduleName.Keys.ToList().Find(key => schedule.Name.Contains(key))].ToString();
 
 
                 ScheduleFilter scheduleFilter = new(field.FieldId, ScheduleFilterType.Equal, levelValue);
