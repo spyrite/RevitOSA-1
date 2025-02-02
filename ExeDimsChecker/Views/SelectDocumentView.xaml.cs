@@ -13,7 +13,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 
-namespace RevitOSA.ExeDimsChecker.Views
+namespace RevitOSA.ExeScheduleTools.Views
 {
     /// <summary>
     /// Логика взаимодействия для SelectDocumentView.xaml

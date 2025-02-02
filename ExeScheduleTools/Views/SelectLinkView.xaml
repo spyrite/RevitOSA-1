@@ -1,0 +1,47 @@
+﻿<Window x:Class="RevitOSA.ExeScheduleTools.Views.SelectLinkView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:RevitOSA.ExeScheduleTools.Views"
+        mc:Ignorable="d"
+        Title="Восстановление размеров на выбранных листах" Height="200" Width="600"
+        ShowInTaskbar="False" WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" 
+                   FontSize="20"
+                   HorizontalAlignment="Left"
+                   VerticalAlignment="Center"
+                   Margin="20,0,0,0"><Run Text="Выб"/><Run Language="ru-ru" Text="е"/><Run Text="рете "/><Run Language="ru-ru" Text="связь"/><Run Text=":"/></TextBlock>
+        <ComboBox Grid.Row="1"
+                  x:Name="ComboBox1"
+                  Margin="20,10,20,10"
+                  DisplayMemberPath="Key"
+                  SelectedValuePath="Value"
+                  VerticalContentAlignment="Center"
+                  HorizontalContentAlignment="Stretch"/>
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+
+            <Button Grid.Column="0"
+                    Content="OK"
+                    Margin="20,10,20,10"
+                    Click="OK_Button_Click"/>
+            <Button Grid.Column="1"
+                    Content="Отмена"
+                    Margin="20,10,20,10"
+                    Click="Cancel_Button_Click"/>
+        </Grid>
+        
+    </Grid>
+</Window>

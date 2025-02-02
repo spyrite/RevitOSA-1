@@ -2,14 +2,14 @@ using Autodesk.Revit.Attributes;
 using Autodesk.Revit.DB;
 using Autodesk.Revit.UI;
 using RevitOSA.CoreMain.Caching;
-using RevitOSA.ExeDimsChecker.Models;
-using RevitOSA.ExeDimsChecker.Views;
+using RevitOSA.ExeScheduleTools.Models;
+using RevitOSA.ExeScheduleTools.Views;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
 
-namespace RevitOSA.ExeDimsChecker.Revit
+namespace RevitOSA.ExeScheduleTools.Revit
 {
 
     [Transaction(TransactionMode.Manual)]

@@ -5,7 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Autodesk.Revit.DB;
 
-namespace RevitOSA.ExeDimsChecker.Models
+namespace RevitOSA.ExeScheduleTools.Models
 {
     public class DimensionModel
     {
