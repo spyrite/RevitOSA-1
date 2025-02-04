@@ -15,10 +15,17 @@ using DrawSettings = RevitOSA.CoreSettings.Properties.Drawings;
 using ScheduleSettings = RevitOSA.CoreSettings.Properties.Schedules;
 using ElementParametersAssistant = RevitOSA.CoreMain.Assistants.ElementParametersAssistant;
 
+#if COMPANY_FP
+using RevitOSA.CoreSettings.ResourcesFP;
 using static RevitOSA.CoreSettings.ResourcesFP.RevitParameters;
+#else
+using RevitOSA.CoreSettings.ResourcesOLP;
+using static RevitOSA.CoreSettings.ResourcesOLP.RevitParameters;
+#endif
+
 using RevitOSA.CoreMain.Caching;
 using static RevitOSA.CoreMain.Caching.ScheduleCache;
-using RevitOSA.CoreSettings.ResourcesFP;
+
 
 namespace RevitOSA.CoreMain.FB
 {
@@ -91,7 +98,7 @@ namespace RevitOSA.CoreMain.FB
         public static void DrawViewBorders(ViewCache vc)
         {
             Document doc = vc.View.Document;
-#if R2024||R2025
+#if R2024 || R2025
             if (doc.GetElement(new ElementId((long)AnnSettings.Default.cropLineType_IntId)) is FamilySymbol viewBorderAnnotationType)
             
 #else

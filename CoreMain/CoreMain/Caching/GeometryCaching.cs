@@ -1129,6 +1129,7 @@ namespace RevitOSA.CoreMain.Caching
         {
             public XYZ Origin { get; set; }
             public XYZ Centroid { get; set; }
+            public XYZ Far {  get; set; }
         }
         public class BoxLines
         {
@@ -1144,6 +1145,7 @@ namespace RevitOSA.CoreMain.Caching
         {
             public Plane Front { get; set; }
             public Plane Center { get; set; }
+            public Plane Rear { get; set; }
         }
     }
     public class CropBoxCache : BoxCache
@@ -1159,7 +1161,8 @@ namespace RevitOSA.CoreMain.Caching
             {
                 box.Min.DistanceTo(box.Max),
                 box.Transform.OfPoint(box.Min),
-                Line.CreateBound(box.Transform.OfPoint(box.Min), box.Transform.OfPoint(box.Max))
+                Line.CreateBound(box.Transform.OfPoint(box.Min), box.Transform.OfPoint(box.Max)),
+                box.Transform.OfPoint(box.Max)
             };
 
             Dims = new BoxDimensions
@@ -1172,7 +1175,8 @@ namespace RevitOSA.CoreMain.Caching
             Points = new BoxPoints
             {
                 Origin = (XYZ)preCalculations[1],
-                Centroid = (preCalculations[2] as Line).Evaluate(0.5, true)
+                Centroid = (preCalculations[2] as Line).Evaluate(0.5, true),
+                Far = (XYZ)preCalculations[3]
             };
             Lines = new BoxLines
             {
@@ -1188,7 +1192,8 @@ namespace RevitOSA.CoreMain.Caching
             Planes = new BoxPlanes
             {
                 Front = Plane.CreateByOriginAndBasis(Points.Origin, Dirs.X, Dirs.Y),
-                Center = Plane.CreateByOriginAndBasis(Points.Centroid, Dirs.X, Dirs.Y)
+                Center = Plane.CreateByOriginAndBasis(Points.Centroid, Dirs.X, Dirs.Y),
+                Rear = Plane.CreateByOriginAndBasis(Points.Far, Dirs.X, Dirs.Y)
             };
             GetCentoridOutline();
         }

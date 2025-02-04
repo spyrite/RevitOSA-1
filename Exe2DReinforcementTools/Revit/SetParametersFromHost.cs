@@ -18,7 +18,9 @@ namespace RevitOSA.ExeScheduleTools.Revit
     [Transaction(TransactionMode.Manual)]
     public class SetParametersFromHost : IExternalCommand
     {
+        private static readonly Guid _structureTypeParameterGuid = new("4829d4fd-ba89-4559-a74b-96f0cf10ef0b");
         private Options _geometryOptions;
+
         public static string Prefix;
 
         public Result Execute(ExternalCommandData commandData, ref string message, ElementSet elements)
@@ -57,15 +59,15 @@ namespace RevitOSA.ExeScheduleTools.Revit
                 {
                     try 
                     {
-                        _geometryOptions = new();
-                        _geometryOptions.View = rebar2D.Document.GetElement(rebar2D.OwnerViewId) as View;
+                        _geometryOptions = new()
+                        {
+                            View = rebar2D.Document.GetElement(rebar2D.OwnerViewId) as View
+                        };
 
                         // Обнаружение хоста путём пересечения солидов
                         Solid catchSolid = GetRebar2DSolid(rebar2D) ?? GetRebar2DSolidFromBBox(rebar2D);
                         ElementFilter filter = new ElementIntersectsSolidFilter(catchSolid);
                         List<Element> hosts = new FilteredElementCollector(inputData.Doc, rebar2D.OwnerViewId).WherePasses(filter).ToElements().ToList();
-
-
 
                         List<Solid> hostSolids = hosts.Select(h => h.get_Geometry(_geometryOptions).ToList().Find(geom => geom is Solid && (geom as Solid).Volume > 0)).Cast<Solid>().ToList();
 
@@ -80,11 +82,11 @@ namespace RevitOSA.ExeScheduleTools.Revit
                             {
                                 case "Wall":
                                     string thickness = Math.Round((host as Wall).Width * 304.8, 0).ToString();
-                                    rebar2D.get_Parameter(new Guid("4829d4fd-ba89-4559-a74b-96f0cf10ef0b")).Set(Prefix + " " + thickness);
+                                    rebar2D.get_Parameter(new Guid(_structureTypeParameterGuid)).Set(Prefix + " " + thickness);
                                     break;
                                 case "Floor":
                                     thickness = Math.Round(host.get_Parameter(BuiltInParameter.FLOOR_ATTR_THICKNESS_PARAM).AsDouble() * 304.8, 0).ToString();
-                                    rebar2D.get_Parameter(new Guid("4829d4fd-ba89-4559-a74b-96f0cf10ef0b")).Set(Prefix + " " + thickness);
+                                    rebar2D.get_Parameter(new Guid(_structureTypeParameterGuid)).Set(Prefix + " " + thickness);
                                     break;
                             }
                         }*/
@@ -142,7 +144,20 @@ namespace RevitOSA.ExeScheduleTools.Revit
         private Solid GetRebar2DSolidFromBBox(FamilyInstance rebar2D)
         {
             BoundingBoxXYZ bbox = rebar2D.get_BoundingBox(_geometryOptions.View);
-            bbox.Max = bbox.Max - _geometryOptions.View.ViewDirection * GetViewDepth(_geometryOptions.View);
+            GeometryCache.Directions viewDirs = new()
+            {
+                X = _geometryOptions.View.RightDirection,
+                Y = _geometryOptions.View.UpDirection,
+                Z = _geometryOptions.View.ViewDirection
+            };
+
+
+            CropBoxCache viewCropBoxCache = new CropBoxCache(_geometryOptions.View.CropBox, viewDirs);
+            viewCropBoxCache.Planes.Front.Project(bbox.Min, out _, out double dstFront);
+            viewCropBoxCache.Planes.Rear.Project(bbox.Min, out _, out double dstRear);
+
+            bbox.Min = bbox.Min + _geometryOptions.View.ViewDirection * dstFront;
+            bbox.Max = bbox.Max - _geometryOptions.View.ViewDirection * dstRear;
             Solid rebar2DSolid = GeometryTools.CreateSolidFromBBox(bbox, bbox.Min);
             return rebar2DSolid;
         }
