@@ -1,6 +1,7 @@
 ﻿using Autodesk.Revit.Attributes;
 using Autodesk.Revit.DB;
 using Autodesk.Revit.DB.ExtensibleStorage;
+using Autodesk.Revit.Exceptions;
 using Autodesk.Revit.UI;
 using RevitOSA.CoreMain.Caching;
 using RevitOSA.CoreSettings.Properties;
@@ -11,6 +12,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Controls;
 
 namespace RevitOSA.ExeScheduleTools.Revit
 {
@@ -63,10 +65,14 @@ namespace RevitOSA.ExeScheduleTools.Revit
                     {
                         viewSchedule.ViewTemplateId = ElementId.InvalidElementId;
                         ReplaceOLPRoomTypeByRoomTypeFilter(viewSchedule);
+                        FixSquareAccuracy(viewSchedule);
+                        FixNSectionAccuracy(viewSchedule);
+                        FixNLevelAccuracy(viewSchedule);
+                        FixLevelFilter(viewSchedule);
+                        SetScheduleName(viewSchedule);
+
                         viewSchedule.Definition.IncludeLinkedFiles = true;
                         AddOfLinkFilter(viewSchedule);
-                        FixSquareAccuracy(viewSchedule);
-                        FixLevelFilter(viewSchedule);
                     }
 
                     tx.Commit();
@@ -190,12 +196,72 @@ namespace RevitOSA.ExeScheduleTools.Revit
                     if (options.UseDefault == true)
 #if REVIT2019
                         options = schedule.Document.GetUnits().GetFormatOptions(UnitType.UT_Area);
+                        options.UnitSymbol = UnitSymbolType.UST_NONE;
 #else
                         options = schedule.Document.GetUnits().GetFormatOptions(SpecTypeId.Area);
+                        options.SetSymbolTypeId(new ForgeTypeId());
 #endif
 
                     options.UseDefault = false;
                     options.Accuracy = 0.01;
+                    options.SuppressTrailingZeros = true;
+                    
+                    field.SetFormatOptions(options);
+                }
+            }
+        }
+
+        private void FixNSectionAccuracy(ViewSchedule schedule)
+        {
+            InternalDefinition definition = (from s in new FilteredElementCollector(schedule.Document).OfClass(typeof(SharedParameterElement)).Cast<SharedParameterElement>()
+                                             where s.GetDefinition().Name == "OLP_Номер секции"
+                                             select s.GetDefinition()).FirstOrDefault();
+            if (definition != null)
+            {
+                List<ScheduleField> fields = schedule.Definition.GetFieldOrder().Select(id => schedule.Definition.GetField(id)).ToList();
+                ScheduleField field = fields.Find(x => x.ParameterId.IntegerValue == definition.Id.IntegerValue);
+                if (field != null)
+                {
+                    FormatOptions options = field.GetFormatOptions();
+                    if (options.UseDefault == true)
+#if REVIT2019
+                        options = schedule.Document.GetUnits().GetFormatOptions(UnitType.UT_Currency);
+#else
+                        options = schedule.Document.GetUnits().GetFormatOptions(SpecTypeId.Currency);
+#endif
+
+                    options.UseDefault = false;
+                    options.Accuracy = 0.01;
+                    options.SuppressTrailingZeros = true;
+
+                    field.SetFormatOptions(options);
+                }
+            }
+        }
+
+        private void FixNLevelAccuracy(ViewSchedule schedule)
+        {
+            InternalDefinition definition = (from s in new FilteredElementCollector(schedule.Document).OfClass(typeof(SharedParameterElement)).Cast<SharedParameterElement>()
+                                             where s.GetDefinition().Name == "OLP_Этаж"
+                                             select s.GetDefinition()).FirstOrDefault();
+            if (definition != null)
+            {
+                List<ScheduleField> fields = schedule.Definition.GetFieldOrder().Select(id => schedule.Definition.GetField(id)).ToList();
+                ScheduleField field = fields.Find(x => x.ParameterId.IntegerValue == definition.Id.IntegerValue);
+                if (field != null)
+                {
+                    FormatOptions options = field.GetFormatOptions();
+                    if (options.UseDefault == true)
+#if REVIT2019
+                        options = schedule.Document.GetUnits().GetFormatOptions(UnitType.UT_Currency);
+#else
+                        options = schedule.Document.GetUnits().GetFormatOptions(SpecTypeId.Currency);
+#endif
+
+                    options.UseDefault = false;
+                    options.Accuracy = 0.01;
+                    options.SuppressTrailingZeros = true;
+
                     field.SetFormatOptions(options);
                 }
             }
@@ -217,7 +283,7 @@ namespace RevitOSA.ExeScheduleTools.Revit
                 }
                 List<FilterData> filtersData = GetFiltersData(schedule);
                 FilterData sourceFilterData = filtersData.Find(data => data.ParId.IntegerValue == definition.Id.IntegerValue);
-                string levelValue = LevelKeyWords.FromScheduleName[LevelKeyWords.FromScheduleName.Keys.ToList().Find(key => schedule.Name.Contains(key))].ToString();
+                double levelValue = LevelKeyWords.FromScheduleName[LevelKeyWords.FromScheduleName.Keys.ToList().Find(key => schedule.Name.Contains(key))];
 
 
                 ScheduleFilter scheduleFilter = new(field.FieldId, ScheduleFilterType.Equal, levelValue);
@@ -234,5 +300,32 @@ namespace RevitOSA.ExeScheduleTools.Revit
 
             }
         }
+
+        private void SetScheduleName(ViewSchedule schedule)
+        {
+            TableSectionData tsd = schedule.GetTableData().GetSectionData(0);
+            tsd.SetCellText(0, 0, schedule.Name.Substring(10));
+
+            /*TableCellStyle cs = tsd.GetTableCellStyle(0, 0);
+            TableCellStyleOverrideOptions overrides = cs.GetCellStyleOverrideOptions();
+
+            overrides.BorderLeftLineStyle = true;
+            overrides.BorderRightLineStyle = true;
+            overrides.BorderTopLineStyle = true;
+            overrides.BorderBottomLineStyle = true;
+            cs.SetCellStyleOverrideOptions(overrides);
+
+            cs.BorderLeftLineStyle = ElementId.InvalidElementId;
+            cs.BorderRightLineStyle = ElementId.InvalidElementId;
+            cs.BorderTopLineStyle = ElementId.InvalidElementId;
+            if (ScheduleSettings.Default.scheduleBorderLineStyle_IntId != -1)
+            {
+                cs.BorderBottomLineStyle = (doc.GetElement(new ElementId(ScheduleSettings.Default.scheduleBorderLineStyle_IntId)) as GraphicsStyle).GraphicsStyleCategory.Id;
+            }
+
+            tsd.SetCellStyle(0, 0, cs);*/
+        }
+
+        
     }
 }

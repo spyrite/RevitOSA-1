@@ -57,7 +57,11 @@ namespace RevitOSA.ExeReinforcementTools
                 bbox.Max = new XYZ(xMax, yMax, zMax);
 
                 Solid hostSolid = GeometryTools.CreateSolidFromBBox(bbox, bbox.Min);
+
+
                 BuiltInCategory cat = inputData.Doc.GetElement((collector.First() as Rebar).GetHostId()).Category.BuiltInCategory;
+
+
                 DirectShape newHost = TempGraphicTools.CreateDirectShapeFromSolid(inputData.Doc, hostSolid, cat);
                 foreach (Element elem in collector) (elem as Rebar).SetHostId(inputData.Doc, newHost.Id);
                 

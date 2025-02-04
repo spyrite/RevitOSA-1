@@ -1,0 +1,42 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib"
+                    xmlns:resources="clr-namespace:RevitOSA.ExeScheduleTools.Resources"
+                    xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+                    xmlns:mah="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro">
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="pack://application:,,,/ExeScheduleTools;component/resources/Styles.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+
+    <sys:String x:Key="notAvailable">Н/Д</sys:String>
+
+    <FrameworkElement x:Key="ProxyElement" DataContext="{Binding}" />
+
+    <DataTemplate x:Key="checkBoxTemplate">
+        <CheckBox IsChecked="{Binding Path=ScheduleChecked}"/>
+    </DataTemplate>
+
+    <DataTemplate x:Key="nameTextBoxTemplate">
+        <TextBox Text="{Binding Path=Name}"
+                 Style="{StaticResource DGTextBox1Style}"
+                 IsReadOnly="True">
+        </TextBox>
+
+    </DataTemplate>
+
+
+    <DataTemplate x:Key="sheetNameComboBoxTemplate">
+        <ComboBox Name="sheetNameComboBox"
+                  ItemsSource="{Binding AvailableSheets}"
+                  SelectedValuePath="Value"
+                  SelectedValue="{Binding SelectedSheet, Mode=OneWayToSource, UpdateSourceTrigger=LostFocus}"
+                  DisplayMemberPath="Key"
+                  Style="{StaticResource DGComboBoxStyle}"/>
+
+    </DataTemplate>
+
+    
+
+</ResourceDictionary>

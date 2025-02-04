@@ -1,0 +1,70 @@
+﻿<ResourceDictionary x:Class="OLPMaterialManager.MainModule.Resources.Styles"
+                    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib"
+                    xmlns:mah="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
+                    xmlns:resources="clr-namespace:OLPMaterialManager.MainModule.Resources">
+
+
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Controls.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Fonts.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Colors.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Accents/Blue.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Accents/BaseLight.xaml" />
+        <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Controls.AnimatedTabControl.xaml" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <sys:String x:Key="notDefined">Н/О</sys:String>
+
+    <Style x:Key="InfoTextBlockStyle" TargetType="TextBlock" BasedOn="{StaticResource MetroTextBlock}">
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="Margin" Value="10,0,10,0"/>
+    </Style>
+
+    <Style x:Key="StatisticTextBlockStyle" TargetType="TextBlock" BasedOn="{StaticResource MetroTextBlock}">
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="Margin" Value="10,0,10,0"/>
+    </Style>
+
+    <Style x:Key="GroupBoxStyle" TargetType="GroupBox" BasedOn="{StaticResource MetroGroupBox}">
+        <Setter Property="Height" Value="70"/>
+        <Setter Property="Margin" Value="5,0,5,0"/>
+    </Style>
+
+    <Style x:Key="DGHeaderStyle" TargetType="{x:Type DataGridColumnHeader}" BasedOn="{StaticResource MetroDataGridColumnHeader}">
+        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    </Style>
+
+    <Style x:Key="DGCellStyleCenter" TargetType="DataGridCell" BasedOn="{StaticResource MetroDataGridCell}">
+        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    </Style>
+
+    <Style x:Key="DGComboBoxStyle" TargetType="ComboBox" BasedOn="{StaticResource MetroComboBox}">
+        <Setter Property="Margin" Value="2,0,2,0"/>
+    </Style>
+
+    <Style x:Key="DGButtonStyle" TargetType="Button" BasedOn="{StaticResource MetroButton}">
+        <Setter Property="Margin" Value="2,0,2,0"/>
+    </Style>
+
+    <Style x:Key="DGTextBox1Style" TargetType="TextBox" BasedOn="{StaticResource MetroTextBox}">
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Margin" Value="2,0,2,0"/>
+    </Style>
+
+    <Style x:Key="ButtonStyleDefault" TargetType="Button" BasedOn="{StaticResource MetroButton}">
+        <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        <Setter Property="Width" Value="90"/>
+        <Setter Property="HorizontalAlignment" Value="Left"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="Height" Value="30"/>
+        <Setter Property="Margin" Value="5,0,5,0"/>
+    </Style>
+
+</ResourceDictionary>

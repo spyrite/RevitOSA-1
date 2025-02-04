@@ -1,0 +1,104 @@
+﻿<Window x:Class="RevitOSA.ExeScheduleTools.Views.InsertSchedulesInSheetsView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:RevitOSA.ExeScheduleTools.Views"
+        xmlns:viewmodels="clr-namespace:RevitOSA.ExeScheduleTools.ViewModels" 
+        d:DataContext="{d:DesignInstance Type=viewmodels:InsertSchedulesInSheetsViewModel}"
+        mc:Ignorable="d"
+        Title="Размещение спецификаций на листах" Height="450" Width="800" Background="AliceBlue" WindowStartupLocation="CenterScreen"
+                 Topmost="True">
+
+    <Window.Resources>
+
+
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Controls.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Fonts.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Colors.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Accents/Blue.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Accents/BaseLight.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Controls.AnimatedTabControl.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/ExeScheduleTools;component/resources/DataTemplates.xaml"/>
+                <ResourceDictionary Source="pack://application:,,,/ExeScheduleTools;component/resources/Styles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="30"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="50"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
+            <TextBlock Text="Активный документ:"
+                       Style="{StaticResource InfoTextBlockStyle}"/>
+            <TextBlock Text="{Binding ProjectName, Mode=OneWay}"
+                       Style="{StaticResource InfoTextBlockStyle}"/>
+            <TextBlock Text="| Пользователь:"
+                       Style="{StaticResource InfoTextBlockStyle}"/>
+            <TextBlock Text="{Binding UserName, Mode=OneWay}" 
+                       Style="{StaticResource InfoTextBlockStyle}"/>
+            <CheckBox IsChecked ="{Binding Topmost, RelativeSource={RelativeSource AncestorType=Window}}" 
+                      Content="Поверх всех окон" 
+                      Margin="10,0,10,0"/>
+        </StackPanel>
+
+        <DataGrid x:Name="schedulesDG" 
+                  Grid.Row="1"
+                  AutoGenerateColumns="False"
+                  ItemsSource="{Binding Schedules}"
+                  SelectionMode="Extended"
+                  SelectionUnit="FullRow"
+                  SelectedItem="{Binding SelectedSchedule, UpdateSourceTrigger=PropertyChanged}"
+                  IsTextSearchEnabled="True"
+                  RowHeight="40" 
+                  VerticalContentAlignment="Center"
+                  Style="{StaticResource MetroDataGrid}"
+                  ColumnHeaderStyle="{StaticResource DGHeaderStyle}"
+                  Margin="10,10,10,10">
+
+            <DataGrid.Columns>
+                <DataGridTemplateColumn Width="40"
+                                        CellTemplate="{StaticResource checkBoxTemplate}"
+                                        CellEditingTemplate="{StaticResource checkBoxTemplate}"
+                                        CellStyle="{StaticResource DGCellStyleCenter}"/>
+
+                <DataGridTemplateColumn Header="Имя спецификации" Width="2*"
+                                        CellTemplate="{StaticResource nameTextBoxTemplate}"
+                                        CellEditingTemplate="{StaticResource nameTextBoxTemplate}"
+                                        SortMemberPath="Name"/>
+
+                <DataGridTemplateColumn Header="Имя листа" Width="2*"
+                                            CellTemplate="{StaticResource sheetNameComboBoxTemplate}"
+                                            CellEditingTemplate="{StaticResource sheetNameComboBoxTemplate}"
+                                            SortMemberPath="CountType"/>
+
+
+            </DataGrid.Columns>
+
+           </DataGrid>
+
+                <StackPanel Grid.Row="2" 
+                    Orientation="Horizontal" 
+                    HorizontalAlignment="Right" 
+                    VerticalAlignment="Center"
+                    Margin="0,0,10,0">
+
+            <Button Content="OK"
+                    Style="{StaticResource ButtonStyleDefault}"
+                    Click="OK_Button_Click"/>
+            <Button Content="Отмена"
+                    Style="{StaticResource ButtonStyleDefault}"
+                    Click="Cancel_Button_Click">
+
+            </Button>
+        </StackPanel>
+
+    </Grid>
+</Window>
