@@ -11,7 +11,10 @@ using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 using Parameter = Autodesk.Revit.DB.Parameter;
+
+# if R2019 || R2020 || R2021
 using ParameterType = Autodesk.Revit.DB.ParameterType;
+#endif
 
 namespace RevitOSA.ExeFamilyManageTools
 {

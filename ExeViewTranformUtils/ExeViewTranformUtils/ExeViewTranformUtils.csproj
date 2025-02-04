@@ -8,7 +8,7 @@
     <LangVersion>latest</LangVersion>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>None</ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>
-    <Configurations>Debug 2025;2025;FP Debug 2024;FP 2024;FP Debug 2023;FP 2023;OLP Debug 2022;OLP 2022;OLP Debug 2021;OLP 2021;OLP Debug 2020;OLP 2020;OLP Debug 2019;OLP 2019</Configurations>
+    <Configurations>Debug 2025;2025;FP Debug 2024;FP 2024;FP Debug 2023;FP 2023;OLP Debug 2022;OLP 2022;OLP Debug 2021;OLP 2021;OLP Debug 2020;OLP 2020;OLP Debug 2019;OLP 2019;OLP Debug 2023</Configurations>
   </PropertyGroup>
 
   <!-- RevitVersion -->
@@ -184,9 +184,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Compile Update="Forms\HowManySheetsCreateForm.cs">
-      <SubType>Form</SubType>
-    </Compile>
+    <Compile Update="Forms\HowManySheetsCreateForm.cs" />
   </ItemGroup>
 
 </Project>

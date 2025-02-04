@@ -1,5 +1,5 @@
 ﻿using Autodesk.Revit.DB;
-using RevitOSA.FunctionalBase.Drawings;
+using RevitOSA.CoreMain.FB;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -7,14 +7,19 @@ using System.Linq;
 using System.Windows.Forms;
 using Form = System.Windows.Forms.Form;
 using Autodesk.Revit.UI;
-using RevitOSA.Resources;
 using System.Globalization;
 using System.Resources;
 using System.Collections;
 
-using DrawSettings = RevitOSA.Properties.Drawings;
+using DrawSettings = RevitOSA.CoreSettings.Properties.Drawings;
 using TextBox = System.Windows.Forms.TextBox;
 using System.Reflection.Emit;
+
+#if COMPANY_FP
+using RevitOSA.CoreSettings.ResourcesFP;
+#else
+using RevitOSA.CoreSettings.ResourcesOLP;
+#endif
 
 namespace RevitOSA.Forms.TaskDialogs
 {

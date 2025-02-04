@@ -143,7 +143,7 @@ namespace RevitOSA.ExeViewTranformUtils
             return Result.Succeeded;*/
         }
 
-        public Result CopyViewSections()
+        public static Result CopyViewSections()
         {
             int copiedViewsSuccess = 0;
             int copiedViewsFailed = 0;
@@ -153,7 +153,7 @@ namespace RevitOSA.ExeViewTranformUtils
             return Result.Succeeded;
         }
 
-        public Result CopyViewPlans()
+        public static Result CopyViewPlans()
         {
             View.Close();
             int copiedViewsSuccess = 0;

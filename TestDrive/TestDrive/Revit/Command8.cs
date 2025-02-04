@@ -25,8 +25,13 @@ namespace RevitOSA.TestDrive.Revit
 
             ElementFilter filter1 = new ElementClassFilter(typeof(Dimension));
             ElementFilter filter2 = new ElementClassFilter(typeof(SpotDimension));
+
+#if REVIT2019 || REVIT2020 || REVIT2021 || REVIT2022
             ElementFilter filter3 = new ElementClassFilter(typeof(AnalyticalModelSurface));
             ElementFilter filter = new LogicalOrFilter([filter1, filter2, filter3]);
+#else
+            ElementFilter filter = new LogicalOrFilter([filter1, filter2]);
+#endif
 
             using (Transaction tx = new(doc, "ТЕСТ"))
             {

@@ -1,6 +1,7 @@
 ﻿using Autodesk.Revit.Attributes;
 using Autodesk.Revit.DB;
 using Autodesk.Revit.UI;
+using RestSharp;
 using RevitOSA.CoreSettings.ResourcesOLP;
 using System;
 using System.Collections.Generic;
@@ -69,7 +70,11 @@ namespace RevitOSA.ExeProjectTools
                         map.Insert(def, binding, BuiltInParameterGroup.PG_TEXT);
 
                         InternalDefinition intDef = SharedParameterElement.Lookup(doc, _parameterGuids[i])?.GetDefinition();
+#if R2019 || R2020 || R2021
                         if(intDef.ParameterType == ParameterType.Text) intDef.SetAllowVaryBetweenGroups(doc, true);
+#else
+                        if (intDef.GetDataType() == SpecTypeId.String.Text) intDef.SetAllowVaryBetweenGroups(doc, true);
+#endif
                     }
                 }
 
