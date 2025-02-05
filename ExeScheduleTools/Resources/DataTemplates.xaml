@@ -31,7 +31,7 @@
         <ComboBox Name="sheetNameComboBox"
                   ItemsSource="{Binding AvailableSheets}"
                   SelectedValuePath="Value"
-                  SelectedValue="{Binding SelectedSheet, Mode=OneWayToSource, UpdateSourceTrigger=LostFocus}"
+                  SelectedValue="{Binding SelectedSheet, Mode=OneWayToSource, UpdateSourceTrigger=PropertyChanged}"
                   DisplayMemberPath="Key"
                   Style="{StaticResource DGComboBoxStyle}"/>
 

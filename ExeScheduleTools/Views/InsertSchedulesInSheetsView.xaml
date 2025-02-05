@@ -7,7 +7,7 @@
         xmlns:viewmodels="clr-namespace:RevitOSA.ExeScheduleTools.ViewModels" 
         d:DataContext="{d:DesignInstance Type=viewmodels:InsertSchedulesInSheetsViewModel}"
         mc:Ignorable="d"
-        Title="Размещение спецификаций на листах" Height="450" Width="800" Background="AliceBlue" WindowStartupLocation="CenterScreen"
+        Title="Размещение спецификаций на листах" Height="600" Width="900" Background="AliceBlue" WindowStartupLocation="CenterScreen"
                  Topmost="True">
 
     <Window.Resources>
