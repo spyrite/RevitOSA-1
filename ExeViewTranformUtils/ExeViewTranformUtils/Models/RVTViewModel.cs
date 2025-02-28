@@ -10,6 +10,7 @@ namespace RevitOSA.ExeViewTranformUtils.Models
 {
     public class RVTViewModel : BindableBase
     {
+        public ViewPlan RVTView;
 
         private string _name;
         public string Name { get => _name; }
@@ -32,6 +33,7 @@ namespace RevitOSA.ExeViewTranformUtils.Models
 
         public RVTViewModel(ViewPlan rvtView) 
         {
+            RVTView = rvtView;
             _name = rvtView.Name;
             _levelName = rvtView.GenLevel.Name;
 
