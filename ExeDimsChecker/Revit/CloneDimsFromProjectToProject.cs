@@ -2,14 +2,14 @@ using Autodesk.Revit.Attributes;
 using Autodesk.Revit.DB;
 using Autodesk.Revit.UI;
 using RevitOSA.CoreMain.Caching;
-using RevitOSA.ExeScheduleTools.Models;
-using RevitOSA.ExeScheduleTools.Views;
+using RevitOSA.ExeDimsChecker.Models;
+using RevitOSA.ExeDimsChecker.Views;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
 
-namespace RevitOSA.ExeScheduleTools.Revit
+namespace RevitOSA.ExeDimsChecker.Revit
 {
 
     [Transaction(TransactionMode.Manual)]
@@ -26,7 +26,7 @@ namespace RevitOSA.ExeScheduleTools.Revit
             InputData inputData = new(commandData);
 
             AllDocs = (from doc in commandData.Application.Application.Documents.Cast<Document>()
-                       where doc.IsLinked == false && doc.PathName != inputData.Doc.PathName
+                       where doc.IsLinked == true && doc.PathName != inputData.Doc.PathName
                        select doc).ToList();
 
             List<ViewSheet> selectedSheets = (from id in inputData.SelectedElemIds

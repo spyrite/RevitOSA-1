@@ -108,7 +108,7 @@ namespace RevitOSA.ExeConcreteTools.Revit
                 tx.Commit();
             }
 
-            if (!elementSet.IsEmpty)
+            if (_failedElemIds.Any())
                 MessageBox.Show("Ќе удалось выполнить автосоединение VH дл€ следующих вертикальных элементов:\n" + _failedElemIds);
 
             return Result.Succeeded;

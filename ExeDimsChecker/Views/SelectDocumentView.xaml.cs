@@ -13,7 +13,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 
-namespace RevitOSA.ExeScheduleTools.Views
+namespace RevitOSA.ExeDimsChecker.Views
 {
     /// <summary>
     /// Логика взаимодействия для SelectDocumentView.xaml
@@ -23,12 +23,12 @@ namespace RevitOSA.ExeScheduleTools.Views
         public SelectDocumentView()
         {
             InitializeComponent();
-            ComboBox1.ItemsSource = Revit.CloneDimsFromProjectToProject.AllDocs.ToDictionary(doc => doc.PathName);
+            ComboBox1.ItemsSource = Revit.RecoverDimsForElementFromLink.AllDocs.ToDictionary(doc => doc.PathName);
         }
 
         private void OK_Button_Click(object sender, RoutedEventArgs e)
         {
-            Revit.CloneDimsFromProjectToProject.SourceDoc = (Document)ComboBox1.SelectedValue ;
+            Revit.RecoverDimsForElementFromLink.SourceDoc = (Document)ComboBox1.SelectedValue ;
             DialogResult = true;
             Close();
         }

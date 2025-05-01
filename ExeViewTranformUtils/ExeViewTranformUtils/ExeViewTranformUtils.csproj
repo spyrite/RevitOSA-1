@@ -185,6 +185,22 @@
 
   <ItemGroup>
     <Compile Update="Forms\HowManySheetsCreateForm.cs" />
+    <Compile Update="Properties\CopyFromLinkToDoc.Designer.cs">
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>CopyFromLinkToDoc.settings</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Properties\CopyFromLinkToDoc.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>CopyFromLinkToDoc.Designer.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Resources\" />
   </ItemGroup>
 
 </Project>

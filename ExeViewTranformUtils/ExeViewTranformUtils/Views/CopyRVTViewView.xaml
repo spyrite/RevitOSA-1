@@ -9,7 +9,8 @@
         xmlns:viewmodels="clr-namespace:RevitOSA.ExeViewTranformUtils.ViewModels" 
         d:DataContext="{d:DesignInstance Type=viewmodels:CopyRVTViewVM}"
         mc:Ignorable="d"
-        Title="Копирование видов" Height="600" Width="950">
+        Title="Копирование видов" Height="600" Width="950"
+                WindowStartupLocation="CenterScreen">
 
     <mah:MetroWindow.Resources>
         <ResourceDictionary>
@@ -20,12 +21,26 @@
                 <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Accents/Blue.xaml" />
                 <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Accents/BaseLight.xaml" />
                 <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Controls.AnimatedTabControl.xaml" />
+
+                
             </ResourceDictionary.MergedDictionaries>
+
+            <Style x:Key="DGComboBoxStyle" TargetType="ComboBox" BasedOn="{StaticResource MetroComboBox}">
+                <Setter Property="Margin" Value="2,0,2,0"/>
+            </Style>
+
+            <Style x:Key="DGTextBox1Style" TargetType="TextBox" BasedOn="{StaticResource MetroTextBox}">
+                <Setter Property="BorderThickness" Value="0"/>
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="Margin" Value="2,0,2,0"/>
+            </Style>
         </ResourceDictionary>
+
         
 
-
     </mah:MetroWindow.Resources>
+
+    
 
     <Grid>
         <Grid.RowDefinitions>
@@ -53,27 +68,34 @@
 
         <!--Строка 1-->
         <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
-            <Button Content="Планы" Width ="90" Height="30" Margin="10,0,0,0">
-                <i:Interaction.Triggers>
-                    <i:EventTrigger EventName="Click">
-                        <i:CallMethodAction MethodName="Close"
-                                            TargetObject="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Window }}"/>
-                    </i:EventTrigger>
-                </i:Interaction.Triggers>
-            </Button>
-            <Button Content="Сечения" Width ="90" Height="30" Margin="10,0,0,0">
-                <i:Interaction.Triggers>
-                    <i:EventTrigger EventName="Click">
-                        <i:CallMethodAction MethodName="Close"
-                                            TargetObject="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Window }}"/>
-                    </i:EventTrigger>
-                </i:Interaction.Triggers>
-            </Button>
+            <Button x:Name="Navigate_Button1"
+                    Content="Планы" 
+                    Width ="90" 
+                    Height="30" 
+                    Margin="10,0,0,0"
+                    Click="Navigate_Button1_Click"/>
+
+
+            <Button x:Name="Navigate_Button2"
+                    Content="Сечения" 
+                    Width ="90" 
+                    Height="30" 
+                    Margin="10,0,0,0"
+                    Click="Navigate_Button2_Click"/>
+
+            <Button x:Name="Navigate_Button3"
+                    Content="Легенды" 
+                    Width ="90" 
+                    Height="30" 
+                    Margin="10,0,0,0"
+                    Click="Navigate_Button3_Click"/>
+
+
         </StackPanel>
 
 
         <!--Строка 2-->
-        <ListView x:Name ="listView1" Grid.Row="2" 
+        <ListView x:Name ="ViewPlans_ListView" Grid.Row="2" 
                   ItemsSource="{Binding RVTLinkViewPlans}"
                   Style="{StaticResource MetroListView}"
                   Margin="0,0,0,20">
@@ -91,7 +113,7 @@
                     </GridView.ColumnHeaderContainerStyle>
                     <GridView.Columns>
                         <GridViewColumn Header="Имя вида"
-                                        Width="350"
+                                        Width="300"
                                         DisplayMemberBinding="{Binding Path=Name}"/>
                         <GridViewColumn Header="Связанный уровень"
                                         Width="150"
@@ -112,9 +134,77 @@
                     </GridView.Columns>
                 </GridView>
             </ListView.View>
+ 
         </ListView>
-        
+
+        <DataGrid x:Name ="ViewSheets_DataGrid" Grid.Row="2"
+                  AutoGenerateColumns="False"
+                  ItemsSource="{Binding SelectedTargetSheets}"
+                  SelectedItem="{Binding SelectedTargetSheet}"
+                  Style="{StaticResource MetroDataGrid}"
+                  SelectionMode="Single"
+                  Margin="0,0,0,20">
+
+            <DataGrid.ColumnHeaderStyle>
+                <Style TargetType="DataGridColumnHeader"
+                   BasedOn="{StaticResource MetroDataGridColumnHeader}">
+                    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                    <Setter Property="BorderThickness" Value="1"/>
+                    <Setter Property="Height" Value="40"/>
+                </Style>
+            </DataGrid.ColumnHeaderStyle>
+
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Имя листа в текущей модели"
+                     Width="300"
+                     IsReadOnly="True"
+                     Binding="{Binding Path=Name}"/>
+
+                <DataGridTemplateColumn Header="Имя листа в связанной модели" Width="300">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <ComboBox Name="SourceSheetsComboBox"
+                                      ItemsSource="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type DataGrid}}, Path=DataContext.SourceLinkSheets, Mode=OneWay}"
+                                      SelectedValue="{Binding SourceSheet, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                      DisplayMemberPath="Name"
+                                      Style="{StaticResource DGComboBoxStyle}">
+                            </ComboBox>
+                                
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>   
+                               
+                
+                   <DataGridTemplateColumn Header="Путь связанной модели" Width="*">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBox Name="SourceRVTLinkPathTextBox"
+                                    Text="{Binding PathName, UpdateSourceTrigger=PropertyChanged}"
+                                    Style="{StaticResource DGTextBox1Style}"
+                                     IsReadOnly="True">
+                            </TextBox>
+                                
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                
+                
+                
+                
+            </DataGrid.Columns>
+        </DataGrid>
+
         <!--Строка 3-->
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
+            <Button 
+                    Name ="RemoveViewLegend_Button"              
+                    Command ="{Binding RemoveViewLegendCommand}"
+                    Content="Удалить легенды" 
+                    Width ="120" 
+                    Height="30" 
+                    Margin="10,0,0,0"/>
+        </StackPanel>
+
         <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
             <Button CommandParameter="{Binding SelectedItems, ElementName=listView1}"
                     Command ="{Binding CopyViewsCommand}"

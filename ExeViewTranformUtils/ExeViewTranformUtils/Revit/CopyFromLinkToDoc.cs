@@ -2,6 +2,7 @@
 using Autodesk.Revit.DB;
 using Autodesk.Revit.UI;
 using RevitOSA.CoreMain.Caching;
+using RevitOSA.ExeViewTranformUtils.Models;
 using RevitOSA.ExeViewTranformUtils.ViewModels;
 using RevitOSA.ExeViewTranformUtils.Views;
 using System;
@@ -9,6 +10,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows;
 
 namespace RevitOSA.ExeViewTranformUtils
 {
@@ -17,12 +19,16 @@ namespace RevitOSA.ExeViewTranformUtils
     {
         public static Autodesk.Revit.ApplicationServices.Application App;
         public static Document Doc;
+        public static List<ElementId> SelectedIds;
         public static List<Document> RVTLinks;
 
         internal static CopyRVTViewVM ViewModel;
         internal static CopyRVTViewView View;
 
         private static List<Level> _levels;
+        private static Dictionary<string, ElementId> _existLegendViewIdsDict;
+        private static ElementId _currentLegendViewId;
+        private static CopyPasteOptions _copyPasteOptions = new();
 
         //Поля от старого кода
         /*private List<ViewSection> _sourceViewSections;
@@ -35,6 +41,7 @@ namespace RevitOSA.ExeViewTranformUtils
             InputData inputData = new(commandData);
             App = inputData.App;
             Doc = inputData.Doc;
+            SelectedIds = inputData.SelectedElemIds;
             RVTLinks = new FilteredElementCollector(Doc).OfClass(typeof(RevitLinkInstance))
                                                         .Cast<RevitLinkInstance>()
                                                         .Select(link => link.GetLinkDocument())
@@ -159,7 +166,7 @@ namespace RevitOSA.ExeViewTranformUtils
             int copiedViewsSuccess = 0;
             int copiedViewsFailed = 0;
             Document linkDoc = ViewModel.SelectedRVTLinkDoc;
-            List<ViewPlan> sourceViewPlans = ViewModel.SelectedRVTViews;
+            List<ViewPlan> sourceViewPlans = ViewModel.SelectedRVTLinkViews;
             _levels = new FilteredElementCollector(Doc).OfClass(typeof(Level)).Cast<Level>().ToList();
 
             //Надо ли?
@@ -190,9 +197,8 @@ namespace RevitOSA.ExeViewTranformUtils
                         ElementTransformUtils.CopyElements(linkDoc, [sourceViewPlan.Id], Doc, transform, null);
                         copiedViewsSuccess++;
                     }
-                    catch (Exception ex) { copiedViewsFailed++; }
+                    catch { copiedViewsFailed++; }
                 }
-                
 
                 tx.Commit();
             }
@@ -201,6 +207,101 @@ namespace RevitOSA.ExeViewTranformUtils
                             $"Скопированных успешно видов: {copiedViewsSuccess}\n" +
                             $"Нескопированных видов: {copiedViewsFailed}\n",
                             TaskDialogCommonButtons.Ok);
+
+            return Result.Succeeded;
+        }
+
+        public static Result CopyViewLegends()
+        {
+            View.Close();
+
+            _existLegendViewIdsDict = (from view in new FilteredElementCollector(Doc).OfClass(typeof(View)).Cast<View>()
+                                      where view.ViewType == ViewType.Legend
+                                      && view.IsTemplate == false
+                                      select view).ToDictionary(v => v.Name, v => v.Id);
+
+            if (!_existLegendViewIdsDict.Any())
+            {
+                MessageBox.Show("Для выполнения команды копирования легенд необходимо наличие хотя бы одной легенды в активном проекте. Команда отменена.");
+                return Result.Failed;
+            }
+
+            int copiedSheetsSuccess = 0;
+            int copiedSheetsFailed = 0;
+
+            using (Transaction tx = new Transaction(Doc, "RevitOSA: Копирование легенд"))
+            {
+                FailureHandlingOptions failureHandlingOptions = tx.GetFailureHandlingOptions();
+                failureHandlingOptions.SetForcedModalHandling(false);
+                failureHandlingOptions.SetDelayedMiniWarnings(false);
+                failureHandlingOptions.SetFailuresPreprocessor(new SupressWarnings());
+                tx.SetFailureHandlingOptions(failureHandlingOptions);
+
+                tx.Start();
+
+                foreach (RVTSheetModel targetSheetModel in ViewModel.SelectedTargetSheets)
+                {
+                    if (targetSheetModel.SourceSheet != null)
+                    {
+                        try
+                        {
+                            List<RVTViewModel> sourceLegendModels = targetSheetModel.SourceSheet.GetLegendModels();
+                            foreach (RVTViewModel sourceLegendModel in sourceLegendModels)
+                            {
+
+                                if (_existLegendViewIdsDict.Keys.Contains(sourceLegendModel.Name))
+                                    _currentLegendViewId = _existLegendViewIdsDict[sourceLegendModel.Name];
+                                else
+                                    _currentLegendViewId = CreateNewLegendView(sourceLegendModel);
+
+                                Viewport.Create(Doc, targetSheetModel.RVTSheet.Id, _currentLegendViewId, sourceLegendModel.Loc);
+                            }
+                           
+                            copiedSheetsSuccess++;
+                        }
+                        catch (Exception) { copiedSheetsFailed++; }
+                    }
+                }
+
+                tx.Commit();
+            }
+
+            TaskDialog.Show("RevitOSA: Копирование легенд",
+                            $"Обработано успешно листов: {copiedSheetsSuccess}\n" +
+                            $"Необработано листов: {copiedSheetsFailed}\n",
+                            TaskDialogCommonButtons.Ok);
+
+            return Result.Succeeded;
+        }
+
+        public static Result RemoveViewLegends()
+        {
+            View.Close();
+
+            List<ElementId> legendVPIds = [];
+
+            foreach (RVTSheetModel targetSheetModel in ViewModel.SelectedTargetSheets)
+            {
+                List<ElementId> vpIds = (from vp in new FilteredElementCollector(Doc, targetSheetModel.RVTSheet.Id).OfClass(typeof(Viewport)).Cast<Viewport>()
+                                        where (Doc.GetElement(vp.ViewId) as View).ViewType == ViewType.Legend
+                                        select vp.Id).ToList();
+                legendVPIds.AddRange(vpIds);
+            }
+            
+                using (Transaction tx = new Transaction(Doc, "RevitOSA: Удаление легенд с листов"))
+            {
+                FailureHandlingOptions failureHandlingOptions = tx.GetFailureHandlingOptions();
+                failureHandlingOptions.SetForcedModalHandling(false);
+                failureHandlingOptions.SetDelayedMiniWarnings(false);
+                failureHandlingOptions.SetFailuresPreprocessor(new SupressWarnings());
+                tx.SetFailureHandlingOptions(failureHandlingOptions);
+
+                tx.Start();
+
+                Doc.Delete(legendVPIds);
+
+                tx.Commit();
+            }    
 
             return Result.Succeeded;
         }
@@ -223,6 +324,37 @@ namespace RevitOSA.ExeViewTranformUtils
             }
 
             else return new XYZ();
+        }
+
+        private static ElementId CreateNewLegendView(RVTViewModel sourceViewModel)
+        {
+            /*if (_existLegendViewIdsDict.Any())
+            {
+                ElementId newLegendViewId = ElementTransformUtils.CopyElement(Doc, _existLegendViewIdsDict.First().Value, XYZ.Zero).First();
+                Doc.Delete(new FilteredElementCollector(Doc).WherePasses(new VisibleInViewFilter(Doc, newLegendViewId)).ToElementIds());
+                View newLegendView = Doc.GetElement(newLegendViewId) as View;
+                newLegendView.Name = sourceViewModel.Name;
+                newLegendView.Scale = sourceViewModel.Scale;
+                newLegendView.get_Parameter(BuiltInParameter.VIEW_DESCRIPTION).Set(sourceViewModel.TitleName);
+
+                try
+                {
+                    ElementTransformUtils.CopyElements(sourceViewModel.RVTView.Document, sourceViewModel.GetOwnedByViewElementIds(), Doc, null, _copyPasteOptions);                   
+                }
+                catch (Exception) { }
+
+                _existLegendViewIdsDict[newLegendView.Name] = newLegendViewId;
+
+                return newLegendViewId;
+            }
+            else return ElementId.InvalidElementId;*/
+            List<ElementId> copiedElemIds = [.. ElementTransformUtils.CopyElements(sourceViewModel.RVTView, sourceViewModel.GetOwnedByViewElementIds(), 
+                                                Doc.GetElement(_existLegendViewIdsDict.First().Value) as View, null, _copyPasteOptions)];
+
+            View newLegendView = Doc.GetElement(new ElementId(new FilteredElementCollector(Doc).OfClass(typeof(View)).ToElementIds().Select(id => id.IntegerValue).Max())) as View;
+
+            _existLegendViewIdsDict[newLegendView.Name] = newLegendView.Id;
+            return newLegendView.Id;
         }
 
         public class SupressWarnings : IFailuresPreprocessor

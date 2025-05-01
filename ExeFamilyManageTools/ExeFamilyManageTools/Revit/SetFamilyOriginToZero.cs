@@ -43,7 +43,7 @@ namespace RevitOSA.ExeFamilyManageTools
                     List<double> xyOffsets = [Math.Round(currentOrigin.X * 304.8), Math.Round(currentOrigin.Y * 304.8)];
                     TaskDialog td = new TaskDialog("RevitOSA: Выравнивание начальных ОП");
 
-                    if (xyOffsets.First() != 0 && xyOffsets.Last() != 0)
+                    if (xyOffsets.First() != 0 || xyOffsets.Last() != 0)
                     {
                         td.MainInstruction = "Обнаружено смещение начальных опорных плоскостей активного семейства";
                         td.MainContent = "Текущая позиция: X = " + xyOffsets[0] + " мм; Y = " + xyOffsets[1] + " мм." +

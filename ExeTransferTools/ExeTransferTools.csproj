@@ -140,6 +140,10 @@
 	</PropertyGroup>
 
 	<ItemGroup>
+		<PackageReference Include="MahApps.Metro" Version="1.6.5" />
+		<PackageReference Include="Microsoft.Xaml.Behaviors.Wpf" Version="1.1.19" />
+		<PackageReference Include="Prism.Core" Version="8.1.97" />
+		<PackageReference Include="Revit.Async" Version="2.1.1" />
 		<PackageReference Include="ricaun.Revit.UI" Version="*" />
 		<PackageReference Include="ricaun.Revit.Mvvm" Version="*" />
 	</ItemGroup>
@@ -172,6 +176,21 @@
 	<ItemGroup>
 		<ProjectReference Include="..\CoreMain\CoreMain\CoreMain.csproj" />
 		<ProjectReference Include="..\CoreSettings\CoreSettings\CoreSettings.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Compile Update="Resources\FamilyNamePrefixes.Designer.cs">
+	    <DependentUpon>FamilyNamePrefixes.resx</DependentUpon>
+	    <DesignTime>True</DesignTime>
+	    <AutoGen>True</AutoGen>
+	  </Compile>
+	</ItemGroup>
+
+	<ItemGroup>
+	  <EmbeddedResource Update="Resources\FamilyNamePrefixes.resx">
+	    <LastGenOutput>FamilyNamePrefixes.Designer.cs</LastGenOutput>
+	    <Generator>PublicResXFileCodeGenerator</Generator>
+	  </EmbeddedResource>
 	</ItemGroup>
 
 </Project>

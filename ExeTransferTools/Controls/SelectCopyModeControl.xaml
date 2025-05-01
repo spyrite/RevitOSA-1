@@ -1,0 +1,42 @@
+﻿<UserControl x:Class="RevitOSA.ExeTransferTools.Controls.SelectCopyModeControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:RevitOSA.ExeTransferTools.Controls"
+             mc:Ignorable="d" 
+             d:DesignHeight="100" d:DesignWidth="150">
+    
+    
+    
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <RadioButton Grid.Row="0"
+                     x:Name="RadioButton1"
+                     VerticalAlignment="Center"
+                     Content="Все экземпляры"/>
+        <RadioButton Grid.Row="1"
+                     x:Name="RadioButton2"
+                     VerticalAlignment="Center">
+            <Button x:Name="Button1"
+                    Content="Выбрать экземпляры"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Center"/>
+
+        </RadioButton>
+        <RadioButton Grid.Row="2"
+                     x:Name="RadioButton3"
+                     VerticalAlignment="Center">
+            <ComboBox x:Name="ComboBox1"
+                      
+                      HorizontalAlignment="Stretch"
+                      VerticalAlignment="Center">
+            </ComboBox>
+        </RadioButton>
+
+    </Grid>
+</UserControl>

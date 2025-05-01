@@ -1,0 +1,62 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib"
+                    xmlns:resources="clr-namespace:RevitOSA.ExeTransferTools.Resources"
+                    xmlns:models="clr-namespace:RevitOSA.ExeTransferTools.Models"
+                    xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+                    xmlns:mah="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro">
+
+     <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="pack://application:,,,/MaterialManager;component/resources/Styles.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+
+    <sys:String x:Key="notAvailable">Н/Д</sys:String>
+
+    <FrameworkElement x:Key="ProxyElement" DataContext="{Binding}" />
+
+    <DataTemplate x:Key="checkBoxTemplate">
+        <CheckBox IsChecked="{Binding Path=MaterialChecked}"/>
+    </DataTemplate>
+
+    <DataTemplate x:Key="nameTextBoxTemplate">
+        <TextBox Text="{Binding Path=Name, UpdateSourceTrigger=LostFocus}"
+                 Style="{StaticResource DGTextBox1Style}">
+        </TextBox>
+
+    </DataTemplate>
+
+    <DataTemplate x:Key="idTextBoxTemplate">
+        <TextBox Text="{Binding Path=IntId, UpdateSourceTrigger=LostFocus}"
+                 Style="{StaticResource DGTextBox1Style}"
+                 Foreground="LightGray"
+                 IsEnabled="False">
+        </TextBox>
+    </DataTemplate>
+
+    <DataTemplate x:Key="refTextBoxTemplate">
+        <TextBox Name="refTextBox"
+                 Text="{Binding Path=Reference, UpdateSourceTrigger=LostFocus}"
+                 Style="{StaticResource DGTextBox2Style}"/>
+
+    </DataTemplate>
+  
+
+    <DataTemplate x:Key="codeTextBoxTemplate">
+        <TextBox Name="codeTextBox"
+                 Text="{Binding Path=Code, UpdateSourceTrigger=LostFocus}"
+                 Style="{StaticResource DGTextBox2Style}"/>
+    </DataTemplate>
+
+
+    <DataTemplate x:Key="colorButtonTemplate">
+        <Button Name="SelectColor"                               
+                Content="{Binding Path=ColorText, Mode=OneWay}"
+                Foreground= "{Binding Path=ColorButtonFG, Mode=OneWay}"
+                Background= "{Binding Path=ColorButtonBG, Mode=OneWay}"
+                Command="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type DataGrid}}, 
+                Path=DataContext.SelectMaterialColorCommand}"
+                Style="{StaticResource DGButtonStyle}"/>
+    </DataTemplate>
+
+</ResourceDictionary>

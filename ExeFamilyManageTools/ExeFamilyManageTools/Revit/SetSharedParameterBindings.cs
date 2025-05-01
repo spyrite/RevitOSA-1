@@ -26,6 +26,8 @@ namespace RevitOSA.ExeFamilyManageTools
             new Guid(OLP_Identity_BuildingSection),
             new Guid(OLP_Identity_NameItem),
             new Guid(OLP_Identity_SheetReferenceItem),
+            new Guid(OLP_Identity_NameConstr),
+            new Guid(OLP_Identity_SheetReferenceConstr),
         };
 
         private List<string> _paramterStrKeys = new List<string>

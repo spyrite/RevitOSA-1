@@ -63,7 +63,7 @@ namespace RevitOSA.CoreSettings.ResourcesFP {
         /// <summary>
         ///   Ищет локализованную строку, похожую на 220.
         /// </summary>
-        public static string structure_CI {
+        public static string Structure_CI {
             get {
                 return ResourceManager.GetString("structure_CI", resourceCulture);
             }

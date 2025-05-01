@@ -139,10 +139,6 @@
     <None Include="Revit\CloneDimsFromProjectToProject.cs" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Resource Include="Resources\Revit.ico" />
-  </ItemGroup>
-
   <!-- Fody -->
   <ItemGroup>
     <PackageReference Include="PropertyChanged.Fody" Version="3.*" IncludeAssets="build; compile" PrivateAssets="all" />

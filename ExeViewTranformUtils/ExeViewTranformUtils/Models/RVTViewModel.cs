@@ -3,17 +3,25 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Forms;
 using Autodesk.Revit.DB;
 using Prism.Mvvm;
+using View = Autodesk.Revit.DB.View;
 
 namespace RevitOSA.ExeViewTranformUtils.Models
 {
     public class RVTViewModel : BindableBase
     {
-        public ViewPlan RVTView;
+        public View RVTView;
+        public ViewPlan RVTViewPlan;
+        public XYZ Loc;
+        public int Scale;
+        public string TitleName;
+
+        private Document _doc;
 
         private string _name;
-        public string Name { get => _name; }
+        public string Name { get => _name; set { _name = value; } }
 
         private string _levelName;
         public string LevelName { get => _levelName; }
@@ -33,7 +41,8 @@ namespace RevitOSA.ExeViewTranformUtils.Models
 
         public RVTViewModel(ViewPlan rvtView) 
         {
-            RVTView = rvtView;
+            _doc = rvtView.Document;
+            RVTViewPlan = rvtView;
             _name = rvtView.Name;
             _levelName = rvtView.GenLevel.Name;
 
@@ -43,5 +52,17 @@ namespace RevitOSA.ExeViewTranformUtils.Models
             _cutPlane = Math.Round(viewRange.GetOffset(PlanViewPlane.CutPlane) * 304.8);
             _viewDepPlane = Math.Round(viewRange.GetOffset(PlanViewPlane.ViewDepthPlane) * 304.8);
         }
+
+        public RVTViewModel(Viewport rvtViewport)
+        {
+            _doc = rvtViewport.Document;
+            RVTView = _doc.GetElement(rvtViewport.ViewId) as View;
+            Name = RVTView.Name;
+            TitleName = RVTView.get_Parameter(BuiltInParameter.VIEW_DESCRIPTION).AsString();
+            Loc = rvtViewport.GetBoxCenter();
+            Scale = RVTView.Scale;
+        }
+
+        public List<ElementId> GetOwnedByViewElementIds() => [.. new FilteredElementCollector(_doc).WherePasses(new VisibleInViewFilter(_doc, RVTView.Id)).ToElementIds()];
     }
 }

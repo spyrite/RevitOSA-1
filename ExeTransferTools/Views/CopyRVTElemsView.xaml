@@ -1,0 +1,178 @@
+﻿<mah:MetroWindow x:Class="RevitOSA.ExeTransferTools.Views.CopyRVTElemsView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mah="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:RevitOSA.ExeTransferTools.Views"
+        xmlns:viewmodels="clr-namespace:RevitOSA.ExeTransferTools.ViewModels" 
+        xmlns:resources="clr-namespace:RevitOSA.ExeTransferTools.Resources"
+        xmlns:usercontrols="clr-namespace:RevitOSA.ExeTransferTools.Controls"
+        d:DataContext="{d:DesignInstance Type=viewmodels:CopyRVTElemsVM}"
+        mc:Ignorable="d"
+        Title="Копирование элементов" Height="600" Width="800"
+                WindowStartupLocation="CenterScreen">
+
+    <mah:MetroWindow.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Controls.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Fonts.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Colors.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Accents/Blue.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Accents/BaseLight.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Controls.AnimatedTabControl.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/ExeTransferTools;component/resources/Styles.xaml"/>
+
+                
+            </ResourceDictionary.MergedDictionaries>
+
+            <Style x:Key="DGComboBoxStyle" TargetType="ComboBox" BasedOn="{StaticResource MetroComboBox}">
+                <Setter Property="Margin" Value="2,0,2,0"/>
+            </Style>
+
+            <Style x:Key="DGTextBox1Style" TargetType="TextBox" BasedOn="{StaticResource MetroTextBox}">
+                <Setter Property="BorderThickness" Value="0"/>
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="Margin" Value="2,0,2,0"/>
+            </Style>
+        </ResourceDictionary>
+
+        
+
+    </mah:MetroWindow.Resources>
+
+    <mah:MetroWindow.RightWindowCommands>
+        <mah:WindowCommands>
+            <Button Content="Deploy CupCakes" Command="{Binding HelpOpen}">
+                <Button.ContentTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Margin="0,0,10,0" VerticalAlignment="Center" Text="Справка" />
+                        </StackPanel>
+                    </DataTemplate>
+                </Button.ContentTemplate>
+            </Button>
+        </mah:WindowCommands>
+    </mah:MetroWindow.RightWindowCommands>
+
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="30" />
+            <RowDefinition Height="50" />
+            <RowDefinition Height="50" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="50" />
+        </Grid.RowDefinitions>
+
+        <!--Строка 0-->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
+            <TextBlock Text="Активный документ:"
+                       Style="{StaticResource InfoTextBlockStyle}"/>
+            <TextBlock Text="{Binding ProjectName, Mode=OneWay}"
+                       Style="{StaticResource InfoTextBlockStyle}"
+                       Foreground="{x:Static resources:Colors.TextBlockForegroundInfoColor}"/>
+            <TextBlock Text="| Пользователь:"
+                       Style="{StaticResource InfoTextBlockStyle}"/>
+            <TextBlock Text="{Binding UserName, Mode=OneWay}" 
+                       Style="{StaticResource InfoTextBlockStyle}"
+                       Foreground="{x:Static resources:Colors.TextBlockForegroundInfoColor}"/>
+            <CheckBox IsChecked ="{Binding Topmost, RelativeSource={RelativeSource AncestorType=Window}}" 
+                      Content="Поверх всех окон" 
+                      Margin="10,0,10,0"/>
+        </StackPanel>
+
+
+        <!--Строка 1-->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
+            <TextBlock Text="Выбранная связь:" 
+                       HorizontalAlignment="Left" 
+                       VerticalAlignment="Center" 
+                       Margin="10,0,0,0"/>
+            <ComboBox ItemsSource="{Binding Path = RVTLinks}"
+                      DisplayMemberPath="Title"
+                      SelectedItem="{Binding Path = SelectedRVTLinkDoc}"
+                      HorizontalAlignment="Stretch" 
+                      VerticalAlignment="Center" 
+                      Margin="10,0,0,0"/>
+
+        </StackPanel>
+
+        <!--Строка 2-->
+        <StackPanel Grid.Row="2" 
+                    Orientation="Horizontal" 
+                    HorizontalAlignment="Left" 
+                    VerticalAlignment="Center"
+                    Margin="5,0,0,0">
+            <Button x:Name="Navigate_Button1"
+                    Content="Закладные детали" 
+                    Style="{StaticResource ButtonStyleDefault}"
+                    Width ="120" 
+                    Click="Navigate_Button1_Click"/>
+
+
+            <Button x:Name="Navigate_Button2"
+                    Content="Группы" 
+                    Style="{StaticResource ButtonStyleDefault}"
+                    Click="Navigate_Button2_Click"
+                    IsEnabled="False"/>
+
+        </StackPanel>
+
+
+        <!--Строка 3-->
+        <DataGrid x:Name ="CIFams_DataGrid" Grid.Row="3"
+                  AutoGenerateColumns="False"
+                  ItemsSource="{Binding SelectedCIFams}"
+                  SelectedItem="{Binding SelectedCIFam}"
+                  Style="{StaticResource MetroDataGrid}"
+                  ColumnHeaderStyle="{StaticResource DGHeaderStyle}"
+                  SelectionMode="Extended"
+                  Margin="10,10,10,10">
+
+
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Семейство"/>
+
+                <DataGridTemplateColumn Header="Кол. всего экземпляров"/>
+
+                <DataGridTemplateColumn Header="Копировать">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <usercontrols:SelectCopyModeControl/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                
+                <DataGridTemplateColumn Header="Кол. копируемых экземпляров"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!--Строка 4-->
+
+        <StackPanel Grid.Row="4" 
+                    Orientation="Horizontal" 
+                    HorizontalAlignment="Right" 
+                    VerticalAlignment="Center"
+                    Margin="0,0,10,0">
+            <Button CommandParameter="{Binding SelectedItems, ElementName=listView1}"
+                    Command ="{Binding CopyElemsCommand}"
+                    Content="Копировать"
+                    Style="{StaticResource ButtonStyleDefault}"/>
+
+
+            <Button Content="Отмена"
+                    Style="{StaticResource ButtonStyleDefault}">
+                <i:Interaction.Triggers>
+                    <i:EventTrigger EventName="Click">
+                        <i:CallMethodAction MethodName="Close"
+                                            TargetObject="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType=Window }}"/>
+                    </i:EventTrigger>
+                </i:Interaction.Triggers>
+            </Button>
+        </StackPanel>
+
+    </Grid>
+</mah:MetroWindow>

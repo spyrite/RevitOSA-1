@@ -26,6 +26,32 @@ namespace RevitOSA.ExeViewTranformUtils.Views
 
             _mainVM = new CopyRVTViewVM();
             DataContext = _mainVM;
+
+            Navigate_Button1_Click(null, null);
+        }
+
+        private void Navigate_Button1_Click(object sender, RoutedEventArgs e)
+        {
+            _mainVM.Mode = WorkMode.CopyViewPlans;
+            ViewPlans_ListView.Visibility = Visibility.Visible;
+            ViewSheets_DataGrid.Visibility = Visibility.Collapsed;
+            RemoveViewLegend_Button.Visibility = Visibility.Collapsed;
+        }
+
+        private void Navigate_Button2_Click(object sender, RoutedEventArgs e)
+        {
+            _mainVM.Mode = WorkMode.CopyViewSections;
+            ViewPlans_ListView.Visibility = Visibility.Collapsed;
+            ViewSheets_DataGrid.Visibility = Visibility.Collapsed;
+            RemoveViewLegend_Button.Visibility = Visibility.Collapsed;
+        }
+
+        private void Navigate_Button3_Click(object sender, RoutedEventArgs e)
+        {
+            _mainVM.Mode = WorkMode.CopyLegends;
+            ViewPlans_ListView.Visibility = Visibility.Collapsed;
+            ViewSheets_DataGrid.Visibility = Visibility.Visible;
+            RemoveViewLegend_Button.Visibility = Visibility.Visible;
         }
     }
 }

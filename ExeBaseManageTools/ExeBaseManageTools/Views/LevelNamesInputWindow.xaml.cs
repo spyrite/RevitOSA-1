@@ -1,5 +1,6 @@
 ﻿using Autodesk.Revit.DB;
 using MahApps.Metro.Controls;
+using RevitOSA.ExeBaseManageTools.ViewModels;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,6 +14,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using TextBox = System.Windows.Controls.TextBox;
 
 
 namespace RevitOSA.ExeBaseManageTools.Views
@@ -22,32 +24,43 @@ namespace RevitOSA.ExeBaseManageTools.Views
     /// </summary>
     public partial class LevelNamesInputWindow : MetroWindow
     {
+        private LevelNamesVM _vm;
+
         public LevelNamesInputWindow()
         {
             InitializeComponent();
-            TextBox1.Text = Properties.LevelNames.Default.Prefix;
-            TextBox2.Text = Properties.LevelNames.Default.Suffix;
-            TextBox3.Text = Properties.LevelNames.Default.StartN.ToString();
+
+            _vm = new();
+            DataContext = _vm;
+            RadioButton2.IsChecked = !Properties.LevelNames.Default.WhiteSpace;
+            switch (Properties.LevelNames.Default.Plus)
+            {
+                case true:
+                    TextBox_Plus.Text = "+";
+                    break;
+                case false:
+                    TextBox_Plus.Text = string.Empty;
+                    break;
+            }
         }
 
-        private void OK_Button_Click(object sender, RoutedEventArgs e)
+        private void TextBox_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
-            Properties.LevelNames.Default.Prefix = TextBox1.Text;
-            Properties.LevelNames.Default.Suffix = TextBox2.Text;
-            if (int.TryParse(TextBox3.Text, out int numValue))
-                Properties.LevelNames.Default.StartN = numValue;
-
-            Properties.LevelNames.Default.Save();
-            DialogResult = true;
-            Close();
+            if (sender is TextBox textBox)
+            {
+                switch (Properties.LevelNames.Default.Plus)
+                {
+                    case true:
+                        textBox.Text = string.Empty;
+                        Properties.LevelNames.Default.Plus = false;
+                        break;
+                    case false:
+                        textBox.Text = "+";
+                        Properties.LevelNames.Default.Plus = true;
+                        break;
+                }
+                Properties.LevelNames.Default.Save();
+            }
         }
-
-        private void Cancel_Button_Click(object sender, RoutedEventArgs e)
-        {
-            DialogResult = false;
-            Close();
-        }
-
-
     }
 }
