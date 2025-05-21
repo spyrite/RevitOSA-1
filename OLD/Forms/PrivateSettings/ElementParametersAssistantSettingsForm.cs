@@ -69,6 +69,7 @@ namespace RevitOSA.Forms.PrivateSettings
             checkBox19.Checked = Default.p_Identity_Level_AllowToSetValue;
             checkBox21.Checked = Default.pp_Number_OfLevel_AllowToSetValue;
             checkBox23.Checked = Default.p_Dims_Elevation_AllowToSetValue;
+            checkBox24.Checked = Default.pp_Number_OfCol_AllowToSetValue;
 
             checkBox8.Checked = Default.bip_Identity_Workset_EnableDefaultValue;
             checkBox9.Checked = Default.bip_Phases_PhaseCreated_EnableDefaultValue;
@@ -80,6 +81,8 @@ namespace RevitOSA.Forms.PrivateSettings
             checkBox18.Checked = Default.pp_StandartItem_EnableDefaultValue;
             checkBox20.Checked = Default.p_Identity_Level_EnableDefaultValue;
             checkBox22.Checked = Default.pp_Number_OfLevel_EnableDefaultValue;
+            checkBox25.Checked = Default.pp_Number_OfCol_EnableDefaultValue;
+
 
             if (worksetsDictInversed.ContainsKey(Default.bip_Identity_Workset_DefaultValue)) comboBox1.SelectedItem = worksetsDictInversed[Default.bip_Identity_Workset_DefaultValue];
             if (phasesDictInversed.ContainsKey(Default.bip_Phases_PhaseCreated_DefaultValue)) comboBox2.SelectedItem = phasesDictInversed[Default.bip_Phases_PhaseCreated_DefaultValue];
@@ -91,6 +94,8 @@ namespace RevitOSA.Forms.PrivateSettings
             checkBox17.Checked = Default.pp_StandartItem_DefaultValue;
             textBox5.Text = Default.p_Identity_Level_DefaultValue;
             textBox6.Text = Default.pp_Number_OfLevel_DefaultValue.ToString();
+            textBox7.Text = Default.pp_Number_OfCol_DefaultValue.ToString();
+
 
             checkBox8_CheckedChanged(checkBox8, null);
             checkBox9_CheckedChanged(checkBox9, null);
@@ -102,6 +107,7 @@ namespace RevitOSA.Forms.PrivateSettings
             checkBox17_CheckedChanged(checkBox17, null);
             checkBox20_CheckedChanged(checkBox20, null);
             checkBox22_CheckedChanged(checkBox22, null);
+            checkBox25_CheckedChanged(checkBox25, null);
         }
 
         private void SubmitForm(object sender, EventArgs e)
@@ -117,6 +123,7 @@ namespace RevitOSA.Forms.PrivateSettings
             Default.p_Identity_Level_AllowToSetValue = checkBox19.Checked;
             Default.pp_Number_OfLevel_AllowToSetValue = checkBox21.Checked;
             Default.p_Dims_Elevation_AllowToSetValue = checkBox23.Checked;
+            Default.pp_Number_OfCol_AllowToSetValue = checkBox24.Checked;
 
             Default.bip_Identity_Workset_EnableDefaultValue = checkBox8.Checked;
             Default.bip_Phases_PhaseCreated_EnableDefaultValue = checkBox9.Checked;
@@ -128,6 +135,7 @@ namespace RevitOSA.Forms.PrivateSettings
             Default.pp_StandartItem_EnableDefaultValue = checkBox17.Checked;
             Default.p_Identity_Level_EnableDefaultValue = checkBox20.Checked;
             Default.pp_Number_OfLevel_EnableDefaultValue = checkBox22.Checked;
+            Default.pp_Number_OfCol_EnableDefaultValue = checkBox25.Checked;
 
             if (comboBox1.SelectedItem != null) Default.bip_Identity_Workset_DefaultValue = worksetsDict[comboBox1.SelectedItem.ToString()];
             if (comboBox2.SelectedItem != null) Default.bip_Phases_PhaseCreated_DefaultValue = phasesDict[comboBox2.SelectedItem.ToString()];
@@ -139,6 +147,7 @@ namespace RevitOSA.Forms.PrivateSettings
             Default.pp_StandartItem_DefaultValue = checkBox18.Checked;
             Default.p_Identity_Level_DefaultValue = textBox5.Text;
             Default.pp_Number_OfLevel_DefaultValue = int.Parse(textBox6.Text);
+            Default.pp_Number_OfCol_DefaultValue = int.Parse(textBox7.Text);
 
 
             Default.Save();
@@ -205,6 +214,11 @@ namespace RevitOSA.Forms.PrivateSettings
             {
                 e.Handled = true;
             }
+        }
+
+        private void checkBox25_CheckedChanged(object sender, EventArgs e)
+        {
+            textBox7.Enabled = (sender as CheckBox).Checked;
         }
     }
 }

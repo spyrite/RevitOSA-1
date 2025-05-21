@@ -8,16 +8,20 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows;
 
 namespace RevitOSA.ExeProjectTools.Revit
 {
     [Transaction(TransactionMode.Manual)]
     public class DisableAnalyticalModel : IExternalCommand
     {
+#if REVIT2019 || REVIT2020 || REVIT2021 || REVIT2022
         List<AnalyticalModel> _analyticalModels;
+#endif
 
         public Result Execute(ExternalCommandData commandData, ref string message, ElementSet elements)
         {
+#if REVIT2019 || REVIT2020 || REVIT2021 || REVIT2022
             InputData inputData = new(commandData);
 
             if (!inputData.SelectedElemIds.Any())
@@ -57,6 +61,9 @@ namespace RevitOSA.ExeProjectTools.Revit
 
                 tx.Commit();
             }
+#else
+            MessageBox.Show("Данная команда не поддерживается текущей версией REVIT");
+#endif
 
             return Result.Succeeded;
         }

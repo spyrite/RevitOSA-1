@@ -117,13 +117,6 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
-  <data name="AssembleRebarContainer_16x16" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Images\Icons\AssembleRebarContainer_16x16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="AssembleRebarContainer_32x32" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Images\Icons\AssembleRebarContainer_32x32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
   <data name="Button_AssembleContainer_Long" xml:space="preserve">
     <value>Исходная арматура после сборки контейнера удаляется.</value>
   </data>
@@ -132,15 +125,6 @@
   </data>
   <data name="Button_AssembleContainer_Short" xml:space="preserve">
     <value>Создает арматурный контейнер из выбранных арматурных стержней, либо из сборок, либо из арматуры внутри выбранных хостов</value>
-  </data>
-  <data name="Button_CICreationSettings_Long" xml:space="preserve">
-    <value />
-  </data>
-  <data name="Button_CICreationSettings_Name" xml:space="preserve">
-    <value>Свойства расстановки ЗД</value>
-  </data>
-  <data name="Button_CICreationSettings_Short" xml:space="preserve">
-    <value>Опции для расстановки закладных деталей, такие как: используемое семейство закладных деталей, рассматриваемые типы элементов АР, которые требуеют </value>
   </data>
   <data name="Button_ComposeRebarFromRebarSegments_Long" xml:space="preserve">
     <value>Для выполнения команды требуется выбор по следующим правилам: выбранные арматурные стержни должны состоять из одного сегмента (прямые стержни), располагаться на одной и той же плоскости, иметь одинаковое распределение (правило компоновки, число, шаг). Созданный арматурный стержень наследует хост, а также значения параметров: Стадия, Рабочий набор, 1П_Зона. Исходные сегменты удаляются.</value>
@@ -295,24 +279,6 @@
   <data name="Button_UpdateContainerHost_Short" xml:space="preserve">
     <value>Обновляет хост арматурного контейнера в соответствии с текущим расположением</value>
   </data>
-  <data name="CopyReinforcement_16x16" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Images\Icons\CopyReinforcement_16x16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="CopyReinforcement_32x32" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Images\Icons\CopyReinforcement_32x32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="DeleteReinforcement_16x16" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Images\Icons\DeleteReinforcement_16x16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="DeleteReinforcement_32x32" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Images\Icons\DeleteReinforcement_32x32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="DisassembleRebarContainer_16x16" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Images\Icons\DisassembleRebarContainer_16x16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="DisassembleRebarContainer_32x32" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Images\Icons\DisassembleRebarContainer_32x32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
   <data name="PDButton_RebarOperations_Long" xml:space="preserve">
     <value />
   </data>
@@ -340,24 +306,6 @@
   <data name="PDButton_SelectReinforcement_Short" xml:space="preserve">
     <value>Набор команд для выделения армирования или армируемых элементов</value>
   </data>
-  <data name="PerformReinforcement_16x16" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Images\Icons\PerformReinforcement_16x16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="PerformReinforcement_32x32" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Images\Icons\PerformReinforcement_32x32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="ReinforcementTransferSettings_16x16" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Images\Icons\ReinforcementTransferSettings_16x16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="ReinforcementTransferSettings_32x32" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Images\Icons\ReinforcementTransferSettings_32x32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="ReinforcementTranslation_16x16" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Images\Icons\ReinforcementTranslation_16x16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="ReinforcementTranslation_32x32" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Images\Icons\ReinforcementTranslation_32x32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
   <data name="RibbonPanel_Tab1_Name" xml:space="preserve">
     <value>Контейнеры</value>
   </data>
@@ -366,29 +314,5 @@
   </data>
   <data name="RibbonPanel_Tab3_Name" xml:space="preserve">
     <value>Армирование</value>
-  </data>
-  <data name="SelectHosts_16x16" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Images\Icons\SelectHosts_16x16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="SelectHosts_32x32" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Images\Icons\SelectHosts_32x32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="SelectRebars_16x16" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Images\Icons\SelectRebars_16x16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="SelectRebars_32x32" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Images\Icons\SelectRebars_32x32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="SelectReinforcement_16x16" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Images\Icons\SelectReinforcement_16x16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="SelectReinforcement_32x32" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Images\Icons\SelectReinforcement_32x32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="UpdateRCHost_16x16" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Images\Icons\UpdateRCHost_16x16.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="UpdateRCHost_32x32" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>Images\Icons\UpdateRCHost_32x32.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
 </root>

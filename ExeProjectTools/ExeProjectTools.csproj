@@ -8,15 +8,7 @@
     <LangVersion>latest</LangVersion>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>None</ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>
-	<Configurations>
-      Debug 2025; 2025;
-      Debug 2024; 2024;
-      Debug 2023; 2023;
-      Debug 2022; 2022;
-      Debug 2021; 2021;
-      Debug 2020; 2020;
-      Debug 2019; 2019;
-    </Configurations>
+	<Configurations>Debug 2025;2025;Debug 2024;2024;Debug 2023;2023;Debug 2022;2022;Debug 2021;2021;Debug 2020;2020;Debug 2019;2019;Debug FP 2025;Release FP 2025</Configurations>
 
   </PropertyGroup>
 

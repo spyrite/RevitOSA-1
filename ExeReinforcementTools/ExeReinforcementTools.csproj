@@ -8,15 +8,7 @@
     <LangVersion>latest</LangVersion>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>None</ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>
-    <Configurations>
-      Debug 2025; 2025;
-      Debug 2024; 2024;
-      Debug 2023; 2023;
-      Debug 2022; 2022;
-      Debug 2021; 2021;
-      Debug 2020; 2020;
-      Debug 2019; 2019;
-    </Configurations>
+    <Configurations>Debug 2025;2025;Debug 2024;2024;Debug 2023;2023;Debug 2022;2022;Debug 2021;2021;Debug 2020;2020;Debug 2019;2019;Debug FP 2025;Release FP 2025</Configurations>
   </PropertyGroup>
 
   <!-- RevitVersion -->
@@ -149,8 +141,37 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="ricaun.Revit.UI" Version="*" />
-    <PackageReference Include="ricaun.Revit.Mvvm" Version="*" />
+    <None Remove="Resources\Images\AssembleRebarContainer_16x16.png" />
+    <None Remove="Resources\Images\AssembleRebarContainer_32x32.png" />
+    <None Remove="Resources\Images\CopyReinforcement_16x16.png" />
+    <None Remove="Resources\Images\CopyReinforcement_32x32.png" />
+    <None Remove="Resources\Images\DeleteReinforcement_16x16.png" />
+    <None Remove="Resources\Images\DeleteReinforcement_32x32.png" />
+    <None Remove="Resources\Images\DisassembleRebarContainer_16x16.png" />
+    <None Remove="Resources\Images\DisassembleRebarContainer_32x32.png" />
+    <None Remove="Resources\Images\UpdateRCHost_16x16.png" />
+    <None Remove="Resources\Images\UpdateRCHost_32x32.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="RevitOSA_ExeReinforcementTools.addin" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\Images\ContainerToAssembly_16x16.png" />
+    <EmbeddedResource Include="Resources\Images\AssembleRebarContainer_16x16.png" />
+    <EmbeddedResource Include="Resources\Images\ContainerToAssembly_32x32.png" />
+    <EmbeddedResource Include="Resources\Images\AssembleRebarContainer_32x32.png" />
+    <EmbeddedResource Include="Resources\Images\MoveReinforcement_16x16.png" />
+    <EmbeddedResource Include="Resources\Images\CopyReinforcement_16x16.png" />
+    <EmbeddedResource Include="Resources\Images\MoveReinforcement_32x32.png" />
+    <EmbeddedResource Include="Resources\Images\CopyReinforcement_32x32.png" />
+    <EmbeddedResource Include="Resources\Images\DeleteReinforcement_16x16.png" />
+    <EmbeddedResource Include="Resources\Images\DeleteReinforcement_32x32.png" />
+    <EmbeddedResource Include="Resources\Images\DisassembleRebarContainer_16x16.png" />
+    <EmbeddedResource Include="Resources\Images\DisassembleRebarContainer_32x32.png" />
+    <EmbeddedResource Include="Resources\Images\UpdateRCHost_16x16.png" />
+    <EmbeddedResource Include="Resources\Images\UpdateRCHost_32x32.png" />
   </ItemGroup>
 
   <ItemGroup>
@@ -158,9 +179,6 @@
   </ItemGroup>
 
   <!-- Fody -->
-  <ItemGroup>
-    <PackageReference Include="PropertyChanged.Fody" Version="3.*" IncludeAssets="build; compile" PrivateAssets="all" />
-  </ItemGroup>
   <PropertyGroup>
     <WeaverConfiguration>
       <Weavers>
@@ -172,12 +190,33 @@
 
   <ItemGroup>
     <PackageReference Include="Revit_All_Main_Versions_API_x64" Version="$(RevitVersion).*" IncludeAssets="build; compile" PrivateAssets="All" />
-    <PackageReference Include="System.Text.Json" Version="9.0.0" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\CoreMain\CoreMain\CoreMain.csproj" />
     <ProjectReference Include="..\CoreSettings\CoreSettings\CoreSettings.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="System.Windows.Forms" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="Forms\ContainerSettingsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="Resources\RibbonTabStructure.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>RibbonTabStructure.resx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Update="Resources\RibbonTabStructure.resx">
+      <LastGenOutput>RibbonTabStructure.Designer.cs</LastGenOutput>
+      <Generator>ResXFileCodeGenerator</Generator>
+    </EmbeddedResource>
   </ItemGroup>
 
 </Project>

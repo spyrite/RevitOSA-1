@@ -117,76 +117,7 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="Button_CalculateDecorForRoom_Long" xml:space="preserve">
-    <value />
-  </data>
-  <data name="Button_CalculateDecorForRoom_Name" xml:space="preserve">
-    <value>Расчёт отделки помещения</value>
-  </data>
-  <data name="Button_CalculateDecorForRoom_Short" xml:space="preserve">
-    <value>Заполняет параметры расчётными значениями</value>
-  </data>
-  <data name="Button_CreateDecorForRoom_Long" xml:space="preserve">
-    <value />
-  </data>
-  <data name="Button_CreateDecorForRoom_Name" xml:space="preserve">
-    <value>Моделирование отделки помещения</value>
-  </data>
-  <data name="Button_CreateDecorForRoom_Short" xml:space="preserve">
-    <value>Моделирует отделку внутри помещения системными семействами категории "Стена" и "Перекрытие"</value>
-  </data>
-  <data name="Button_DecorSettings_Long" xml:space="preserve">
-    <value />
-  </data>
-  <data name="Button_DecorSettings_Name" xml:space="preserve">
-    <value>Настройка моделирования отделки</value>
-  </data>
-  <data name="Button_DecorSettings_Short" xml:space="preserve">
-    <value>Содержит предварительные настройки для моделирования отделки, такие как типы отделки и наименования параметров для заполнения расчётными значениями</value>
-  </data>
-  <data name="Button_LintelsInstallingSettings_Long" xml:space="preserve">
-    <value />
-  </data>
-  <data name="Button_LintelsInstallingSettings_Name" xml:space="preserve">
-    <value>Настройка расстановки перемычек</value>
-  </data>
-  <data name="Button_LintelsInstallingSettings_Short" xml:space="preserve">
-    <value>Набор предварительных настроек для корректной работы команды "Расстановка перемычек"</value>
-  </data>
-  <data name="Button_LintelsInstalling_Long" xml:space="preserve">
-    <value>В зависимости от конфигурации проёма/отверстия перемычка может быть различного исполнения: бруски, металлические уголки, арматурные стержни, смененная (в случае наружных стен с облицовкой). Для работы данной команды требуется семейство с зараннее подгруженной перемычкой со строгим набором соответсвующих параметров.</value>
-  </data>
-  <data name="Button_LintelsInstalling_Name" xml:space="preserve">
-    <value>Расстановка перемычек</value>
-  </data>
-  <data name="Button_LintelsInstalling_Short" xml:space="preserve">
-    <value>Устанавливает перемычку на выбранных проёмах/отверстиях путём редактирования параметров экземпляра. Может создавать новые типы перемычек.</value>
-  </data>
-  <data name="Button_SelectMirroredDoors_Long" xml:space="preserve">
-    <value />
-  </data>
-  <data name="Button_SelectMirroredDoors_Name" xml:space="preserve">
-    <value>Выбрать зеркальные двери</value>
-  </data>
-  <data name="Button_SelectMirroredDoors_Short" xml:space="preserve">
-    <value>Подсвечивает на активном виде все "отзеркаленные" двери</value>
-  </data>
-  <data name="Button_SelectMirroredWindows_Long" xml:space="preserve">
-    <value />
-  </data>
-  <data name="Button_SelectMirroredWindows_Name" xml:space="preserve">
-    <value>Выбрать зеркальные окна</value>
-  </data>
-  <data name="Button_SelectMirroredWindows_Short" xml:space="preserve">
-    <value>Подсвечивает на активном виде все "отзеркаленные" окна</value>
-  </data>
-  <data name="RibbonPanel_Tab1_Name" xml:space="preserve">
-    <value>Перегородки и наружные стены</value>
-  </data>
-  <data name="RibbonPanel_Tab2_Name" xml:space="preserve">
-    <value>Выбор</value>
-  </data>
-  <data name="RibbonPanel_Tab3_Name" xml:space="preserve">
-    <value>Отделка</value>
-  </data>
+  <metadata name="toolTip1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>17, 17</value>
+  </metadata>
 </root>

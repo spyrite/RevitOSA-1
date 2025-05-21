@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace RevitOSA.CoreSettings.ResourcesFP {
+namespace RevitOSA.ExeReinforcementTools.Resources {
     using System;
     
     
@@ -22,7 +22,7 @@ namespace RevitOSA.CoreSettings.ResourcesFP {
     [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "17.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
-    public class RibbonTabStructure {
+    internal class RibbonTabStructure {
         
         private static global::System.Resources.ResourceManager resourceMan;
         
@@ -36,10 +36,10 @@ namespace RevitOSA.CoreSettings.ResourcesFP {
         ///   Возвращает кэшированный экземпляр ResourceManager, использованный этим классом.
         /// </summary>
         [global::System.ComponentModel.EditorBrowsableAttribute(global::System.ComponentModel.EditorBrowsableState.Advanced)]
-        public static global::System.Resources.ResourceManager ResourceManager {
+        internal static global::System.Resources.ResourceManager ResourceManager {
             get {
                 if (object.ReferenceEquals(resourceMan, null)) {
-                    global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("RevitOSA.CoreSettings.ResourcesFP.RibbonTabStructure", typeof(RibbonTabStructure).Assembly);
+                    global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("RevitOSA.ExeReinforcementTools.Resources.RibbonTabStructure", typeof(RibbonTabStructure).Assembly);
                     resourceMan = temp;
                 }
                 return resourceMan;
@@ -51,7 +51,7 @@ namespace RevitOSA.CoreSettings.ResourcesFP {
         ///   обращений к ресурсу с помощью этого класса ресурса со строгой типизацией.
         /// </summary>
         [global::System.ComponentModel.EditorBrowsableAttribute(global::System.ComponentModel.EditorBrowsableState.Advanced)]
-        public static global::System.Globalization.CultureInfo Culture {
+        internal static global::System.Globalization.CultureInfo Culture {
             get {
                 return resourceCulture;
             }
@@ -61,29 +61,9 @@ namespace RevitOSA.CoreSettings.ResourcesFP {
         }
         
         /// <summary>
-        ///   Поиск локализованного ресурса типа System.Drawing.Bitmap.
-        /// </summary>
-        public static System.Drawing.Bitmap AssembleRebarContainer_16x16 {
-            get {
-                object obj = ResourceManager.GetObject("AssembleRebarContainer_16x16", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Поиск локализованного ресурса типа System.Drawing.Bitmap.
-        /// </summary>
-        public static System.Drawing.Bitmap AssembleRebarContainer_32x32 {
-            get {
-                object obj = ResourceManager.GetObject("AssembleRebarContainer_32x32", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
         ///   Ищет локализованную строку, похожую на Исходная арматура после сборки контейнера удаляется..
         /// </summary>
-        public static string Button_AssembleContainer_Long {
+        internal static string Button_AssembleContainer_Long {
             get {
                 return ResourceManager.GetString("Button_AssembleContainer_Long", resourceCulture);
             }
@@ -92,7 +72,7 @@ namespace RevitOSA.CoreSettings.ResourcesFP {
         /// <summary>
         ///   Ищет локализованную строку, похожую на Собрать контейнер.
         /// </summary>
-        public static string Button_AssembleContainer_Name {
+        internal static string Button_AssembleContainer_Name {
             get {
                 return ResourceManager.GetString("Button_AssembleContainer_Name", resourceCulture);
             }
@@ -101,43 +81,16 @@ namespace RevitOSA.CoreSettings.ResourcesFP {
         /// <summary>
         ///   Ищет локализованную строку, похожую на Создает арматурный контейнер из выбранных арматурных стержней, либо из сборок, либо из арматуры внутри выбранных хостов.
         /// </summary>
-        public static string Button_AssembleContainer_Short {
+        internal static string Button_AssembleContainer_Short {
             get {
                 return ResourceManager.GetString("Button_AssembleContainer_Short", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Ищет локализованную строку, похожую на .
-        /// </summary>
-        public static string Button_CICreationSettings_Long {
-            get {
-                return ResourceManager.GetString("Button_CICreationSettings_Long", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Ищет локализованную строку, похожую на Свойства расстановки ЗД.
-        /// </summary>
-        public static string Button_CICreationSettings_Name {
-            get {
-                return ResourceManager.GetString("Button_CICreationSettings_Name", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Ищет локализованную строку, похожую на Опции для расстановки закладных деталей, такие как: используемое семейство закладных деталей, рассматриваемые типы элементов АР, которые требуеют .
-        /// </summary>
-        public static string Button_CICreationSettings_Short {
-            get {
-                return ResourceManager.GetString("Button_CICreationSettings_Short", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Ищет локализованную строку, похожую на Для выполнения команды требуется выбор по следующим правилам: выбранные арматурные стержни должны состоять из одного сегмента (прямые стержни), располагаться на одной и той же плоскости, иметь одинаковое распределение (правило компоновки, число, шаг). Созданный арматурный стержень наследует хост, а также значения параметров: Стадия, Рабочий набор, 1П_Зона. Исходные сегменты удаляются..
         /// </summary>
-        public static string Button_ComposeRebarFromRebarSegments_Long {
+        internal static string Button_ComposeRebarFromRebarSegments_Long {
             get {
                 return ResourceManager.GetString("Button_ComposeRebarFromRebarSegments_Long", resourceCulture);
             }
@@ -146,7 +99,7 @@ namespace RevitOSA.CoreSettings.ResourcesFP {
         /// <summary>
         ///   Ищет локализованную строку, похожую на Собрать стержень из сегментов.
         /// </summary>
-        public static string Button_ComposeRebarFromRebarSegments_Name {
+        internal static string Button_ComposeRebarFromRebarSegments_Name {
             get {
                 return ResourceManager.GetString("Button_ComposeRebarFromRebarSegments_Name", resourceCulture);
             }
@@ -155,7 +108,7 @@ namespace RevitOSA.CoreSettings.ResourcesFP {
         /// <summary>
         ///   Ищет локализованную строку, похожую на Создаёт новый арматурный стержень из выбранных арматурных стержней, определяя выбранное как сегменты..
         /// </summary>
-        public static string Button_ComposeRebarFromRebarSegments_Short {
+        internal static string Button_ComposeRebarFromRebarSegments_Short {
             get {
                 return ResourceManager.GetString("Button_ComposeRebarFromRebarSegments_Short", resourceCulture);
             }
@@ -164,7 +117,7 @@ namespace RevitOSA.CoreSettings.ResourcesFP {
         /// <summary>
         ///   Ищет локализованную строку, похожую на .
         /// </summary>
-        public static string Button_ContainerSettings_Long {
+        internal static string Button_ContainerSettings_Long {
             get {
                 return ResourceManager.GetString("Button_ContainerSettings_Long", resourceCulture);
             }
@@ -173,7 +126,7 @@ namespace RevitOSA.CoreSettings.ResourcesFP {
         /// <summary>
         ///   Ищет локализованную строку, похожую на Настройки для контейнеров.
         /// </summary>
-        public static string Button_ContainerSettings_Name {
+        internal static string Button_ContainerSettings_Name {
             get {
                 return ResourceManager.GetString("Button_ContainerSettings_Name", resourceCulture);
             }
@@ -182,7 +135,7 @@ namespace RevitOSA.CoreSettings.ResourcesFP {
         /// <summary>
         ///   Ищет локализованную строку, похожую на Настройки для иструментов создания, редактирования арматурных контейнеров.
         /// </summary>
-        public static string Button_ContainerSettings_Short {
+        internal static string Button_ContainerSettings_Short {
             get {
                 return ResourceManager.GetString("Button_ContainerSettings_Short", resourceCulture);
             }
@@ -191,7 +144,7 @@ namespace RevitOSA.CoreSettings.ResourcesFP {
         /// <summary>
         ///   Ищет локализованную строку, похожую на .
         /// </summary>
-        public static string Button_ContainerToAssembly_Long {
+        internal static string Button_ContainerToAssembly_Long {
             get {
                 return ResourceManager.GetString("Button_ContainerToAssembly_Long", resourceCulture);
             }
@@ -200,7 +153,7 @@ namespace RevitOSA.CoreSettings.ResourcesFP {
         /// <summary>
         ///   Ищет локализованную строку, похожую на Контейнер в сборку.
         /// </summary>
-        public static string Button_ContainerToAssembly_Name {
+        internal static string Button_ContainerToAssembly_Name {
             get {
                 return ResourceManager.GetString("Button_ContainerToAssembly_Name", resourceCulture);
             }
@@ -209,7 +162,7 @@ namespace RevitOSA.CoreSettings.ResourcesFP {
         /// <summary>
         ///   Ищет локализованную строку, похожую на Переводит контейнер в сборку. При этом создаёт новый хост и сохраняет исходный арматурный контейнер..
         /// </summary>
-        public static string Button_ContainerToAssembly_Short {
+        internal static string Button_ContainerToAssembly_Short {
             get {
                 return ResourceManager.GetString("Button_ContainerToAssembly_Short", resourceCulture);
             }
@@ -218,7 +171,7 @@ namespace RevitOSA.CoreSettings.ResourcesFP {
         /// <summary>
         ///   Ищет локализованную строку, похожую на Для выполненения данной команды требуется выбор нескольких железобетонных элементов (например, стены, плиты или колонны), один из которых содержит армирование, а другие, в свою очередь, не содержат. Следует также обращать внимание на наличие закладных деталей. Могут быть скопированы лишние закладные детали..
         /// </summary>
-        public static string Button_CopyReinforcement_Long {
+        internal static string Button_CopyReinforcement_Long {
             get {
                 return ResourceManager.GetString("Button_CopyReinforcement_Long", resourceCulture);
             }
@@ -227,7 +180,7 @@ namespace RevitOSA.CoreSettings.ResourcesFP {
         /// <summary>
         ///   Ищет локализованную строку, похожую на Копировать армирование.
         /// </summary>
-        public static string Button_CopyReinforcement_Name {
+        internal static string Button_CopyReinforcement_Name {
             get {
                 return ResourceManager.GetString("Button_CopyReinforcement_Name", resourceCulture);
             }
@@ -236,7 +189,7 @@ namespace RevitOSA.CoreSettings.ResourcesFP {
         /// <summary>
         ///   Ищет локализованную строку, похожую на Копирует армирование, включая отдельные стержни, сборки из арматурных стержней, арматурные контейнеры и армирование по площади; а также закладные детали. Копирование осуществляется между хостами.
         /// </summary>
-        public static string Button_CopyReinforcement_Short {
+        internal static string Button_CopyReinforcement_Short {
             get {
                 return ResourceManager.GetString("Button_CopyReinforcement_Short", resourceCulture);
             }
@@ -245,7 +198,7 @@ namespace RevitOSA.CoreSettings.ResourcesFP {
         /// <summary>
         ///   Ищет локализованную строку, похожую на Созданные арматурные стержни наследуют хост, правило компоновки исходного стержня, а также значения параметров: Стадия, Рабочий набор, 1П_Зона. Исходный стержень удаляется..
         /// </summary>
-        public static string Button_DecomposeRebarToRebarSegments_Long {
+        internal static string Button_DecomposeRebarToRebarSegments_Long {
             get {
                 return ResourceManager.GetString("Button_DecomposeRebarToRebarSegments_Long", resourceCulture);
             }
@@ -254,7 +207,7 @@ namespace RevitOSA.CoreSettings.ResourcesFP {
         /// <summary>
         ///   Ищет локализованную строку, похожую на Разложить стержень на сегменты.
         /// </summary>
-        public static string Button_DecomposeRebarToRebarSegments_Name {
+        internal static string Button_DecomposeRebarToRebarSegments_Name {
             get {
                 return ResourceManager.GetString("Button_DecomposeRebarToRebarSegments_Name", resourceCulture);
             }
@@ -263,7 +216,7 @@ namespace RevitOSA.CoreSettings.ResourcesFP {
         /// <summary>
         ///   Ищет локализованную строку, похожую на Создаёт новые арматурные стержни как части (сегменты) выбранных арматурных стержней.
         /// </summary>
-        public static string Button_DecomposeRebarToRebarSegments_Short {
+        internal static string Button_DecomposeRebarToRebarSegments_Short {
             get {
                 return ResourceManager.GetString("Button_DecomposeRebarToRebarSegments_Short", resourceCulture);
             }
@@ -272,7 +225,7 @@ namespace RevitOSA.CoreSettings.ResourcesFP {
         /// <summary>
         ///   Ищет локализованную строку, похожую на Выделенное армирование включает в себя элементы из категории &apos;Несущая арматура&apos; (отдельные стержни, контейнеры) и армирование по площади.
         /// </summary>
-        public static string Button_DeleteReinforcement_Long {
+        internal static string Button_DeleteReinforcement_Long {
             get {
                 return ResourceManager.GetString("Button_DeleteReinforcement_Long", resourceCulture);
             }
@@ -281,7 +234,7 @@ namespace RevitOSA.CoreSettings.ResourcesFP {
         /// <summary>
         ///   Ищет локализованную строку, похожую на Удалить армирование.
         /// </summary>
-        public static string Button_DeleteReinforcement_Name {
+        internal static string Button_DeleteReinforcement_Name {
             get {
                 return ResourceManager.GetString("Button_DeleteReinforcement_Name", resourceCulture);
             }
@@ -290,7 +243,7 @@ namespace RevitOSA.CoreSettings.ResourcesFP {
         /// <summary>
         ///   Ищет локализованную строку, похожую на Выделяет армирование по отношению к выбранному элементу.
         /// </summary>
-        public static string Button_DeleteReinforcement_Short {
+        internal static string Button_DeleteReinforcement_Short {
             get {
                 return ResourceManager.GetString("Button_DeleteReinforcement_Short", resourceCulture);
             }
@@ -299,7 +252,7 @@ namespace RevitOSA.CoreSettings.ResourcesFP {
         /// <summary>
         ///   Ищет локализованную строку, похожую на Исходный арматурный контейнер удаляется..
         /// </summary>
-        public static string Button_DisassembleContainer_Long {
+        internal static string Button_DisassembleContainer_Long {
             get {
                 return ResourceManager.GetString("Button_DisassembleContainer_Long", resourceCulture);
             }
@@ -308,7 +261,7 @@ namespace RevitOSA.CoreSettings.ResourcesFP {
         /// <summary>
         ///   Ищет локализованную строку, похожую на Разобрать контейнер.
         /// </summary>
-        public static string Button_DisassembleContainer_Name {
+        internal static string Button_DisassembleContainer_Name {
             get {
                 return ResourceManager.GetString("Button_DisassembleContainer_Name", resourceCulture);
             }
@@ -317,7 +270,7 @@ namespace RevitOSA.CoreSettings.ResourcesFP {
         /// <summary>
         ///   Ищет локализованную строку, похожую на Разбирает выбранные контейнеры на отдельные арматурные стержни.
         /// </summary>
-        public static string Button_DisassembleContainer_Short {
+        internal static string Button_DisassembleContainer_Short {
             get {
                 return ResourceManager.GetString("Button_DisassembleContainer_Short", resourceCulture);
             }
@@ -326,7 +279,7 @@ namespace RevitOSA.CoreSettings.ResourcesFP {
         /// <summary>
         ///   Ищет локализованную строку, похожую на Для выполненения данной команды требуется выбор нескольких железобетонных элементов (например, стены, плиты или колонны), один из которых содержит армирование, а другие, в свою очередь, не содержат. Следует также обращать внимание на наличие закладных деталей, которые тоже могут быть перемещены..
         /// </summary>
-        public static string Button_MoveReinforcement_Long {
+        internal static string Button_MoveReinforcement_Long {
             get {
                 return ResourceManager.GetString("Button_MoveReinforcement_Long", resourceCulture);
             }
@@ -335,7 +288,7 @@ namespace RevitOSA.CoreSettings.ResourcesFP {
         /// <summary>
         ///   Ищет локализованную строку, похожую на Переместить армирование.
         /// </summary>
-        public static string Button_MoveReinforcement_Name {
+        internal static string Button_MoveReinforcement_Name {
             get {
                 return ResourceManager.GetString("Button_MoveReinforcement_Name", resourceCulture);
             }
@@ -344,7 +297,7 @@ namespace RevitOSA.CoreSettings.ResourcesFP {
         /// <summary>
         ///   Ищет локализованную строку, похожую на Перемещает армирование, включая отдельные стержни, сборки из арматурных стержней, арматурные контейнеры и армирование по площади; а также закладные детали. Перемещение осуществляется между хостами.
         /// </summary>
-        public static string Button_MoveReinforcement_Short {
+        internal static string Button_MoveReinforcement_Short {
             get {
                 return ResourceManager.GetString("Button_MoveReinforcement_Short", resourceCulture);
             }
@@ -353,7 +306,7 @@ namespace RevitOSA.CoreSettings.ResourcesFP {
         /// <summary>
         ///   Ищет локализованную строку, похожую на Окно пользовательских настроек находится в стадии разработки.
         /// </summary>
-        public static string Button_OverrideHostGraphics_Long {
+        internal static string Button_OverrideHostGraphics_Long {
             get {
                 return ResourceManager.GetString("Button_OverrideHostGraphics_Long", resourceCulture);
             }
@@ -362,7 +315,7 @@ namespace RevitOSA.CoreSettings.ResourcesFP {
         /// <summary>
         ///   Ищет локализованную строку, похожую на Переопределение графики армированных хостов.
         /// </summary>
-        public static string Button_OverrideHostGraphics_Name {
+        internal static string Button_OverrideHostGraphics_Name {
             get {
                 return ResourceManager.GetString("Button_OverrideHostGraphics_Name", resourceCulture);
             }
@@ -371,7 +324,7 @@ namespace RevitOSA.CoreSettings.ResourcesFP {
         /// <summary>
         ///   Ищет локализованную строку, похожую на Переопределяет графику отображения хоста (при наличии арматуры внутри) на активном виде в соответствии с пользовательскими настройками.
         /// </summary>
-        public static string Button_OverrideHostGraphics_Short {
+        internal static string Button_OverrideHostGraphics_Short {
             get {
                 return ResourceManager.GetString("Button_OverrideHostGraphics_Short", resourceCulture);
             }
@@ -380,7 +333,7 @@ namespace RevitOSA.CoreSettings.ResourcesFP {
         /// <summary>
         ///   Ищет локализованную строку, похожую на Для работы команды требуется связанная модель АР, а также преднастройки в окне свойств &quot;расстновки закладных деталей&quot; (кнопка на развороте данной панели).
         /// </summary>
-        public static string Button_PerformCICreation_Long {
+        internal static string Button_PerformCICreation_Long {
             get {
                 return ResourceManager.GetString("Button_PerformCICreation_Long", resourceCulture);
             }
@@ -389,7 +342,7 @@ namespace RevitOSA.CoreSettings.ResourcesFP {
         /// <summary>
         ///   Ищет локализованную строку, похожую на Расстановка ЗД.
         /// </summary>
-        public static string Button_PerformCICreation_Name {
+        internal static string Button_PerformCICreation_Name {
             get {
                 return ResourceManager.GetString("Button_PerformCICreation_Name", resourceCulture);
             }
@@ -398,7 +351,7 @@ namespace RevitOSA.CoreSettings.ResourcesFP {
         /// <summary>
         ///   Ищет локализованную строку, похожую на Расставляет закладные детали по отношению к выбранным монолитным конструкциям.
         /// </summary>
-        public static string Button_PerformCICreation_Short {
+        internal static string Button_PerformCICreation_Short {
             get {
                 return ResourceManager.GetString("Button_PerformCICreation_Short", resourceCulture);
             }
@@ -407,7 +360,7 @@ namespace RevitOSA.CoreSettings.ResourcesFP {
         /// <summary>
         ///   Ищет локализованную строку, похожую на Выбранные элементы должны поддерживать размещение арматурных стержней из категории &apos;Несущая арматура&apos;.
         /// </summary>
-        public static string Button_PerformReinforcement_Long {
+        internal static string Button_PerformReinforcement_Long {
             get {
                 return ResourceManager.GetString("Button_PerformReinforcement_Long", resourceCulture);
             }
@@ -416,7 +369,7 @@ namespace RevitOSA.CoreSettings.ResourcesFP {
         /// <summary>
         ///   Ищет локализованную строку, похожую на Армировать.
         /// </summary>
-        public static string Button_PerformReinforcement_Name {
+        internal static string Button_PerformReinforcement_Name {
             get {
                 return ResourceManager.GetString("Button_PerformReinforcement_Name", resourceCulture);
             }
@@ -425,7 +378,7 @@ namespace RevitOSA.CoreSettings.ResourcesFP {
         /// <summary>
         ///   Ищет локализованную строку, похожую на Армирует выбранные железобетонные элементы. Поддерживается армирование стен и колонн.
         /// </summary>
-        public static string Button_PerformReinforcement_Short {
+        internal static string Button_PerformReinforcement_Short {
             get {
                 return ResourceManager.GetString("Button_PerformReinforcement_Short", resourceCulture);
             }
@@ -434,7 +387,7 @@ namespace RevitOSA.CoreSettings.ResourcesFP {
         /// <summary>
         ///   Ищет локализованную строку, похожую на .
         /// </summary>
-        public static string Button_RebarCoversToZero_Long {
+        internal static string Button_RebarCoversToZero_Long {
             get {
                 return ResourceManager.GetString("Button_RebarCoversToZero_Long", resourceCulture);
             }
@@ -443,7 +396,7 @@ namespace RevitOSA.CoreSettings.ResourcesFP {
         /// <summary>
         ///   Ищет локализованную строку, похожую на Обнуление защитного слоя.
         /// </summary>
-        public static string Button_RebarCoversToZero_Name {
+        internal static string Button_RebarCoversToZero_Name {
             get {
                 return ResourceManager.GetString("Button_RebarCoversToZero_Name", resourceCulture);
             }
@@ -452,7 +405,7 @@ namespace RevitOSA.CoreSettings.ResourcesFP {
         /// <summary>
         ///   Ищет локализованную строку, похожую на Присваивает выбранным хостам тип защитного слоя с нулевым значением толщины защитного слоя .
         /// </summary>
-        public static string Button_RebarCoversToZero_Short {
+        internal static string Button_RebarCoversToZero_Short {
             get {
                 return ResourceManager.GetString("Button_RebarCoversToZero_Short", resourceCulture);
             }
@@ -461,7 +414,7 @@ namespace RevitOSA.CoreSettings.ResourcesFP {
         /// <summary>
         ///   Ищет локализованную строку, похожую на .
         /// </summary>
-        public static string Button_ReinforcementSettings_Long {
+        internal static string Button_ReinforcementSettings_Long {
             get {
                 return ResourceManager.GetString("Button_ReinforcementSettings_Long", resourceCulture);
             }
@@ -470,7 +423,7 @@ namespace RevitOSA.CoreSettings.ResourcesFP {
         /// <summary>
         ///   Ищет локализованную строку, похожую на Свойства армирования.
         /// </summary>
-        public static string Button_ReinforcementSettings_Name {
+        internal static string Button_ReinforcementSettings_Name {
             get {
                 return ResourceManager.GetString("Button_ReinforcementSettings_Name", resourceCulture);
             }
@@ -479,7 +432,7 @@ namespace RevitOSA.CoreSettings.ResourcesFP {
         /// <summary>
         ///   Ищет локализованную строку, похожую на Настройки параметров армирования, используемые &quot;по умолчанию&quot; (если иное не задано напрямую в параметрах-вводных (&quot;1Пп_Арм_...&quot;) для целевых бетонных элементов..
         /// </summary>
-        public static string Button_ReinforcementSettings_Short {
+        internal static string Button_ReinforcementSettings_Short {
             get {
                 return ResourceManager.GetString("Button_ReinforcementSettings_Short", resourceCulture);
             }
@@ -488,7 +441,7 @@ namespace RevitOSA.CoreSettings.ResourcesFP {
         /// <summary>
         ///   Ищет локализованную строку, похожую на .
         /// </summary>
-        public static string Button_ReinforcementTransferSettings_Long {
+        internal static string Button_ReinforcementTransferSettings_Long {
             get {
                 return ResourceManager.GetString("Button_ReinforcementTransferSettings_Long", resourceCulture);
             }
@@ -497,7 +450,7 @@ namespace RevitOSA.CoreSettings.ResourcesFP {
         /// <summary>
         ///   Ищет локализованную строку, похожую на Настройки трансфера армирования.
         /// </summary>
-        public static string Button_ReinforcementTransferSettings_Name {
+        internal static string Button_ReinforcementTransferSettings_Name {
             get {
                 return ResourceManager.GetString("Button_ReinforcementTransferSettings_Name", resourceCulture);
             }
@@ -506,7 +459,7 @@ namespace RevitOSA.CoreSettings.ResourcesFP {
         /// <summary>
         ///   Ищет локализованную строку, похожую на Опции для копирования или переноса армирования.
         /// </summary>
-        public static string Button_ReinforcementTransferSettings_Short {
+        internal static string Button_ReinforcementTransferSettings_Short {
             get {
                 return ResourceManager.GetString("Button_ReinforcementTransferSettings_Short", resourceCulture);
             }
@@ -515,7 +468,7 @@ namespace RevitOSA.CoreSettings.ResourcesFP {
         /// <summary>
         ///   Ищет локализованную строку, похожую на Выделяет хосты по отношению к выбранному элементу армирования из категории &quot;Несущая арматура&quot;.
         /// </summary>
-        public static string Button_SelectHosts_Long {
+        internal static string Button_SelectHosts_Long {
             get {
                 return ResourceManager.GetString("Button_SelectHosts_Long", resourceCulture);
             }
@@ -524,7 +477,7 @@ namespace RevitOSA.CoreSettings.ResourcesFP {
         /// <summary>
         ///   Ищет локализованную строку, похожую на Выделить хосты.
         /// </summary>
-        public static string Button_SelectHosts_Name {
+        internal static string Button_SelectHosts_Name {
             get {
                 return ResourceManager.GetString("Button_SelectHosts_Name", resourceCulture);
             }
@@ -533,7 +486,7 @@ namespace RevitOSA.CoreSettings.ResourcesFP {
         /// <summary>
         ///   Ищет локализованную строку, похожую на .
         /// </summary>
-        public static string Button_SelectHosts_Short {
+        internal static string Button_SelectHosts_Short {
             get {
                 return ResourceManager.GetString("Button_SelectHosts_Short", resourceCulture);
             }
@@ -542,7 +495,7 @@ namespace RevitOSA.CoreSettings.ResourcesFP {
         /// <summary>
         ///   Ищет локализованную строку, похожую на Выделенное армирование включает в себя элементы из категории &apos;Несущая арматура&apos; (отдельные стержни, контейнеры) и армирование по площади&quot;.
         /// </summary>
-        public static string Button_SelectRebars_Long {
+        internal static string Button_SelectRebars_Long {
             get {
                 return ResourceManager.GetString("Button_SelectRebars_Long", resourceCulture);
             }
@@ -551,7 +504,7 @@ namespace RevitOSA.CoreSettings.ResourcesFP {
         /// <summary>
         ///   Ищет локализованную строку, похожую на Выделить армирование.
         /// </summary>
-        public static string Button_SelectRebars_Name {
+        internal static string Button_SelectRebars_Name {
             get {
                 return ResourceManager.GetString("Button_SelectRebars_Name", resourceCulture);
             }
@@ -560,7 +513,7 @@ namespace RevitOSA.CoreSettings.ResourcesFP {
         /// <summary>
         ///   Ищет локализованную строку, похожую на Выделяет армирование по отношению к выбранному элементу.
         /// </summary>
-        public static string Button_SelectRebars_Short {
+        internal static string Button_SelectRebars_Short {
             get {
                 return ResourceManager.GetString("Button_SelectRebars_Short", resourceCulture);
             }
@@ -569,7 +522,7 @@ namespace RevitOSA.CoreSettings.ResourcesFP {
         /// <summary>
         ///   Ищет локализованную строку, похожую на Рассматриваются в качестве хостов только элементы, поддерживающие расположение арматуры, а также выполненные из материла, название которого начинается на &apos;Бетон&apos;..
         /// </summary>
-        public static string Button_UpdateContainerHost_Long {
+        internal static string Button_UpdateContainerHost_Long {
             get {
                 return ResourceManager.GetString("Button_UpdateContainerHost_Long", resourceCulture);
             }
@@ -578,7 +531,7 @@ namespace RevitOSA.CoreSettings.ResourcesFP {
         /// <summary>
         ///   Ищет локализованную строку, похожую на Обновить хост.
         /// </summary>
-        public static string Button_UpdateContainerHost_Name {
+        internal static string Button_UpdateContainerHost_Name {
             get {
                 return ResourceManager.GetString("Button_UpdateContainerHost_Name", resourceCulture);
             }
@@ -587,76 +540,16 @@ namespace RevitOSA.CoreSettings.ResourcesFP {
         /// <summary>
         ///   Ищет локализованную строку, похожую на Обновляет хост арматурного контейнера в соответствии с текущим расположением.
         /// </summary>
-        public static string Button_UpdateContainerHost_Short {
+        internal static string Button_UpdateContainerHost_Short {
             get {
                 return ResourceManager.GetString("Button_UpdateContainerHost_Short", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Поиск локализованного ресурса типа System.Drawing.Bitmap.
-        /// </summary>
-        public static System.Drawing.Bitmap CopyReinforcement_16x16 {
-            get {
-                object obj = ResourceManager.GetObject("CopyReinforcement_16x16", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Поиск локализованного ресурса типа System.Drawing.Bitmap.
-        /// </summary>
-        public static System.Drawing.Bitmap CopyReinforcement_32x32 {
-            get {
-                object obj = ResourceManager.GetObject("CopyReinforcement_32x32", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Поиск локализованного ресурса типа System.Drawing.Bitmap.
-        /// </summary>
-        public static System.Drawing.Bitmap DeleteReinforcement_16x16 {
-            get {
-                object obj = ResourceManager.GetObject("DeleteReinforcement_16x16", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Поиск локализованного ресурса типа System.Drawing.Bitmap.
-        /// </summary>
-        public static System.Drawing.Bitmap DeleteReinforcement_32x32 {
-            get {
-                object obj = ResourceManager.GetObject("DeleteReinforcement_32x32", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Поиск локализованного ресурса типа System.Drawing.Bitmap.
-        /// </summary>
-        public static System.Drawing.Bitmap DisassembleRebarContainer_16x16 {
-            get {
-                object obj = ResourceManager.GetObject("DisassembleRebarContainer_16x16", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Поиск локализованного ресурса типа System.Drawing.Bitmap.
-        /// </summary>
-        public static System.Drawing.Bitmap DisassembleRebarContainer_32x32 {
-            get {
-                object obj = ResourceManager.GetObject("DisassembleRebarContainer_32x32", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
         ///   Ищет локализованную строку, похожую на .
         /// </summary>
-        public static string PDButton_RebarOperations_Long {
+        internal static string PDButton_RebarOperations_Long {
             get {
                 return ResourceManager.GetString("PDButton_RebarOperations_Long", resourceCulture);
             }
@@ -665,7 +558,7 @@ namespace RevitOSA.CoreSettings.ResourcesFP {
         /// <summary>
         ///   Ищет локализованную строку, похожую на Операции со стержнями.
         /// </summary>
-        public static string PDButton_RebarOperations_Name {
+        internal static string PDButton_RebarOperations_Name {
             get {
                 return ResourceManager.GetString("PDButton_RebarOperations_Name", resourceCulture);
             }
@@ -674,7 +567,7 @@ namespace RevitOSA.CoreSettings.ResourcesFP {
         /// <summary>
         ///   Ищет локализованную строку, похожую на Набор команд для редактирования и модификаций существующих арматурных стержней.
         /// </summary>
-        public static string PDButton_RebarOperations_Short {
+        internal static string PDButton_RebarOperations_Short {
             get {
                 return ResourceManager.GetString("PDButton_RebarOperations_Short", resourceCulture);
             }
@@ -683,7 +576,7 @@ namespace RevitOSA.CoreSettings.ResourcesFP {
         /// <summary>
         ///   Ищет локализованную строку, похожую на .
         /// </summary>
-        public static string PDButton_ReinforcementTransfer_Long {
+        internal static string PDButton_ReinforcementTransfer_Long {
             get {
                 return ResourceManager.GetString("PDButton_ReinforcementTransfer_Long", resourceCulture);
             }
@@ -692,7 +585,7 @@ namespace RevitOSA.CoreSettings.ResourcesFP {
         /// <summary>
         ///   Ищет локализованную строку, похожую на Трансфер армирования.
         /// </summary>
-        public static string PDButton_ReinforcementTransfer_Name {
+        internal static string PDButton_ReinforcementTransfer_Name {
             get {
                 return ResourceManager.GetString("PDButton_ReinforcementTransfer_Name", resourceCulture);
             }
@@ -701,7 +594,7 @@ namespace RevitOSA.CoreSettings.ResourcesFP {
         /// <summary>
         ///   Ищет локализованную строку, похожую на Набор команд для копирования или переноса армирования между хостами.
         /// </summary>
-        public static string PDButton_ReinforcementTransfer_Short {
+        internal static string PDButton_ReinforcementTransfer_Short {
             get {
                 return ResourceManager.GetString("PDButton_ReinforcementTransfer_Short", resourceCulture);
             }
@@ -710,7 +603,7 @@ namespace RevitOSA.CoreSettings.ResourcesFP {
         /// <summary>
         ///   Ищет локализованную строку, похожую на .
         /// </summary>
-        public static string PDButton_SelectReinforcement_Long {
+        internal static string PDButton_SelectReinforcement_Long {
             get {
                 return ResourceManager.GetString("PDButton_SelectReinforcement_Long", resourceCulture);
             }
@@ -719,7 +612,7 @@ namespace RevitOSA.CoreSettings.ResourcesFP {
         /// <summary>
         ///   Ищет локализованную строку, похожую на Выбрать.
         /// </summary>
-        public static string PDButton_SelectReinforcement_Name {
+        internal static string PDButton_SelectReinforcement_Name {
             get {
                 return ResourceManager.GetString("PDButton_SelectReinforcement_Name", resourceCulture);
             }
@@ -728,76 +621,16 @@ namespace RevitOSA.CoreSettings.ResourcesFP {
         /// <summary>
         ///   Ищет локализованную строку, похожую на Набор команд для выделения армирования или армируемых элементов.
         /// </summary>
-        public static string PDButton_SelectReinforcement_Short {
+        internal static string PDButton_SelectReinforcement_Short {
             get {
                 return ResourceManager.GetString("PDButton_SelectReinforcement_Short", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Поиск локализованного ресурса типа System.Drawing.Bitmap.
-        /// </summary>
-        public static System.Drawing.Bitmap PerformReinforcement_16x16 {
-            get {
-                object obj = ResourceManager.GetObject("PerformReinforcement_16x16", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Поиск локализованного ресурса типа System.Drawing.Bitmap.
-        /// </summary>
-        public static System.Drawing.Bitmap PerformReinforcement_32x32 {
-            get {
-                object obj = ResourceManager.GetObject("PerformReinforcement_32x32", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Поиск локализованного ресурса типа System.Drawing.Bitmap.
-        /// </summary>
-        public static System.Drawing.Bitmap ReinforcementTransferSettings_16x16 {
-            get {
-                object obj = ResourceManager.GetObject("ReinforcementTransferSettings_16x16", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Поиск локализованного ресурса типа System.Drawing.Bitmap.
-        /// </summary>
-        public static System.Drawing.Bitmap ReinforcementTransferSettings_32x32 {
-            get {
-                object obj = ResourceManager.GetObject("ReinforcementTransferSettings_32x32", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Поиск локализованного ресурса типа System.Drawing.Bitmap.
-        /// </summary>
-        public static System.Drawing.Bitmap ReinforcementTranslation_16x16 {
-            get {
-                object obj = ResourceManager.GetObject("ReinforcementTranslation_16x16", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Поиск локализованного ресурса типа System.Drawing.Bitmap.
-        /// </summary>
-        public static System.Drawing.Bitmap ReinforcementTranslation_32x32 {
-            get {
-                object obj = ResourceManager.GetObject("ReinforcementTranslation_32x32", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
         ///   Ищет локализованную строку, похожую на Контейнеры.
         /// </summary>
-        public static string RibbonPanel_Tab1_Name {
+        internal static string RibbonPanel_Tab1_Name {
             get {
                 return ResourceManager.GetString("RibbonPanel_Tab1_Name", resourceCulture);
             }
@@ -806,7 +639,7 @@ namespace RevitOSA.CoreSettings.ResourcesFP {
         /// <summary>
         ///   Ищет локализованную строку, похожую на Закладные детали.
         /// </summary>
-        public static string RibbonPanel_Tab2_Name {
+        internal static string RibbonPanel_Tab2_Name {
             get {
                 return ResourceManager.GetString("RibbonPanel_Tab2_Name", resourceCulture);
             }
@@ -815,89 +648,9 @@ namespace RevitOSA.CoreSettings.ResourcesFP {
         /// <summary>
         ///   Ищет локализованную строку, похожую на Армирование.
         /// </summary>
-        public static string RibbonPanel_Tab3_Name {
+        internal static string RibbonPanel_Tab3_Name {
             get {
                 return ResourceManager.GetString("RibbonPanel_Tab3_Name", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Поиск локализованного ресурса типа System.Drawing.Bitmap.
-        /// </summary>
-        public static System.Drawing.Bitmap SelectHosts_16x16 {
-            get {
-                object obj = ResourceManager.GetObject("SelectHosts_16x16", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Поиск локализованного ресурса типа System.Drawing.Bitmap.
-        /// </summary>
-        public static System.Drawing.Bitmap SelectHosts_32x32 {
-            get {
-                object obj = ResourceManager.GetObject("SelectHosts_32x32", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Поиск локализованного ресурса типа System.Drawing.Bitmap.
-        /// </summary>
-        public static System.Drawing.Bitmap SelectRebars_16x16 {
-            get {
-                object obj = ResourceManager.GetObject("SelectRebars_16x16", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Поиск локализованного ресурса типа System.Drawing.Bitmap.
-        /// </summary>
-        public static System.Drawing.Bitmap SelectRebars_32x32 {
-            get {
-                object obj = ResourceManager.GetObject("SelectRebars_32x32", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Поиск локализованного ресурса типа System.Drawing.Bitmap.
-        /// </summary>
-        public static System.Drawing.Bitmap SelectReinforcement_16x16 {
-            get {
-                object obj = ResourceManager.GetObject("SelectReinforcement_16x16", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Поиск локализованного ресурса типа System.Drawing.Bitmap.
-        /// </summary>
-        public static System.Drawing.Bitmap SelectReinforcement_32x32 {
-            get {
-                object obj = ResourceManager.GetObject("SelectReinforcement_32x32", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Поиск локализованного ресурса типа System.Drawing.Bitmap.
-        /// </summary>
-        public static System.Drawing.Bitmap UpdateRCHost_16x16 {
-            get {
-                object obj = ResourceManager.GetObject("UpdateRCHost_16x16", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Поиск локализованного ресурса типа System.Drawing.Bitmap.
-        /// </summary>
-        public static System.Drawing.Bitmap UpdateRCHost_32x32 {
-            get {
-                object obj = ResourceManager.GetObject("UpdateRCHost_32x32", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
             }
         }
     }

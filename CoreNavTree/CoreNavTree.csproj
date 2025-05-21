@@ -6,6 +6,7 @@
     <UseWPF>true</UseWPF>
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>RevitOSA.$(MSBuildProjectName)</AssemblyName>
+    <Configurations>Debug;Release;Debug FP 2025;Release FP 2025</Configurations>
   </PropertyGroup>
 
 </Project>

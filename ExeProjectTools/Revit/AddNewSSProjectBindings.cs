@@ -1,7 +1,6 @@
 ﻿using Autodesk.Revit.Attributes;
 using Autodesk.Revit.DB;
 using Autodesk.Revit.UI;
-using RestSharp;
 using RevitOSA.CoreSettings.ResourcesOLP;
 using System;
 using System.Collections.Generic;

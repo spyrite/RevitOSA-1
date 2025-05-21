@@ -414,14 +414,14 @@ namespace RevitOSA.CoreMain.FB
                     voidCaches = (from id in wall.FindInserts(false, false, false, false)
                                   where doc.GetElement(id) is FamilyInstance
                                   && (doc.GetElement(id) as FamilyInstance).Host.Id == wall.Id
-                                  select new VoidCache(doc.GetElement(id))).ToList();
+                                  select new VoidCache(doc.GetElement(id) as FamilyInstance)).ToList();
                     break;
                 case "Floor":
                     Floor slab = elem as Floor;
                     voidCaches = (from id in slab.FindInserts(false, false, false, false)
                                   where doc.GetElement(id) is FamilyInstance
                                   && (doc.GetElement(id) as FamilyInstance).Host.Id == slab.Id
-                                  select new VoidCache(doc.GetElement(id))).ToList();
+                                  select new VoidCache(doc.GetElement(id) as FamilyInstance)).ToList();
                     break;
             }
             return voidCaches;
@@ -1057,8 +1057,8 @@ namespace RevitOSA.CoreMain.FB
     #region ElementTools
     public static class AssemblyTools
     {
-        internal static List<ElementId> ExistAssemblyTypeIds;
-        internal static List<string> ExistAssemblyTypeNames;
+        public static List<ElementId> ExistAssemblyTypeIds;
+        public static List<string> ExistAssemblyTypeNames;
         private static Document doc;
         private static ResourceSet markDescriptions;
         private static List<int> userWorksetIntIds;

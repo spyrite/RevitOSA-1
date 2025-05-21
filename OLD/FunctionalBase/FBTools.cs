@@ -3306,7 +3306,9 @@ namespace RevitOSA.FunctionalBase.Tools
             switch (par.StorageType)
             {
                 case StorageType.Integer: value = par.AsInteger(); break;
-                case StorageType.Double: value = Math.Round(par.AsDouble() * 304.8); break;
+                case StorageType.Double:
+                    value = Math.Round(par.AsDouble() * (par.Definition.GetDataType() == SpecTypeId.Length ? 304.8 : 1));
+                    break;
                 case StorageType.String: value = par.AsString(); break;
                 case StorageType.ElementId:
                     {
@@ -3481,6 +3483,14 @@ namespace RevitOSA.FunctionalBase.Tools
                 List<object> keyValuePair = GetParameterKeyValuePairAsList(mainHost, p_Identity_Level);
                 inheritParameters.Add(keyValuePair.First(), keyValuePair.Last());
             }
+            //Номер столбца
+            if (Properties.ElementParametersAssistant.Default.pp_Number_OfCol_AllowToSetValue
+                && !Properties.ElementParametersAssistant.Default.pp_Number_OfCol_EnableDefaultValue
+                && IsParameterExistAndHasValue(mainHost, pp_Number_OfCol))
+            {
+                List<object> keyValuePair = GetParameterKeyValuePairAsList(mainHost, pp_Number_OfCol);
+                inheritParameters.Add(keyValuePair.First(), keyValuePair.Last());
+            }
         }
 
         private static void FillOtherParametersDict()
@@ -3537,6 +3547,14 @@ namespace RevitOSA.FunctionalBase.Tools
             //Размер_Отметка расположения
             if (Properties.ElementParametersAssistant.Default.p_Dims_Elevation_AllowToSetValue)
                 otherParameters.Add(p_Dims_Elevation, null);
+            //Номер столбца
+            if (Properties.ElementParametersAssistant.Default.pp_Number_OfCol_AllowToSetValue)
+            {
+                object defaultValue = null;
+                if (Properties.ElementParametersAssistant.Default.pp_Number_OfCol_EnableDefaultValue)
+                    defaultValue = Properties.ElementParametersAssistant.Default.pp_Number_OfCol_DefaultValue;
+                otherParameters.Add(pp_Number_OfCol, defaultValue);
+            }
         }
 
         private static void GetSubElems()

@@ -12,7 +12,7 @@ namespace RevitOSA.Properties {
     
     
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.VisualStudio.Editors.SettingsDesigner.SettingsSingleFileGenerator", "17.8.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("Microsoft.VisualStudio.Editors.SettingsDesigner.SettingsSingleFileGenerator", "17.13.0.0")]
     internal sealed partial class ElementParametersAssistant : global::System.Configuration.ApplicationSettingsBase {
         
         private static ElementParametersAssistant defaultInstance = ((ElementParametersAssistant)(global::System.Configuration.ApplicationSettingsBase.Synchronized(new ElementParametersAssistant())));
@@ -404,6 +404,42 @@ namespace RevitOSA.Properties {
             }
             set {
                 this["p_Dims_Elevation_AllowToSetValue"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0")]
+        public int pp_Number_OfCol_DefaultValue {
+            get {
+                return ((int)(this["pp_Number_OfCol_DefaultValue"]));
+            }
+            set {
+                this["pp_Number_OfCol_DefaultValue"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool pp_Number_OfCol_AllowToSetValue {
+            get {
+                return ((bool)(this["pp_Number_OfCol_AllowToSetValue"]));
+            }
+            set {
+                this["pp_Number_OfCol_AllowToSetValue"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool pp_Number_OfCol_EnableDefaultValue {
+            get {
+                return ((bool)(this["pp_Number_OfCol_EnableDefaultValue"]));
+            }
+            set {
+                this["pp_Number_OfCol_EnableDefaultValue"] = value;
             }
         }
     }

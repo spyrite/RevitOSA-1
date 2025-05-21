@@ -8,7 +8,7 @@
     <LangVersion>latest</LangVersion>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>None</ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>
-    <Configurations>Debug 2025;2025;FP Debug 2024;FP 2024;FP Debug 2023;FP 2023;OLP Debug 2022;OLP 2022;OLP Debug 2021;OLP 2021;OLP Debug 2020;OLP 2020;OLP Debug 2019;OLP 2019;OLP Debug 2023</Configurations>
+    <Configurations>Debug 2025;2025;FP Debug 2024;FP 2024;FP Debug 2023;FP 2023;OLP Debug 2022;OLP 2022;OLP Debug 2021;OLP 2021;OLP Debug 2020;OLP 2020;OLP Debug 2019;OLP 2019;OLP Debug 2023;Debug FP 2025;Release FP 2025</Configurations>
   </PropertyGroup>
 
   <!-- RevitVersion -->
@@ -146,16 +146,7 @@
     <Copyright>Copyright © $(CopyrightYears) $(Company)</Copyright>
   </PropertyGroup>
 
-  <ItemGroup>
-    <PackageReference Include="RestSharp" Version="112.0.0" />
-    <PackageReference Include="ricaun.Revit.UI" Version="*" />
-    <PackageReference Include="ricaun.Revit.Mvvm" Version="*" />
-  </ItemGroup>
-
   <!-- Fody -->
-  <ItemGroup>
-    <PackageReference Include="PropertyChanged.Fody" Version="4.1.0" IncludeAssets="compile; build" PrivateAssets="all" />
-  </ItemGroup>
   <PropertyGroup>
     <WeaverConfiguration>
       <Weavers>
@@ -167,7 +158,6 @@
 
   <ItemGroup>
     <PackageReference Include="Revit_All_Main_Versions_API_x64" Version="$(RevitVersion).*" IncludeAssets="build; compile" PrivateAssets="All" />
-    <PackageReference Include="System.Text.Json" Version="9.0.0" />
   </ItemGroup>
 
   <ItemGroup>

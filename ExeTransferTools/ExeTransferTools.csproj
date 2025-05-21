@@ -8,7 +8,7 @@
 		<LangVersion>latest</LangVersion>
 		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
 		<ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>None</ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>
-		<Configurations>Debug 2025;2025;FP 2024;FP Debug 2023;FP 2023;OLP Debug 2022;OLP 2022;OLP Debug 2021;OLP 2021;OLP Debug 2020;OLP 2020;OLP Debug 2019;OLP 2019;FB Debug 2024;OLP Debug 2023</Configurations>
+		<Configurations>Debug 2025;2025;FP 2024;FP Debug 2023;FP 2023;OLP Debug 2022;OLP 2022;OLP Debug 2021;OLP 2021;OLP Debug 2020;OLP 2020;OLP Debug 2019;OLP 2019;FB Debug 2024;OLP Debug 2023;Debug FP 2025;Release FP 2025</Configurations>
 	</PropertyGroup>
 
 	<!-- RevitVersion -->
@@ -179,6 +179,13 @@
 	</ItemGroup>
 
 	<ItemGroup>
+	  <Reference Include="System.Windows.Forms" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <Compile Update="Forms\ElementTransferSettingsForm.cs">
+	    <SubType>Form</SubType>
+	  </Compile>
 	  <Compile Update="Resources\FamilyNamePrefixes.Designer.cs">
 	    <DependentUpon>FamilyNamePrefixes.resx</DependentUpon>
 	    <DesignTime>True</DesignTime>

@@ -8,7 +8,7 @@
     <LangVersion>latest</LangVersion>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>None</ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>
-    <Configurations>Debug 2025;2025;FP Debug 2024;FP 2024;FP Debug 2023;FP 2023;OLP Debug 2022;OLP 2022;OLP Debug 2021;OLP 2021;OLP Debug 2020;OLP 2020;OLP Debug 2019;OLP 2019;OLP Debug 2023</Configurations>
+    <Configurations>Debug 2025;2025;FP Debug 2024;FP 2024;FP Debug 2023;FP 2023;OLP Debug 2022;OLP 2022;OLP Debug 2021;OLP 2021;OLP Debug 2020;OLP 2020;OLP Debug 2019;OLP 2019;OLP Debug 2023;Debug FP 2025;Release FP 2025</Configurations>
   </PropertyGroup>
 
   <!-- RevitVersion -->
@@ -122,15 +122,7 @@
     <Copyright>Copyright © $(CopyrightYears) $(Company)</Copyright>
   </PropertyGroup>
 
-  <ItemGroup>
-    <PackageReference Include="ricaun.Revit.UI" Version="*" />
-    <PackageReference Include="ricaun.Revit.Mvvm" Version="*" />
-  </ItemGroup>
-
   <!-- Fody -->
-  <ItemGroup>
-    <PackageReference Include="PropertyChanged.Fody" Version="4.1.0" IncludeAssets="compile; build" PrivateAssets="all" />
-  </ItemGroup>
   <PropertyGroup>
     <WeaverConfiguration>
       <Weavers>
@@ -235,26 +227,6 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>RevitWorksets.resx</DependentUpon>
     </Compile>
-    <Compile Update="ResourcesFP\RibbonTabArchitecture.Designer.cs">
-      <DesignTime>True</DesignTime>
-      <AutoGen>True</AutoGen>
-      <DependentUpon>RibbonTabArchitecture.resx</DependentUpon>
-    </Compile>
-    <Compile Update="ResourcesFP\RibbonTabDrawings.Designer.cs">
-      <DesignTime>True</DesignTime>
-      <AutoGen>True</AutoGen>
-      <DependentUpon>RibbonTabDrawings.resx</DependentUpon>
-    </Compile>
-    <Compile Update="ResourcesFP\RibbonTabModelling.Designer.cs">
-      <DesignTime>True</DesignTime>
-      <AutoGen>True</AutoGen>
-      <DependentUpon>RibbonTabModelling.resx</DependentUpon>
-    </Compile>
-    <Compile Update="ResourcesFP\RibbonTabStructure.Designer.cs">
-      <DesignTime>True</DesignTime>
-      <AutoGen>True</AutoGen>
-      <DependentUpon>RibbonTabStructure.resx</DependentUpon>
-    </Compile>
     <Compile Update="ResourcesOLP\AllPaperSizesInversed.Designer.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
@@ -356,22 +328,6 @@
     <EmbeddedResource Update="ResourcesFP\RevitWorksets.resx">
       <Generator>PublicResXFileCodeGenerator</Generator>
       <LastGenOutput>RevitWorksets.Designer.cs</LastGenOutput>
-    </EmbeddedResource>
-    <EmbeddedResource Update="ResourcesFP\RibbonTabArchitecture.resx">
-      <Generator>PublicResXFileCodeGenerator</Generator>
-      <LastGenOutput>RibbonTabArchitecture.Designer.cs</LastGenOutput>
-    </EmbeddedResource>
-    <EmbeddedResource Update="ResourcesFP\RibbonTabDrawings.resx">
-      <Generator>PublicResXFileCodeGenerator</Generator>
-      <LastGenOutput>RibbonTabDrawings.Designer.cs</LastGenOutput>
-    </EmbeddedResource>
-    <EmbeddedResource Update="ResourcesFP\RibbonTabModelling.resx">
-      <Generator>PublicResXFileCodeGenerator</Generator>
-      <LastGenOutput>RibbonTabModelling.Designer.cs</LastGenOutput>
-    </EmbeddedResource>
-    <EmbeddedResource Update="ResourcesFP\RibbonTabStructure.resx">
-      <Generator>PublicResXFileCodeGenerator</Generator>
-      <LastGenOutput>RibbonTabStructure.Designer.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Update="ResourcesOLP\AllPaperSizesInversed.resx">
       <Generator>PublicResXFileCodeGenerator</Generator>

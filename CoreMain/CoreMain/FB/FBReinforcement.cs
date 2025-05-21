@@ -1199,7 +1199,7 @@ namespace RevitOSA.CoreMain.FB
                         dir = rotationTransform.OfVector(dir);
                     }
                     Face targetFace = (from face in targetRHC.Geom.Faces.All
-                                       where Math.Round(face.Project(loc).Distance * 304.8) == 0
+                                       where face.Project(loc) != null && Math.Round(face.Project(loc).Distance * 304.8) == 0
                                        select face).ToList().FirstOrDefault();
                     if (targetFace != null)
                     {

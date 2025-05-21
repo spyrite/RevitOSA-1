@@ -160,7 +160,7 @@ namespace RevitOSA.CoreMain.Caching
                 else if (FamilyNamePrefixes.structure_SteelDetail.Contains(prefix)) StructureClassification = FamilyStructureClassification.SteelDetail;
                 else if (FamilyNamePrefixes.structure_SteelUnit.Contains(prefix)) StructureClassification = FamilyStructureClassification.SteelUnit;
                 else if (FamilyNamePrefixes.structure_Fabric.Contains(prefix)) StructureClassification = FamilyStructureClassification.Fabric;
-                else if (FamilyNamePrefixes.structure_CI.Contains(prefix)) StructureClassification = FamilyStructureClassification.ConcreteInsert;
+                //else if (FamilyNamePrefixes.structure_CI.Contains(prefix)) StructureClassification = FamilyStructureClassification.ConcreteInsert;
                 else if (FamilyNamePrefixes.structure_Void.Contains(prefix)) StructureClassification = FamilyStructureClassification.Void;
 
 #if COMPANY_OLP

@@ -1,0 +1,10 @@
+﻿<RevitAddIns>
+  <AddIn Type="Application">
+    <Name>RevitOSA_ReinforcementTools</Name>
+    <Assembly>RevitOSA/ExeReinforcementTools.dll</Assembly>
+    <FullClassName>RevitOSA.ExeReinforcementTools.Revit.App</FullClassName>
+    <ClientId>DCAEB9BA-5954-4DF1-AAC2-0A5AE33C9DAF</ClientId>
+    <VendorId>1P.SPY</VendorId>
+    <VendorDescription>Smirnov Pavel Software, smirnov.p.y@gmail.com</VendorDescription>
+  </AddIn>
+</RevitAddIns>

@@ -898,7 +898,7 @@ namespace RevitOSA.Caching.ReinforcementCaching
             else
                 data.InRunningMeters = false;
 
-            if (Rule != RebarLayoutRule.Single) data.Step = rci.MaxSpacing;
+            if (rci.LayoutRule != RebarLayoutRule.Single) data.Step = rci.MaxSpacing;
             else data.Step = 0;
             PrimaryData = data;
         }
