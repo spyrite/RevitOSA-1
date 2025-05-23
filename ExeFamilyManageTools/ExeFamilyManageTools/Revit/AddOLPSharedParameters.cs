@@ -2,8 +2,8 @@
 using Autodesk.Revit.DB;
 using Autodesk.Revit.UI;
 using RevitOSA.CoreMain.Caching;
-using RevitOSA.CoreMain.FB;
 using RevitOSA.CoreSettings.ResourcesOLP;
+using RevitOSA.ExeFamilyManageTools.Resources;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -32,8 +32,26 @@ namespace RevitOSA.ExeFamilyManageTools.Revit
             FamilyStandardParameters.InitializeForShared(inputData.Doc);
             List<FamilyParameterData> familyParameterDatas = 
                 [
+                    FamilyStandardParameters.GetFPDOfGuid(RevitParameters.ADSK_RowHeight, false),
+
+                    FamilyStandardParameters.GetFPDOfGuid(RevitParameters.p_Identity_Name, true),
+                    FamilyStandardParameters.GetFPDOfGuid(RevitParameters.OLP_Identity_NameKM, true),
+                    FamilyStandardParameters.GetFPDOfGuid(RevitParameters.p_Identity_SheetReference, true),
+                    FamilyStandardParameters.GetFPDOfGuid(RevitParameters.OLP_Identity_SheetReferenceКМ, true),
+
+                    FamilyStandardParameters.GetFPDOfGuid(RevitParameters.ADSK_Identity_NameStructureProfile, false),
+                    FamilyStandardParameters.GetFPDOfGuid(RevitParameters.ADSK_Identity_Name_Prefix, false),
+                    FamilyStandardParameters.GetFPDOfGuid(RevitParameters.ADSK_Identity_Name_Text1, false),
                     FamilyStandardParameters.GetFPDOfGuid(RevitParameters.OLP_Identity_SheetReferenceItem, true),
                     FamilyStandardParameters.GetFPDOfGuid(RevitParameters.OLP_Identity_NameItem, true),
+                    FamilyStandardParameters.GetFPDOfGuid(RevitParameters.OLP_Identity_SheetReferenceConstr, true),
+                    FamilyStandardParameters.GetFPDOfGuid(RevitParameters.OLP_Identity_NameConstr, true),
+
+                    FamilyStandardParameters.GetFPDOfGuid(RevitParameters.p_Material, false),
+
+                    FamilyStandardParameters.GetFPDOfGuid(RevitParameters.p_Dims_Length, false),
+                    FamilyStandardParameters.GetFPDOfGuid(RevitParameters.p_Dims_Width, false),
+                    FamilyStandardParameters.GetFPDOfGuid(RevitParameters.p_Dims_Thickness, false),
 
                     FamilyStandardParameters.GetFPDOfGuid(RevitParameters.ADSK_Identity_SheetSet, true),
                     FamilyStandardParameters.GetFPDOfGuid(RevitParameters.p_Identity_Level, true),
