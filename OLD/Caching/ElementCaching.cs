@@ -1916,6 +1916,7 @@ namespace RevitOSA.Caching.ElementCaching
         public string ViewportSheetName { get; set; }
         public Element MainElement { get; set; }
         public ViewFunctionalType FunctionalType { get; private set; }
+        public Level Level { get; set; }
 
         public ViewCache(View view)
         {
@@ -1929,7 +1930,20 @@ namespace RevitOSA.Caching.ElementCaching
                 Y = view.UpDirection,
                 Z = view.ViewDirection
             };
-            CropBox = new CropBoxCache(View.CropBox, Dirs);
+
+            if (View is ViewPlan)
+            {
+                Level = view.GenLevel;
+                PlanViewRange viewRange = (View as ViewPlan).GetViewRange();
+                BoundingBoxXYZ bbox = new BoundingBoxXYZ
+                {
+                    Min = new XYZ(View.CropBox.Min.X, View.CropBox.Min.Y, Level.Elevation + viewRange.GetOffset(PlanViewPlane.BottomClipPlane)),
+                    Max = new XYZ(View.CropBox.Max.X, View.CropBox.Max.Y, Level.Elevation + viewRange.GetOffset(PlanViewPlane.TopClipPlane))
+                };
+                CropBox = new CropBoxCache(bbox, Dirs);
+            }
+            else CropBox = new CropBoxCache(View.CropBox, Dirs);
+
             Scale = View.Scale;
             //UpdateViewCollectors();
             UpdateViewportSheetName();
@@ -2269,6 +2283,8 @@ namespace RevitOSA.Caching.ElementCaching
 #endif
                     {
                         Element elem = new FilteredElementCollector(doc, Schedule.Id).WhereElementIsNotElementType().First();
+                        if (sgfData.Name.Split(':').First() == "Материал")
+                            elem = doc.GetElement(elem.GetMaterialIds(false).First());
 #if R2023
                         Parameter par = elem.get_Parameter((BuiltInParameter)sgfData.Field.ParameterId.IntegerValue);
 #else

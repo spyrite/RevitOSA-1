@@ -18,6 +18,7 @@ using DocSettings = RevitOSA.Properties.Docs;
 using Autodesk.Revit.DB.Events;
 using RevitOSA.Properties;
 using Autodesk.Revit.DB.Structure;
+using System.ComponentModel;
 
 namespace RevitOSA.Executing.Drawings
 {
@@ -53,29 +54,48 @@ namespace RevitOSA.Executing.Drawings
                 failureHandlingOptions.SetForcedModalHandling(false);
                 tx.SetFailureHandlingOptions(failureHandlingOptions);
 
-                tx.Start("Переопределение видимости арматуры");
+                tx.Start("RevitOSA: Настройка отображения арматуры на активном виде");
 
-                if (inputData.SelectedElemIds.Count == 0) ReinforcePresintationDesigner.DesignForWallMainView(vc);
+                if (inputData.SelectedElemIds.Count > 0)
+                {
+                    foreach (Element elem in inputData.SelectedElemIds.Select(id => inputData.Doc.GetElement(id)))
+                        switch (elem.GetType().Name)
+                        {
+                            case "RebarContainer":
+                                ReinforcePresintationDesigner.DesignForRebarContainer(vc, elem as RebarContainer);
+                                break;
+                            case "Rebar":
+                                ReinforcePresintationDesigner.DesignForRebar(vc, elem as Rebar);
+                                break;
+                            default:
+                                if (RebarHostData.IsValidHost(elem))
+                                    ReinforcePresintationDesigner.DesignForRebarHost(vc, elem);
+                                break;
+                        }
+                }
+
                 else
                 {
-                    TaskDialog td = new TaskDialog("Отображение армирования")
+                    TaskDialog dialog = new TaskDialog("Отображение арматуры")
                     {
-                        MainInstruction = "Обнаружены выделенные элементы на активном виде. Для выбранных арматурных контейнеров, хостов будет произведено переопределение видимости арматурных стержней. Продолжить?",
-                        CommonButtons = TaskDialogCommonButtons.Yes | TaskDialogCommonButtons.No
+                        MainInstruction = "Не выделено ни одного элемента. Будет выполнена настройка отображения всей арматуры на активном виде. " +
+                                          "Все существующие линии детализации и марки будут удалены. Продолжить?",
+                        CommonButtons = TaskDialogCommonButtons.Yes | TaskDialogCommonButtons.No,
+                        DefaultButton = TaskDialogResult.No,
+                        AllowCancellation = true,
                     };
+                    TaskDialogResult dialogResult = dialog.Show();
+                    if (dialogResult == TaskDialogResult.No || dialogResult == TaskDialogResult.Cancel) return Result.Cancelled;
 
-                    TaskDialogResult result = td.Show();
-                    if (result == TaskDialogResult.Yes)
+                    vc.SetMainElementFromView();
+                    switch (vc.MainElement.Category.BuiltInCategory)
                     {
-                        List<RebarContainer> containers = (from id in inputData.SelectedElemIds
-                                                           where inputData.Doc.GetElement(id) is RebarContainer
-                                                           select inputData.Doc.GetElement(id) as RebarContainer).ToList();
-                        foreach (RebarContainer container in containers) ReinforcePresintationDesigner.DesignForRebarContainerAsSecondary(vc, container);
-
-                        List<Element> rebarHosts = (from id in inputData.SelectedElemIds
-                                                    where RebarHostData.IsValidHost(inputData.Doc.GetElement(id))
-                                                    select inputData.Doc.GetElement(id)).ToList();
-                        foreach (Element host in rebarHosts) ReinforcePresintationDesigner.DesignForRebarHostAsSecondary(vc, host);
+                        case BuiltInCategory.OST_Walls:
+                            ReinforcePresintationDesigner.DesignForWallMainView(vc);
+                            break;
+                        case BuiltInCategory.OST_Floors:
+                            ReinforcePresintationDesigner.DesignForSlabMainView(vc);
+                            break;
                     }
                 }
 

@@ -124,7 +124,8 @@ namespace RevitOSA.AppServices
                 new UnableToSendToSTDFileDueMarkNotification(),
                 new UnableToSendToSTDFileDueZoneNotification(),
                 new SendedToSTDFileOverlappingExistAndDeletedNotification(),
-                new UnableToDrawAreaReinforcementBordersNotification()
+                new UnableToDrawAreaReinforcementBordersNotification(),
+                new UnableToDesignRebarNotification(),
             };
             foreach(Notification n in userNotifications) UserNotificationIds.Add(n.Name, n.DefinitionId);
         }

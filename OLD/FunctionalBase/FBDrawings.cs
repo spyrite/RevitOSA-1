@@ -33,6 +33,7 @@ using System.Windows.Media.TextFormatting;
 using RevitOSA.Caching.ReinforcementCaching;
 using RevitOSA.Properties;
 using ElementParametersAssistant = RevitOSA.FunctionalBase.Tools.ElementParametersAssistant;
+using System.ComponentModel;
 
 namespace RevitOSA.FunctionalBase.Drawings
 {
@@ -64,20 +65,25 @@ namespace RevitOSA.FunctionalBase.Drawings
         }
         public static void DrawAreaReinforcementBorders(RebarCache rc, ViewCache vc)
         {
-            if (AnnSettings.Default.rebarBoundLineStyle_IntId != -1)
+            Document doc = rc.Rebar.Document;
+            
+            bool condition1 = rc.Shape.SimpleLine;
+            bool condition2 = !RebarTools.RebarIsOutOfViewPlane(rc, vc);
+            bool condition3 = rc.Shape.get_Parameter(BuiltInParameter.ALL_MODEL_TYPE_NAME).AsString().Contains("_Ск");
+            bool condition4 = rc.Shape.get_Parameter(BuiltInParameter.ALL_MODEL_TYPE_NAME).AsString().Contains("_Хм");
+            bool condition5 = rc.Shape.get_Parameter(BuiltInParameter.ALL_MODEL_TYPE_NAME).AsString().Contains("_СГ");
+
+            if (condition1 && condition2)
             {
-                Document doc = rc.Rebar.Document;
-                bool condition1 = rc.Shape.SimpleLine;
-                bool condition2 = !RebarTools.RebarIsOutOfViewPlane(rc, vc);
-                bool condition3 = rc.Shape.get_Parameter(BuiltInParameter.ALL_MODEL_TYPE_NAME).AsString().Contains("_Ск");
-                bool condition4 = rc.Shape.get_Parameter(BuiltInParameter.ALL_MODEL_TYPE_NAME).AsString().Contains("_Хм");
-                List<Line> lines = new List<Line>();
-                if (condition1 && condition2)
+                if (AnnSettings.Default.rebarBoundLineStyle_IntId != -1)
                 {
                     rc.Rebar.SetPresentationMode(vc.View, RebarPresentationMode.All);
                     doc.Regenerate();
-                    lines.Add(rc.CenterLineSets.First().First() as Line);
-                    lines.Add(rc.CenterLineSets.Last().First() as Line);
+                    List<Line> lines = new List<Line>
+                    {
+                        rc.CenterLineSets.First().First() as Line,
+                        rc.CenterLineSets.Last().First() as Line
+                    };
                     for (int i = 0; i < 2; i++) lines.Add(Line.CreateBound(lines[0].GetEndPoint(i), lines[1].GetEndPoint(i)));
                     foreach (Line line in lines)
                     {
@@ -88,17 +94,20 @@ namespace RevitOSA.FunctionalBase.Drawings
                         dLine.LineStyle = doc.GetElement(new ElementId((long)AnnSettings.Default.rebarBoundLineStyle_IntId));
 #endif
                     }
-                    rc.Rebar.SetPresentationMode(vc.View, RebarPresentationMode.Middle);
+                    
                 }
-                else if (condition3 || condition4)
+                else Responder.RaiseNotification(doc, NotificationName.UnableToDrawAreaReinforcementBorders, null, null);
+                rc.Rebar.SetPresentationMode(vc.View, RebarPresentationMode.Middle);
+            }
+
+            else if (condition3 || condition4 || condition5)
+            {
+                rc.Rebar.SetPresentationMode(vc.View, RebarPresentationMode.Select);
+                for (int i = 0; i < rc.Rebar.Quantity; i++)
                 {
-                    rc.Rebar.SetPresentationMode(vc.View, RebarPresentationMode.Select);
-                    for (int i = 0; i < rc.Rebar.Quantity; i++)
-                    {
-                        if (i == 0 || i == rc.Rebar.Quantity - 1 || i == (int)Math.Round(Convert.ToDouble((rc.Rebar.Quantity - 1) / 2)))
-                            rc.Rebar.SetBarHiddenStatus(vc.View, i, false);
-                        else rc.Rebar.SetBarHiddenStatus(vc.View, i, true);
-                    }
+                    if (i == 0 || i == rc.Rebar.Quantity - 1 || i == (int)Math.Round(Convert.ToDouble((rc.Rebar.Quantity - 1) / 2)))
+                        rc.Rebar.SetBarHiddenStatus(vc.View, i, false);
+                    else rc.Rebar.SetBarHiddenStatus(vc.View, i, true);
                 }
             }
         }
@@ -159,175 +168,278 @@ namespace RevitOSA.FunctionalBase.Drawings
                                   select elem as FamilySymbol).ToList().First();
             }
         }
+        
         public class ReinforcePresintationDesigner
         {
-            private static Document doc;
-            private static List<ElementId> visibleRebarIds;
-            private static List<ElementId> invisibleRebarIds;
-            private static ViewCache VC;
-            private static List<RebarCache> RCs;
-            private static List<RebarContainerCache> RCCs;
-            private static Solid viewSolid;
-            private static MRAData mra;
+            private static Document _doc;
+            private static List<ElementId> _visibleRebarIds;
+            private static List<ElementId> _invisibleRebarIds;
+            private static ViewCache _vc;
+            private static List<RebarCache> _rcs;
+            private static List<RebarContainerCache> _rccs;
+            private static Solid _viewSolid;
+            private static MRAData _mra;
 
             private class MRAData
             {
-                private RebarCache RC;
-                private MultiReferenceAnnotationType Type;
-                private MultiReferenceAnnotationOptions Opt;
-                private MultiReferenceAnnotation MRA;
-                private Dimension Dim;
-                private List<Reference> TagRefs;
+                private RebarCache _rc;
+                private MultiReferenceAnnotationType _type;
+                private MultiReferenceAnnotationOptions _opt;
+                private MultiReferenceAnnotation _mra;
+                private Dimension _dim;
+                private List<Reference> _tagRefs;
                 internal IndependentTag Tag;
                 internal XYZ TagInsertPoint;
 
                 internal MRAData(int mraTypeIntId, RebarCache rc)
                 {
-                    RC = rc;
+                    _rc = rc;
 #if R2023
-                    Type = doc.GetElement(new ElementId(mraTypeIntId)) as MultiReferenceAnnotationType;
+                    _type = _doc.GetElement(new ElementId(mraTypeIntId)) as MultiReferenceAnnotationType;
 #elif R2024
                     Type = doc.GetElement(new ElementId((long)mraTypeIntId)) as MultiReferenceAnnotationType;
 #endif
-                    Opt = new MultiReferenceAnnotationOptions(Type);
-                    Opt.SetElementsToDimension(new List<ElementId> { rc.Rebar.Id });
-                    Opt.DimensionLineDirection = rc.PrimaryData.Dir;
-                    Opt.DimensionPlaneNormal = VC.Dirs.Z;
+                    _opt = new MultiReferenceAnnotationOptions(_type);
+                    _opt.SetElementsToDimension(new List<ElementId> { rc.Rebar.Id });
+                    _opt.DimensionLineDirection = rc.PrimaryData.Dir;
+                    _opt.DimensionPlaneNormal = _vc.Dirs.Z;
                     int i = GetVisibleBarIndex();
                     Line line = (from curve in rc.CenterLineSets[i]
-                                 where curve is Line && !(curve as Line).Direction.IsAlmostEqualTo(VC.Dirs.Z)
+                                 where curve is Line && !(curve as Line).Direction.IsAlmostEqualTo(_vc.Dirs.Z)
                                  select curve as Line).ToList().First();
-                    Opt.DimensionLineOrigin = line.Evaluate(0.5, true);
-                    MRA = MultiReferenceAnnotation.Create(doc, VC.View.Id, Opt);
-                    Dim = doc.GetElement(MRA.DimensionId) as Dimension;
-                    Tag = doc.GetElement(MRA.TagId) as IndependentTag;
-                    TagInsertPoint = Opt.DimensionLineOrigin;
-                    TagRefs = Tag.GetTaggedReferences().ToList();
+                    _opt.DimensionLineOrigin = line.Evaluate(0.5, true);
+                    _mra = MultiReferenceAnnotation.Create(_doc, _vc.View.Id, _opt);
+                    _dim = _doc.GetElement(_mra.DimensionId) as Dimension;
+                    Tag = _doc.GetElement(_mra.TagId) as IndependentTag;
+                    TagInsertPoint = _opt.DimensionLineOrigin;
+                    _tagRefs = Tag.GetTaggedReferences().ToList();
                     Tag.LeaderEndCondition = LeaderEndCondition.Free;
-                    Tag.SetLeaderEnd(TagRefs.First(), TagInsertPoint);
+                    Tag.SetLeaderEnd(_tagRefs.First(), TagInsertPoint);
                 }
                 private int GetVisibleBarIndex()
                 {
-                    if (RC.Rebar.Quantity > 3)
-                        for (int i = 1; i < RC.Rebar.Quantity - 1; i++)
-                            if (!RC.Rebar.IsBarHidden(VC.View, i)) return i;
+                    if (_rc.Rebar.Quantity > 3)
+                        for (int i = 1; i < _rc.Rebar.Quantity - 1; i++)
+                            if (!_rc.Rebar.IsBarHidden(_vc.View, i)) return i;
                     return 0;
                 }
             }
 
-            public static void DesignForWallMainView(ViewCache vc)
+            public static void DesignForRebarContainer(ViewCache vc, RebarContainer container)
             {
-                Initialize(vc);
-                if (VC.MainElement != null)
+                if (_vc == null || _vc.View.Id.IntegerValue != vc.View.Id.IntegerValue)
+                    InitializeForView(vc);
+                if (_vc.MainElement != null)
                 {
-                    RCs = (from elem in VC.Collectors.Rebars select new RebarCache(elem as Rebar)).ToList();
-                    DisassembleContainersForWallsOrColumns();
-                    if (RCs.Count > 0)
+                    RebarContainerCache rcc = new RebarContainerCache(container);
+                    HideInvisibleRebarContanerItems(rcc);
+                    if (rcc.Host.Id.IntegerValue != vc.MainElement.Id.IntegerValue)
+                        SetRebarSecondaryGraphics(rcc.Elem);
+                }
+                else Responder.RaiseNotification(_doc, NotificationName.UnableToDesignRebarNotification, new List<ElementId> { vc.View.Id }, null);
+            }
+            public static void DesignForRebar(ViewCache vc, Rebar rebar)
+            {
+                if (_vc == null || _vc.View.Id.IntegerValue != vc.View.Id.IntegerValue)
+                    InitializeForView(vc);
+                if (_vc.MainElement != null)
+                {
+                    RebarCache rc = new RebarCache(rebar);
+
+                    if (rc.Host.Id.IntegerValue != _vc.MainElement.Id.IntegerValue) SetRebarSecondaryGraphics(rc.Rebar);
+                    else if (RebarIsVisible(rc))
+                    {
+                        if (rc.Rebar.Quantity > 2) DrawAreaReinforcementBorders(rc, _vc);
+                        CreateRebarTags(rc, _vc);
+                    }
+                    else _vc.View.HideElements(new List<ElementId> { rc.Rebar.Id });
+                }
+                else Responder.RaiseNotification(_doc, NotificationName.UnableToDesignRebarNotification, new List<ElementId> { vc.View.Id }, null);
+            }
+            public static void DesignForRebarHost(ViewCache vc, Element host)
+            {
+                if (_vc == null || _vc.View.Id.IntegerValue != vc.View.Id.IntegerValue)
+                    InitializeForView(vc);
+                if (_vc.MainElement != null)
+                {
+                    _rcs = (from rebar in RebarHostData.GetRebarHostData(host).GetRebarsInHost() select new RebarCache(rebar)).ToList();
+                    if (_rcs.Count > 0)
                     {
                         DivideVisibleInvisibleRebarIds();
-                        if (invisibleRebarIds.Count > 0) VC.View.HideElements(invisibleRebarIds);
+                        if (_invisibleRebarIds.Count > 0) _vc.View.HideElements(_invisibleRebarIds);
                         HideInvisibleRebarContanerItems(null);
 
-                        ElementFilter filter = new ElementIdSetFilter(visibleRebarIds);
-                        List<ElementId> mainRebarIds = VC.MainElement.GetDependentElements(filter).ToList();
+                        foreach (RebarCache rc in _rcs.Where(rc => _visibleRebarIds.Contains(rc.Rebar.Id)))
+                            if (rc.Host.Id.IntegerValue != _vc.MainElement.Id.IntegerValue) SetRebarSecondaryGraphics(rc.Rebar);
+                            else
+                            {
+                                CreateRebarTags(rc, _vc);
+                                if (AnnSettings.Default.rebarBoundLineStyle_IntId != -1 && rc.Rebar.Quantity > 2) DrawAreaReinforcementBorders(rc, _vc);
+                            }
+                    }
+
+                    List<RebarContainer> containers = RebarHostData.GetRebarHostData(host).GetRebarContainersInHost().ToList();
+                    foreach (RebarContainer container in containers) DesignForRebarContainer(vc, container);
+                }
+                else Responder.RaiseNotification(_doc, NotificationName.UnableToDesignRebarNotification, new List<ElementId> { vc.View.Id }, null);
+            }
+
+
+            public static void DesignForWallMainView(ViewCache vc)
+            {
+                InitializeForView(vc);
+                if (_vc.MainElement != null)
+                {
+                    DeleteExistLinesAndTags();
+                    DisassembleContainersForWallsOrColumns();
+                    _rcs = (from elem in _vc.Collectors.Rebars
+                            where elem is Rebar
+                            select new RebarCache(elem as Rebar)).ToList();
+                    if (_rcs.Count > 0)
+                    {
+                        DivideVisibleInvisibleRebarIds();
+                        if (_invisibleRebarIds.Count > 0) _vc.View.HideElements(_invisibleRebarIds);
+                        
+                        ElementFilter filter = new ElementIdSetFilter(_visibleRebarIds);
+                        List<ElementId> mainRebarIds = _vc.MainElement.GetDependentElements(filter).ToList();
                         if (mainRebarIds.Count > 0)
                         {
-                            List<RebarCache> mainRCs = (from id in mainRebarIds select new RebarCache(doc.GetElement(id) as Rebar)).ToList();
-                            if (AnnSettings.Default.rebarBoundLineStyle_IntId != -1)
+                            List<RebarCache> mainRCs = (from id in mainRebarIds select new RebarCache(_doc.GetElement(id) as Rebar)).ToList();
+                            foreach (RebarCache rc in mainRCs)
                             {
-                                foreach (RebarCache rc in mainRCs)
-                                {
-
-                                    if (rc.Rebar.Quantity > 2) DrawAreaReinforcementBorders(rc, VC);
-                                    CreateRebarTags(rc, VC);
-                                }
+                                if (rc.Rebar.Quantity > 2) DrawAreaReinforcementBorders(rc, _vc);
+                                CreateRebarTags(rc, _vc);
                             }
-                            else Responder.RaiseNotification(doc, NotificationName.UnableToDrawAreaReinforcementBorders, null, null);
+                            foreach (Element elem in _vc.Collectors.Rebars.Excluding(mainRebarIds)
+                                    .WherePasses(new ElementClassFilter(typeof(RebarInSystem), true)))
+                                SetRebarSecondaryGraphics(elem);
+                        }
+                    }
 
-                            foreach (Element elem in VC.Collectors.Rebars.Excluding(mainRebarIds).UnionWith(VC.Collectors.Containers)) SetRebarSecondaryGraphics(elem);
+                    _rccs = (from elem in _vc.Collectors.Containers
+                             where elem is RebarContainer
+                             select new RebarContainerCache(elem as RebarContainer)).ToList();
+                    if (_rccs.Count > 0)
+                    {
+                        foreach (RebarContainerCache rcc in _rccs)
+                        {
+                            HideInvisibleRebarContanerItems(rcc);
+                            SetRebarSecondaryGraphics(rcc.Elem);
                         }
                     }
                 }
+                else Responder.RaiseNotification(_doc, NotificationName.UnableToDesignRebarNotification, new List<ElementId> { vc.View.Id }, null);
             }
-            public static void DesignForRebarContainerAsSecondary(ViewCache vc, RebarContainer container)
+            public static void DesignForSlabMainView(ViewCache vc)
             {
-                Initialize(vc);
-                HideInvisibleRebarContanerItems(new List<RebarContainer> { container });
-                SetRebarSecondaryGraphics(container);
-            }
-
-            public static void DesignForRebarHostAsSecondary(ViewCache vc, Element host)
-            {
-                if (RebarHostData.IsValidHost(host))
+                InitializeForView(vc);
+                if (_vc.MainElement != null)
                 {
-                    Initialize(vc);
-                    RCs = (from rebar in RebarHostData.GetRebarHostData(host).GetRebarsInHost() select new RebarCache(rebar)).ToList();
-                    if (RCs.Count > 0)
+                    DeleteExistLinesAndTags();
+                    _rcs = (from elem in _vc.Collectors.Rebars
+                            where elem is Rebar
+                            select new RebarCache(elem as Rebar)).ToList();
+                    if (_rcs.Count > 0)
                     {
                         DivideVisibleInvisibleRebarIds();
-                        if (invisibleRebarIds.Count > 0) VC.View.HideElements(invisibleRebarIds);
-                        HideInvisibleRebarContanerItems(null);
-                        foreach (RebarCache rc in RCs) SetRebarSecondaryGraphics(rc.Rebar);
+                        if (_invisibleRebarIds.Count > 0) _vc.View.HideElements(_invisibleRebarIds);
+
+                        ElementFilter filter = new ElementIdSetFilter(_visibleRebarIds);
+                        List<ElementId> mainRebarIds = _vc.MainElement.GetDependentElements(filter).ToList();
+                        if (mainRebarIds.Count > 0)
+                        {
+                            List<RebarCache> mainRCs = (from id in mainRebarIds select new RebarCache(_doc.GetElement(id) as Rebar)).ToList();
+                            foreach (RebarCache rc in mainRCs)
+                            {
+                                if (rc.Rebar.Quantity > 2) DrawAreaReinforcementBorders(rc, _vc);
+                                CreateRebarTags(rc, _vc);
+                            }
+
+                            foreach (Element elem in _vc.Collectors.Rebars.Excluding(mainRebarIds)
+                                .WherePasses(new ElementClassFilter(typeof(RebarInSystem), true))
+                                .UnionWith(_vc.Collectors.Containers)) SetRebarSecondaryGraphics(elem);
+                        }
                     }
-                    List<RebarContainer> containers = RebarHostData.GetRebarHostData(host).GetRebarContainersInHost().ToList();
-                    foreach (RebarContainer container in containers) DesignForRebarContainerAsSecondary(vc, container);
+                }
+                else Responder.RaiseNotification(_doc, NotificationName.UnableToDesignRebarNotification, new List<ElementId> { vc.View.Id }, null);
+            }
+
+            public static void CreateRebarTags(RebarCache rc, ViewCache vc)
+            {
+                bool condition = !rc.Shape.get_Parameter(BuiltInParameter.ALL_MODEL_TYPE_NAME).AsString().Contains("_Ш");
+                if (condition)
+                {
+                    if (rc.Rebar.Quantity == 1 && AnnSettings.Default.rebarTagType_Single_IntId != 0) TagsCreator.CreateRebarTag(vc, rc);
+
+                    else if (rc.Rebar.Quantity > 3 && AnnSettings.Default.rebarTagType_Arrows1_IntId != 0)
+                    {
+                        _mra = new MRAData(AnnSettings.Default.rebarTagType_Arrows1_IntId, rc);
+                        _mra.Tag.TagHeadPosition = _mra.TagInsertPoint;
+                        _mra.Tag.LeaderEndCondition = LeaderEndCondition.Free;
+                    }
+
+                    else if (rc.Rebar.Quantity < 4 && AnnSettings.Default.rebarTagType_Arrows2_IntId != 0)
+                    {
+                        _mra = new MRAData(AnnSettings.Default.rebarTagType_Arrows2_IntId, rc);
+                        _mra.Tag.TagHeadPosition = _mra.TagInsertPoint;
+                    }
                 }
             }
-        
 
-            private static void Initialize(ViewCache vc)
+            private static void InitializeForView(ViewCache vc)
             {
-                VC = vc;
-                doc = VC.View.Document;
-                visibleRebarIds = new List<ElementId>();
-                VC.SetMainElementFromView();
-                viewSolid = VC.CropBox.CreateBoxSolid(VC.CropBox.Dims.H / 2);
+                _vc = vc;
+                _doc = _vc.View.Document;
+                _visibleRebarIds = new List<ElementId>();
+                _invisibleRebarIds = new List<ElementId>();
+                _vc.SetMainElementFromView();
+                _viewSolid = _vc.CropBox.CreateBoxSolid(_vc.CropBox.Dims.H / 2);
             }
             private static void DisassembleContainersForWallsOrColumns()
             {
                 ElementFilter filter = new LogicalOrFilter(StructureElementFilters.Walls, StructureElementFilters.Columns);
-                if (filter.PassesFilter(VC.MainElement))
+                if (filter.PassesFilter(_vc.MainElement))
                 {
-                    List<ElementId> containerIds = VC.MainElement.GetDependentElements(RebarFilters.Containers).ToList();
+                    List<ElementId> containerIds = _vc.MainElement.GetDependentElements(RebarFilters.Containers).ToList();
                     if (containerIds.Count > 0)
                     {
-                        RebarContainerAssistant.Disassemble(doc, containerIds, false);
-                        doc.Regenerate();
-                        VC.UpdateViewCollectors();
-                        RCs = (from elem in VC.Collectors.Rebars select new RebarCache(elem as Rebar)).ToList();
+                        RebarContainerAssistant.Disassemble(_doc, containerIds, false);
+                        _doc.Regenerate();
+                        _vc.UpdateViewCollectors();
                     }
                 }
             }
+
+            private static bool RebarIsVisible(RebarCache rc)
+            {
+                List<Curve> centerLines = rc.CenterLineSets.First();
+                foreach (Curve line in centerLines)
+                    if (_viewSolid.IntersectWithCurve(line, null).Count() > 0)
+                        return true;
+                return false;
+            }
             private static void DivideVisibleInvisibleRebarIds()
             {
-                foreach (RebarCache rc in RCs)
+                foreach (RebarCache rc in _rcs)
                 {
-                    List<Curve> centerLines = rc.CenterLineSets.First();
-                    foreach(Curve line in centerLines) 
-                        if (viewSolid.IntersectWithCurve(line, null).Count() > 0) { visibleRebarIds.Add(rc.Rebar.Id); break; }
-                }       
-                invisibleRebarIds = (from rc in RCs where !visibleRebarIds.Contains(rc.Rebar.Id) select rc.Rebar.Id).ToList();
+                    if (RebarIsVisible(rc)) _visibleRebarIds.Add(rc.Rebar.Id);
+                    else _invisibleRebarIds.Add(rc.Rebar.Id);
+                }
             }
-            private static void HideInvisibleRebarContanerItems(List<RebarContainer> containers)
+            private static void HideInvisibleRebarContanerItems(RebarContainerCache rcc)
             {
-                if (containers == null) RCCs = (from elem in VC.Collectors.Containers select new RebarContainerCache(elem as RebarContainer)).ToList();
-                else RCCs = (from container in containers select new RebarContainerCache(container)).ToList();
-
-                foreach (RebarContainerCache rcc in RCCs)
+                for (int i = 0; i < rcc.RCICs.Count; i++)
                 {
-                    for (int i = 0; i < rcc.RCICs.Count; i++)
-                    {
-                        RebarCache rcic = rcc.RCICs[i];
-                        bool hideItem = true;
-                        foreach (Curve line in rcic.PrimaryData.CenterLines)
-                            if (viewSolid.IntersectWithCurve(line, null).Count() > 0) { hideItem = false; break; }
-                        rcc.Elem.SetItemHiddenStatus(VC.View, i, hideItem);
-                    }
+                    RebarCache rcic = rcc.RCICs[i];
+                    bool hideItem = true;
+                    foreach (Curve line in rcic.PrimaryData.CenterLines)
+                        if (_viewSolid.IntersectWithCurve(line, null).Count() > 0) { hideItem = false; break; }
+                    rcc.Elem.SetItemHiddenStatus(_vc.View, i, hideItem);
                 }
             }
             private static void SetRebarSecondaryGraphics(Element elem)
             {
-                OverrideGraphicSettings rebOverrides = VC.View.GetElementOverrides(elem.Id);
+                OverrideGraphicSettings rebOverrides = _vc.View.GetElementOverrides(elem.Id);
                 rebOverrides.SetHalftone(true);
                 rebOverrides.SetSurfaceForegroundPatternVisible(false);
                 rebOverrides.SetSurfaceBackgroundPatternVisible(false);
@@ -335,30 +447,18 @@ namespace RevitOSA.FunctionalBase.Drawings
                 rebOverrides.SetCutBackgroundPatternVisible(false);
                 rebOverrides.SetProjectionLineWeight(2);
                 rebOverrides.SetProjectionLinePatternId(new ElementId(AnnSettings.Default.rebarHiddenPattern_IntId));
-                VC.View.SetElementOverrides(elem.Id, rebOverrides);
+                _vc.View.SetElementOverrides(elem.Id, rebOverrides);
             }
-            public static void CreateRebarTags(RebarCache rc, ViewCache VC)
+            
+            private static void DeleteExistLinesAndTags()
             {
-                bool condition = !rc.Shape.get_Parameter(BuiltInParameter.ALL_MODEL_TYPE_NAME).AsString().Contains("_Ш");
-                if (condition)
-                {
-                    if (rc.Rebar.Quantity == 1 && AnnSettings.Default.rebarTagType_Single_IntId != 0) TagsCreator.CreateRebarTag(VC, rc);
-
-                    else if (rc.Rebar.Quantity > 3 && AnnSettings.Default.rebarTagType_Arrows1_IntId != 0)
-                    {
-                        mra = new MRAData(AnnSettings.Default.rebarTagType_Arrows1_IntId, rc);
-                        mra.Tag.TagHeadPosition = mra.TagInsertPoint;
-                        mra.Tag.LeaderEndCondition = LeaderEndCondition.Free;
-                    }
-
-                    else if (rc.Rebar.Quantity < 4 && AnnSettings.Default.rebarTagType_Arrows2_IntId != 0)
-                    {
-                        mra = new MRAData(AnnSettings.Default.rebarTagType_Arrows2_IntId, rc);
-                        mra.Tag.TagHeadPosition = mra.TagInsertPoint;
-                    }
-                }
+                ElementFilter filter = new ElementMulticategoryFilter(
+                    new List<BuiltInCategory> { BuiltInCategory.OST_Lines, BuiltInCategory.OST_RebarTags, BuiltInCategory.OST_MultiReferenceAnnotations }, false);
+                List<ElementId> idsToDelete = new FilteredElementCollector(_doc, _vc.View.Id).WherePasses(filter).ToElementIds().ToList();
+                if (idsToDelete.Any()) _doc.Delete(idsToDelete);
             }
         }
+
         public class TagsCreator : AnnotationCreator
         {
             private static GeometryCache.Directions dirs;
@@ -1863,17 +1963,17 @@ namespace RevitOSA.FunctionalBase.Drawings
                 hostMark = hostFull.First().get_Parameter(BuiltInParameter.ALL_MODEL_MARK).AsString();
                 foreach (Element hostPart in hostFull)
                 {
-                    memberIds.Add(hostPart.Id);
+                    if (hostPart.AssemblyInstanceId == ElementId.InvalidElementId) memberIds.Add(hostPart.Id);
                     if (hostPart is FamilyInstance) 
                     {
                         foreach (ElementId id in (hostPart as FamilyInstance).GetSubComponentIds())
-                        {
-                            memberIds.Add(id);
+                        {                            
                             Element sub = doc.GetElement(id);
+                            if (sub.AssemblyInstanceId == ElementId.InvalidElementId) memberIds.Add(id);
                             if (sub is FamilyInstance)
                             {
                                 List<ElementId> subIds = (sub as FamilyInstance).GetSubComponentIds().ToList();
-                                if (subIds != null) memberIds.AddRange(subIds);
+                                if (subIds != null) memberIds.AddRange(subIds.Where(subId => doc.GetElement(subId).AssemblyInstanceId == ElementId.InvalidElementId));
                             }
                         }
                     }
@@ -1881,20 +1981,20 @@ namespace RevitOSA.FunctionalBase.Drawings
                     RebarHostData rhd = RebarHostData.GetRebarHostData(hostPart);
                     foreach (Rebar rebar in rhd.GetRebarsInHost())
                     {
-                        memberIds.Add(rebar.Id);
+                        if (rebar.AssemblyInstanceId == ElementId.InvalidElementId) memberIds.Add(rebar.Id);
                         for (int i = 0; i < 2; i++)
                         {
                             ElementId couplerId = rebar.GetCouplerId(i);
                             if (couplerId != ElementId.InvalidElementId)
                             {
-                                memberIds.Add(couplerId);
+                                if (doc.GetElement(couplerId).AssemblyInstanceId == ElementId.InvalidElementId) memberIds.Add(couplerId);
                                 SetPMarkConstructionValue(couplerId);
                             }
                         }
                     }
                     foreach (RebarContainer container in rhd.GetRebarContainersInHost())
                     {
-                        memberIds.Add(container.Id);
+                        if (container.AssemblyInstanceId == ElementId.InvalidElementId) memberIds.Add(container.Id);
                         if (StructureElementFilters.Walls.PassesFilter(hostPart) || StructureElementFilters.Columns.PassesFilter(hostPart))
                             SetMarkForColumnOrWallContainers(container);
 
@@ -1903,12 +2003,12 @@ namespace RevitOSA.FunctionalBase.Drawings
 
                     foreach (Element ci in new ExtractingTools.ConcreteInsertExtractor(doc, hostPart).ToElements())
                     {
-                        memberIds.Add(ci.Id);
+                        if (ci.AssemblyInstanceId == ElementId.InvalidElementId) memberIds.Add(ci.Id);
                         SetPMarkConstructionValue(ci.Id);
                         List<ElementId> subIds = (ci as FamilyInstance).GetSubComponentIds().ToList();
                         foreach (ElementId subId in subIds)
                         {
-                            memberIds.Add(subId);
+                            if (doc.GetElement(subId).AssemblyInstanceId == ElementId.InvalidElementId) memberIds.Add(subId);
                             SetPMarkConstructionValue(subId);
                         }
                     }
@@ -2081,7 +2181,7 @@ namespace RevitOSA.FunctionalBase.Drawings
                 {
                     XYZ placementPoint = new XYZ(-180 / 304.8, 95 / 304.8, 0);
 #if R2023
-                    textNote = TextNote.Create(doc, vsc.Sheet.Id, placementPoint, string.Empty, new ElementId(AnnSettings.Default.textNoteType_IntId));
+                    textNote = TextNote.Create(doc, vsc.Sheet.Id, placementPoint, "Примечание", new ElementId(AnnSettings.Default.textNoteType_IntId));
 #else
                     textNote = TextNote.Create(doc, vsc.Sheet.Id, placementPoint, "Примечание", new ElementId((long)AnnSettings.Default.textNoteType_IntId));
 #endif

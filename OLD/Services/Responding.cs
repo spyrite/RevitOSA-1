@@ -14,7 +14,8 @@ namespace RevitOSA.CoreResponding
         UnableToSendToSTDFileDueMark,
         UnableToSendToSTDFileDueZone,
         SendedToSTDFileOverlappingExistAndDeleted,
-        UnableToDrawAreaReinforcementBorders
+        UnableToDrawAreaReinforcementBorders,
+        UnableToDesignRebarNotification
     }
 
     internal class Notification
@@ -100,6 +101,17 @@ namespace RevitOSA.CoreResponding
             MessageText = "Не будут прорисованы границы зон раскладки арматурных стержей. Не задан тип в 'Настройках параметров аннотаций'.";
             Definition = FailureDefinition.CreateFailureDefinition(DefinitionId, FailureSeverity.Warning, MessageText);
             Name = NotificationName.UnableToDrawAreaReinforcementBorders;
+        }
+    }
+    internal class UnableToDesignRebarNotification : Notification
+    {
+        internal UnableToDesignRebarNotification()
+        {
+            GUID = new Guid("1152446D-BA30-4656-B342-ADC107EE2C27");
+            DefinitionId = new FailureDefinitionId(GUID);
+            MessageText = "Невозможно переопределить графику арматуры. Не определен 'главный элемент' текущего вида.";
+            Definition = FailureDefinition.CreateFailureDefinition(DefinitionId, FailureSeverity.Warning, MessageText);
+            Name = NotificationName.UnableToDesignRebarNotification;
         }
     }
 

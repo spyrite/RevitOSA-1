@@ -3491,6 +3491,9 @@ namespace RevitOSA.FunctionalBase.Tools
                 List<object> keyValuePair = GetParameterKeyValuePairAsList(mainHost, pp_Number_OfCol);
                 inheritParameters.Add(keyValuePair.First(), keyValuePair.Last());
             }
+            //Размер_Отметка расположения
+            if (Properties.ElementParametersAssistant.Default.p_Dims_Elevation_AllowToSetValue)
+                otherParameters.Add(p_Dims_Elevation, null);
         }
 
         private static void FillOtherParametersDict()
