@@ -18,7 +18,11 @@ using AnnSettings = RevitOSA.CoreSettings.Properties.Annotations;
 using ReinfSettings = RevitOSA.CoreSettings.Properties.Reinforcement;
 using ModelSettings = RevitOSA.CoreSettings.Properties.Modelling;
 using Autodesk.Revit.DB.Architecture;
+
+#if R2023 || R2024 || R2025
 using static Autodesk.Revit.DB.SpecTypeId;
+#endif
+
 using Autodesk.Revit.DB.Structure;
 
 #if COMPANY_FP

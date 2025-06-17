@@ -18,8 +18,22 @@ using AnnSettings = RevitOSA.CoreSettings.Properties.Annotations;
 using ReinfSettings = RevitOSA.CoreSettings.Properties.Reinforcement;
 using ModelSettings = RevitOSA.CoreSettings.Properties.Modelling;
 using Autodesk.Revit.DB.Architecture;
+
+#if R2023 || R2024 || R2025
 using static Autodesk.Revit.DB.SpecTypeId;
+#endif
+
+#if COMPANY_FP
+using RevitOSA.CoreSettings.ResourcesFP;
+using static RevitOSA.CoreSettings.ResourcesFP.RevitParameters;
+
+#elif COMPANY_OLP
+using static RevitOSA.CoreSettings.ResourcesOLP.RevitParameters;
+using RevitOSA.CoreSettings.ResourcesOLP;
 using Autodesk.Revit.DB.Structure;
+
+#else
+#endif
 
 #if COMPANY_FP
 using RevitOSA.CoreSettings.ResourcesFP;

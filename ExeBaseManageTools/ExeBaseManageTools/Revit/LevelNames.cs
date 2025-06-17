@@ -14,7 +14,11 @@ using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
 using System.Xml.Linq;
+
+#if REVIT2023 || REVIT2024 || REVIT2025
 using static Autodesk.Revit.DB.SpecTypeId;
+#endif
+
 using static RevitOSA.CoreSettings.ResourcesOLP.RevitParameters;
 using Settings = RevitOSA.ExeBaseManageTools.Properties.LevelNames;
 
