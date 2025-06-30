@@ -177,7 +177,8 @@ namespace RevitOSA.Caching.ElementCaching
         {
             Solid catchSolid = GeometryTools.GetScaledSolid(Elem, 20);
             PartitionIds = new List<ElementId>();
-            foreach (Document doc in docs) PartitionIds.AddRange(new ExtractingTools.PartitionExtractor(doc, catchSolid).ToElementIds());
+            foreach (Document doc in docs) 
+                PartitionIds.AddRange(new ExtractingTools.PartitionExtractor(doc, GeometryTools.GetSolidInTargetDoc(catchSolid, Elem.Document, doc)).ToElementIds());
         }
         public void GetPartitionAttachments(List<Document> docs)
         {
@@ -193,14 +194,18 @@ namespace RevitOSA.Caching.ElementCaching
                     if (catchSolid != null) 
                     {
                         List<Element> partitions = new List<Element>();
-                        foreach (Document doc in docs) partitions.AddRange(new ExtractingTools.PartitionExtractor(doc, PartitionIds, catchSolid).ToElements());
-                        foreach (Element elem in partitions)
+                        foreach (Document doc in docs) partitions.AddRange(new ExtractingTools.PartitionExtractor(doc, PartitionIds,
+                            GeometryTools.GetSolidInTargetDoc(catchSolid, Elem.Document, doc)).ToElements());
+                        foreach (Element part in partitions)
                         {
-                            PartitionCache pCache = new PartitionCache(elem);
+                            PartitionCache pCache = new PartitionCache(part);
+                            Transform transform = Transform.CreateTranslation(BasePoint.GetProjectBasePoint(part.Document).SharedPosition 
+                                - BasePoint.GetProjectBasePoint(Elem.Document).SharedPosition);
+
                             List<XYZ> checkPoints = new List<XYZ>()
                             {
-                                pCache.Geom.Origins.CenterStartBottom - pCache.Geom.Dirs.X * 20 / 304.8 + pCache.Geom.Dirs.Z * 20/304.8,
-                                pCache.Geom.Origins.CenterEndBottom + pCache.Geom.Dirs.X * 20 / 304.8 + pCache.Geom.Dirs.Z * 20 / 304.8
+                                transform.OfPoint(pCache.Geom.Origins.CenterStartBottom - pCache.Geom.Dirs.X * 20 / 304.8 + pCache.Geom.Dirs.Z * 20/304.8),
+                                transform.OfPoint(pCache.Geom.Origins.CenterEndBottom + pCache.Geom.Dirs.X * 20 / 304.8 + pCache.Geom.Dirs.Z * 20 / 304.8)
                             };
                             foreach (XYZ point in checkPoints)
                             {

@@ -36,9 +36,7 @@ namespace RevitOSA.FunctionalBase.SteelDetails
             public XYZ Origin;
             public XYZ Normal;
             public Line Axis;
-#pragma warning disable CS0649 // Полю "ConcreteInsertsCreator.CIGroupCheckData.HostFace" нигде не присваивается значение, поэтому оно всегда будет иметь значение по умолчанию null.
             public PlanarFace HostFace;
-#pragma warning restore CS0649 // Полю "ConcreteInsertsCreator.CIGroupCheckData.HostFace" нигде не присваивается значение, поэтому оно всегда будет иметь значение по умолчанию null.
         }
 
         private static Document doc;

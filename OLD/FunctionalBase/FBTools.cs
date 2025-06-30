@@ -542,8 +542,9 @@ namespace RevitOSA.FunctionalBase.Tools
                     CompoundStructure cs = elemType.GetCompoundStructure();
                     foreach (CompoundStructureLayer layer in cs.GetLayers())
                     {
-                        Material material = doc.GetElement(layer.MaterialId) as Material;
-                        materialNames.Add(material.Name);
+                        if (doc.GetElement(layer.MaterialId) is Material material)
+                            materialNames.Add(material.Name);
+                        else continue;
                     }
                 }
             }
@@ -1783,13 +1784,28 @@ namespace RevitOSA.FunctionalBase.Tools
 
             if (solid == null) solid = geometry.Find(geom => (geom is Solid) && ((geom as Solid).Volume > 0)) as Solid;
 
-            XYZ sourceBasePoint = (new FilteredElementCollector(elem.Document).OfCategory(BuiltInCategory.OST_ProjectBasePoint).FirstElement() as BasePoint).Position;
-            XYZ targetBasePoint = (new FilteredElementCollector(targetDoc).OfCategory(BuiltInCategory.OST_ProjectBasePoint).FirstElement() as BasePoint).Position;
-            Transform transform = Transform.CreateTranslation(targetBasePoint - sourceBasePoint);
-            solid = SolidUtils.CreateTransformed(solid, transform);
+            BasePoint sourceBasePoint = BasePoint.GetProjectBasePoint(elem.Document);
+            BasePoint targetBasePoint = BasePoint.GetProjectBasePoint(targetDoc);
 
+            Transform transform = Transform.CreateTranslation(sourceBasePoint.SharedPosition - targetBasePoint.SharedPosition);
+            solid = SolidUtils.CreateTransformed(solid, transform);
             return solid;
         }
+
+        public static Solid GetSolidInTargetDoc(Solid solid, Document sourceDoc, Document targetDoc)
+        {
+            //BasePoint sourceBasePoint = (new FilteredElementCollector(sourceDoc).OfCategory(BuiltInCategory.OST_ProjectBasePoint).FirstElement() as BasePoint);
+            //BasePoint targetBasePoint = (new FilteredElementCollector(targetDoc).OfCategory(BuiltInCategory.OST_ProjectBasePoint).FirstElement() as BasePoint);
+
+            BasePoint sourceBasePoint = BasePoint.GetProjectBasePoint(sourceDoc);
+            BasePoint targetBasePoint = BasePoint.GetProjectBasePoint(targetDoc);
+
+            Transform transform = Transform.CreateTranslation(sourceBasePoint.SharedPosition - targetBasePoint.SharedPosition);
+            solid = SolidUtils.CreateTransformed(solid, transform);
+            return solid;
+        }
+
+
         public static Solid GetClonedSolidForComplicateFI(FamilyInstance fi)
         {
             Document doc = fi.Document;

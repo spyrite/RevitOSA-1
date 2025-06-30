@@ -47,6 +47,7 @@ namespace RevitOSA.Executing.Drawings
         {
             InputData inputData = new InputData(commandData);
             ViewCache vc = new ViewCache(inputData.View);
+            ReinforcePresintationDesigner designer = new ReinforcePresintationDesigner(ref vc);
 
             using (Transaction tx = new Transaction(inputData.Doc))
             {
@@ -62,14 +63,14 @@ namespace RevitOSA.Executing.Drawings
                         switch (elem.GetType().Name)
                         {
                             case "RebarContainer":
-                                ReinforcePresintationDesigner.DesignForRebarContainer(vc, elem as RebarContainer);
+                                designer.DesignForRebarContainer(elem as RebarContainer);
                                 break;
                             case "Rebar":
-                                ReinforcePresintationDesigner.DesignForRebar(vc, elem as Rebar);
+                                designer.DesignForRebar(elem as Rebar);
                                 break;
                             default:
                                 if (RebarHostData.IsValidHost(elem))
-                                    ReinforcePresintationDesigner.DesignForRebarHost(vc, elem);
+                                    designer.DesignForRebarHost(elem);
                                 break;
                         }
                 }
@@ -87,14 +88,13 @@ namespace RevitOSA.Executing.Drawings
                     TaskDialogResult dialogResult = dialog.Show();
                     if (dialogResult == TaskDialogResult.No || dialogResult == TaskDialogResult.Cancel) return Result.Cancelled;
 
-                    vc.SetMainElementFromView();
                     switch (vc.MainElement.Category.BuiltInCategory)
                     {
                         case BuiltInCategory.OST_Walls:
-                            ReinforcePresintationDesigner.DesignForWallMainView(vc);
+                            designer.DesignForWallMainView();
                             break;
                         case BuiltInCategory.OST_Floors:
-                            ReinforcePresintationDesigner.DesignForSlabMainView(vc);
+                            designer.DesignForSlabMainView();
                             break;
                     }
                 }
