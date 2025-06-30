@@ -18,7 +18,13 @@ using AnnSettings = RevitOSA.CoreSettings.Properties.Annotations;
 using ReinfSettings = RevitOSA.CoreSettings.Properties.Reinforcement;
 using ModelSettings = RevitOSA.CoreSettings.Properties.Modelling;
 using Autodesk.Revit.DB.Architecture;
+using RevitOSA.CoreSettings.ResourcesFP;
+
+
+#if R2023 || R2024 || R2025
 using static Autodesk.Revit.DB.SpecTypeId;
+#endif
+
 using Autodesk.Revit.DB.Structure;
 
 #if COMPANY_FP
@@ -57,9 +63,10 @@ namespace RevitOSA.CoreMain.Caching
 #if COMPANY_FP
             if (elem.get_Parameter(Guid.Parse(p_Identity_Zone)) != null) Zone = elem.get_Parameter(Guid.Parse(p_Identity_Zone)).AsString();
             if (elem.get_Parameter(Guid.Parse(p_Identity_Section)) != null) Section = elem.get_Parameter(Guid.Parse(p_Identity_Section)).AsString();
+            if (ElementParametersAssistant.IsParameterExistAndHasValue(elem, pp_BClass)) BClass = elem.GetParameters(pp_BClass).First().AsString();
 #endif
 
-            if (ElementParametersAssistant.IsParameterExistAndHasValue(elem, pp_BClass)) BClass = elem.GetParameters(pp_BClass).First().AsString();
+
             if (RebarHostData.IsValidHost(elem)) ExistReinfData = RebarHostData.GetRebarHostData(elem);
             GetSheetSetNames();
             Geom = new GeometryCache(elem);
@@ -88,6 +95,7 @@ namespace RevitOSA.CoreMain.Caching
         {
             if (Zone != null)
             {
+#if COMPANY_FP
                 ResourceSet zonesAndSheetSets = ElemZoneToSheetSet.ResourceManager.GetResourceSet(CultureInfo.CurrentCulture, true, true);
                 foreach (DictionaryEntry entry in zonesAndSheetSets)
                 {
@@ -100,6 +108,7 @@ namespace RevitOSA.CoreMain.Caching
                         break;
                     }
                 }
+#endif
                 if (SheetSetNames == null) SheetSetNames = "КЖ;КЖ.И";
             }
         }

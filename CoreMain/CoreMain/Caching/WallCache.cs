@@ -20,7 +20,7 @@ using Autodesk.Revit.DB.Architecture;
 using RevitOSA.CoreSettings.ResourcesFP;
 using static RevitOSA.CoreSettings.ResourcesFP.RevitParameters;
 
-#elif COMPANY_FP
+#elif COMPANY_OLP
 using static RevitOSA.CoreSettings.ResourcesOLP.RevitParameters;
 using RevitOSA.CoreSettings.ResourcesOLP;
 
