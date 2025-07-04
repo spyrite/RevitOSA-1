@@ -144,25 +144,20 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Remove="Resources\**" />
     <Compile Remove="Revit\Commands\**" />
-    <EmbeddedResource Remove="Resources\**" />
     <EmbeddedResource Remove="Revit\Commands\**" />
-    <None Remove="Resources\**" />
     <None Remove="Revit\Commands\**" />
-    <Page Remove="Resources\**" />
     <Page Remove="Revit\Commands\**" />
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="ricaun.Revit.UI" Version="*" />
-    <PackageReference Include="ricaun.Revit.Mvvm" Version="*" />
+    <PackageReference Include="MahApps.Metro" Version="1.6.5" />
+    <PackageReference Include="Microsoft.Xaml.Behaviors.Wpf" Version="1.1.19" />
+    <PackageReference Include="Prism.Core" Version="8.1.97" />
+    <PackageReference Include="Revit.Async" Version="2.0.1" />
   </ItemGroup>
 
   <!-- Fody -->
-  <ItemGroup>
-    <PackageReference Include="PropertyChanged.Fody" Version="3.*" IncludeAssets="build; compile" PrivateAssets="all" />
-  </ItemGroup>
   <PropertyGroup>
     <WeaverConfiguration>
       <Weavers>
@@ -180,6 +175,21 @@
   <ItemGroup>
     <ProjectReference Include="..\CoreMain\CoreMain\CoreMain.csproj" />
     <ProjectReference Include="..\CoreSettings\CoreSettings\CoreSettings.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="Properties\ReplaceFamilyByFamily.Designer.cs">
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>ReplaceFamilyByFamily.settings</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Properties\ReplaceFamilyByFamily.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>ReplaceFamilyByFamily.Designer.cs</LastGenOutput>
+    </None>
   </ItemGroup>
 
 </Project>

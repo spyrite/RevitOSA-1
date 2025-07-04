@@ -16,10 +16,9 @@ namespace RevitOSA.TestDrive
     [Transaction(TransactionMode.Manual)]
     public class Command10 : IExternalCommand
     {
-        const string path = "D:\\p.smirnov_RevitProjects\\2019\\";
+
         private int _selectedIdsCount;
         private int _lostDataCount;
-
 
         private struct LostData
         {
@@ -31,7 +30,7 @@ namespace RevitOSA.TestDrive
         {
             InputData inputData = new(commandData);
 
-            string sourceDocPath = inputData.App.Documents.Cast<Document>().Select(d => d.PathName).ToList().Find(p => p.Contains("OLDTEMP"));
+            string sourceDocPath = inputData.App.Documents.Cast<Document>().Select(d => d.PathName).ToList().Find(p => p.Contains("!!!BACKUP"));
             if (sourceDocPath != null)
             {
                 Document sourceDoc = inputData.App.OpenDocumentFile(sourceDocPath);
@@ -83,7 +82,7 @@ namespace RevitOSA.TestDrive
                         lostDatas.Add(lostData);*/
 
                         //Для семейства "Прямая + П + Г"
-                        Parameter par2 = elem.GetParameters("b").FirstOrDefault();
+                        /*Parameter par2 = elem.GetParameters("b").FirstOrDefault();
                         Parameter par3 = elem.GetParameters("c").FirstOrDefault();
                         Parameter par4 = elem.GetParameters("Привязка по центру").FirstOrDefault();
                         Parameter par5 = elem.GetParameters("Засечка").FirstOrDefault();
@@ -107,6 +106,49 @@ namespace RevitOSA.TestDrive
                         lostData.ParValues[par12.Definition.Name] = par12.AsInteger();
                         lostData.ParValues[par13.Definition.Name] = par13.AsInteger();
                         lostData.ParValues[par14.Definition.Name] = par14.AsDouble();
+                        lostDatas.Add(lostData);*/
+
+                        //Для семейства E-SUM - 04 - Арматурные выпуски вразбежку (Г-ки)
+                        Parameter par1 = elem.GetParameters("ТолщинаСтены").FirstOrDefault();
+                        Parameter par2 = elem.GetParameters("ШагВертАрм").FirstOrDefault();
+                        Parameter par3 = elem.GetParameters("А").FirstOrDefault();
+                        Parameter par4 = elem.GetParameters("Б").FirstOrDefault();
+                        Parameter par5 = elem.GetParameters("КлассБетонаСтены").FirstOrDefault();
+                        Parameter par6 = elem.GetParameters("РасстДоАрмСетки").FirstOrDefault();
+                        Parameter par7 = elem.GetParameters("ДлинаЛапки").FirstOrDefault();
+                        Parameter par8 = elem.GetParameters("ДлинаЛапки2ряд").FirstOrDefault();
+                        Parameter par9 = elem.GetParameters("ДлинаЛапкиТорца").FirstOrDefault();
+                        Parameter par10 = elem.GetParameters("Разница длин").FirstOrDefault();
+                        Parameter par11 = elem.GetParameters("КорректДлиныВыпуска").FirstOrDefault();
+                        Parameter par12 = elem.GetParameters("КорректДлиныВыпуска2ряд").FirstOrDefault();
+                        Parameter par13 = elem.GetParameters("КорректДлиныВыпускаТорца").FirstOrDefault();
+                        Parameter par14 = elem.GetParameters("КорректКоличВертСтержней").FirstOrDefault();
+                        Parameter par15 = elem.GetParameters("КорректКоличВертСтержней2ряд").FirstOrDefault();
+                        Parameter par16 = elem.GetParameters("СчитатьУсилТорцаВертНачало").FirstOrDefault();
+                        Parameter par17 = elem.GetParameters("СчитатьУсилТорцаВертКонец").FirstOrDefault();
+                        Parameter par18 = elem.GetParameters("ВклДиаметрДеталь3").FirstOrDefault();
+                        Parameter par19 = elem.GetParameters("Бетон_Для_Удельного_расхода").FirstOrDefault();
+
+                        LostData lostData = new() { Id = id, ParValues = [] };
+                        lostData.ParValues[par1.Definition.Name] = par1.AsDouble();
+                        lostData.ParValues[par2.Definition.Name] = par2.AsDouble();
+                        lostData.ParValues[par3.Definition.Name] = par3.AsDouble();
+                        lostData.ParValues[par4.Definition.Name] = par4.AsDouble();
+                        lostData.ParValues[par5.Definition.Name] = par5.AsDouble();
+                        lostData.ParValues[par6.Definition.Name] = par6.AsDouble();
+                        lostData.ParValues[par7.Definition.Name] = par7.AsDouble();
+                        lostData.ParValues[par8.Definition.Name] = par8.AsDouble();
+                        lostData.ParValues[par9.Definition.Name] = par9.AsDouble();
+                        lostData.ParValues[par10.Definition.Name] = par10.AsDouble();
+                        lostData.ParValues[par11.Definition.Name] = par11.AsDouble();
+                        lostData.ParValues[par12.Definition.Name] = par12.AsDouble();
+                        lostData.ParValues[par13.Definition.Name] = par13.AsDouble();
+                        lostData.ParValues[par14.Definition.Name] = par14.AsInteger();
+                        lostData.ParValues[par15.Definition.Name] = par15.AsInteger();
+                        lostData.ParValues[par16.Definition.Name] = par16.AsInteger();
+                        lostData.ParValues[par17.Definition.Name] = par17.AsInteger();
+                        lostData.ParValues[par18.Definition.Name] = par18.AsInteger();
+                        lostData.ParValues[par19.Definition.Name] = par19.AsDouble();
                         lostDatas.Add(lostData);
                     }
                 }
