@@ -166,6 +166,11 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>PrimaryBeamSecondaryBeamConnetion.settings</DependentUpon>
     </Compile>
+    <Compile Update="Properties\ConnectRailings.Designer.cs">
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>ConnectRailings.settings</DependentUpon>
+    </Compile>
     <Compile Update="Resources\ColumnBaseConnetion.Designer.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
@@ -202,6 +207,10 @@
     <None Update="Properties\PrimaryBeamSecondaryBeamConnetion.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>PrimaryBeamSecondaryBeamConnetion.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="Properties\ConnectRailings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>ConnectRailings.Designer.cs</LastGenOutput>
     </None>
   </ItemGroup>
 

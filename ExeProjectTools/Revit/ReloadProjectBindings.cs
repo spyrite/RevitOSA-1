@@ -69,7 +69,7 @@ namespace RevitOSA.ExeProjectTools
             _failedPPD = new Dictionary<string, string>();
 
             //Перезагрузка
-            using (Transaction tx = new(doc, "RevitOSA: Перезагрузка параметров"))
+            /*using (Transaction tx = new(doc, "RevitOSA: Перезагрузка параметров"))
             {
                 FailureHandlingOptions failureOpt = tx.GetFailureHandlingOptions();
                 failureOpt.SetForcedModalHandling(false);
@@ -96,7 +96,7 @@ namespace RevitOSA.ExeProjectTools
                 }
 
                 tx.Commit();
-            }
+            }*/
 
             if (_failedPPD.Any())
             {
