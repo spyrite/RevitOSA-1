@@ -38,6 +38,7 @@ using Autodesk.Revit.DB.Structure;
 #if COMPANY_FP
 using RevitOSA.CoreSettings.ResourcesFP;
 using static RevitOSA.CoreSettings.ResourcesFP.RevitParameters;
+using Autodesk.Revit.DB.Structure;
 
 #elif COMPANY_FP
 using static RevitOSA.CoreSettings.ResourcesOLP.RevitParameters;

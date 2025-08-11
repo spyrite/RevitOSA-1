@@ -3,17 +3,19 @@ using Autodesk.Revit.DB;
 using Autodesk.Revit.DB.Structure;
 using Autodesk.Revit.UI;
 using RevitOSA.Caching.ElementCaching;
+using RevitOSA.CoreResponding;
 using RevitOSA.Executing.Common;
 using RevitOSA.Executing.SelectionTools;
 using RevitOSA.Forms.PrivateSettings;
 using RevitOSA.FunctionalBase.Reinforcement;
 using RevitOSA.FunctionalBase.SteelDetails;
 using RevitOSA.FunctionalBase.Tools;
-using RevitOSA.CoreResponding;
 using System.CodeDom;
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
+using Rebar = Autodesk.Revit.DB.Structure.Rebar;
 
 namespace RevitOSA.Executing.Structure
 {
@@ -140,7 +142,11 @@ namespace RevitOSA.Executing.Structure
           ElementSet elements)
         {
             InputData inputData = new InputData(commandData);
-            try { SetElemIds.RebarsOrContainersThenHostByUser(inputData); } catch { return Result.Cancelled; }
+            inputData.SelectedElemId = null;
+
+            if (!inputData.SelectedElemIds.Any()) 
+                try { SetElemIds.RebarsOrContainersThenHostByUser(inputData); } 
+                catch { return Result.Cancelled; }
 
             //List<RebarContainerParameters> RCPs = Caching.ExtractingTools.ExtractRCPs(doc, null, uidoc);
             //List<ElementId> allConcreteIds = new ExtractingTools.ConcreteExtractor(doc).ToElementIds();
@@ -165,12 +171,21 @@ namespace RevitOSA.Executing.Structure
                 tx.Commit();
             }*/
 
-            List<Rebar> rebars = (from id in inputData.SelectedElemIds
+            /*List<Rebar> rebars = (from id in inputData.SelectedElemIds
                                   where inputData.Doc.GetElement(id) is Rebar
                                   select inputData.Doc.GetElement(id) as Rebar).ToList();
             List < ElementId > containerIds = (from id in inputData.SelectedElemIds
                                                where inputData.Doc.GetElement(id) is RebarContainer
-                                               select id).ToList();
+                                               select id).ToList();*/
+
+            List<ElementId> rebarIds = inputData.SelectedElemIds.FindAll(id => inputData.Doc.GetElement(id) is Rebar);
+            List<ElementId> containerIds = inputData.SelectedElemIds.FindAll(id => inputData.Doc.GetElement(id) is RebarContainer);
+
+            if (!rebarIds.Any() & !containerIds.Any()) { return Result.Cancelled; }
+
+            if (inputData.SelectedElemId == null)
+                try { SetElemIds.HostByUser(inputData); }
+                catch { return Result.Cancelled; }
 
             using (Transaction tx = new Transaction(inputData.Doc))
             {
@@ -179,7 +194,8 @@ namespace RevitOSA.Executing.Structure
                 tx.SetFailureHandlingOptions(failureOpt);
 
                 tx.Start("Обновление хоста для арматурных стержней, контейнеров");
-                foreach (Rebar rebar in rebars) rebar.SetHostId(inputData.Doc, inputData.SelectedElemId);
+                //foreach (Rebar rebar in rebars) rebar.SetHostId(inputData.Doc, inputData.SelectedElemId);
+                foreach (ElementId rebarId in rebarIds) (inputData.Doc.GetElement(rebarId) as Rebar).SetHostId(inputData.Doc, inputData.SelectedElemId);
                 RebarContainerAssistant.SetNewHost(inputData.Doc, inputData.SelectedElemId, containerIds);
                 tx.Commit();
             }

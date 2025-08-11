@@ -9,8 +9,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using RevitOSA.CoreMain.Caching;
-//using RevitOSA.ExeReinforcementTools.Forms;
-//using System.Windows.Forms;
+using RevitOSA.ExeReinforcementTools.Views;
+using RevitOSA.ExeReinforcementTools.ViewModels;
 
 namespace RevitOSA.ExeReinforcementTools.Revit
 {
@@ -31,11 +31,8 @@ namespace RevitOSA.ExeReinforcementTools.Revit
                     message = "Выбранные арматурные стержни относятся к разным хостам. Сборка контейнеров в таких случаях не поддерживается.";
                     return Result.Failed;
                 }
-                /*using (ContainerSettingsForm form = new ContainerSettingsForm(Modes.RebarSet))
-                {
-                    DialogResult result = form.ShowDialog();
-                    if (result == DialogResult.Cancel) return Result.Cancelled;
-                }*/
+
+                if (new RebarContainerParametersView(new RebarContainerParametersVM()).ShowDialog() != true) return Result.Cancelled;
             }
             else if (!SelectedElemsAreHostsOrAIs(inputData))
             {

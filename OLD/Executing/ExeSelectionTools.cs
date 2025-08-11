@@ -262,6 +262,11 @@ namespace RevitOSA.Executing.SelectionTools
             inputData.SelectedElemIds = new List<ElementId>();
             foreach (Reference inputRef in inputRefs) inputData.SelectedElemIds.Add(inputRef.ElementId);
         }
+        internal static void HostByUser(InputData inputData)
+        {
+            Reference hostRef = inputData.UISel.PickObject(ObjectType.Element, new HostSelectionFilter(), "Выберите один хост для арматурного контейнера");
+            inputData.SelectedElemId = hostRef.ElementId;
+        }
         internal static void HostsByUser(InputData inputData)
         {
             List<Reference> inputRefs = inputData.UISel.PickObjects(ObjectType.Element, new HostSelectionFilter(),

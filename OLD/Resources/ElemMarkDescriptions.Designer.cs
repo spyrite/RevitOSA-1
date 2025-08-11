@@ -151,6 +151,15 @@ namespace RevitOSA.Resources {
         }
         
         /// <summary>
+        ///   Ищет локализованную строку, похожую на каркаса пространственного плитного;каркасов пространственных плитных;Каркас пространственный плитный;Каркасы пространственные плитные.
+        /// </summary>
+        internal static string КпП {
+            get {
+                return ResourceManager.GetString("КпП", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Ищет локализованную строку, похожую на каркаса поддерживающего ростверка ;каркасов поддерживающих ростверка;Каркас поддерживающий ростверка;Каркасы поддерживающие ростверка.
         /// </summary>
         internal static string КпР {
@@ -201,6 +210,15 @@ namespace RevitOSA.Resources {
         internal static string КрР {
             get {
                 return ResourceManager.GetString("КрР", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на каркас стены;каркасов стен;Каркас стеновой;Каркасы стеновые.
+        /// </summary>
+        internal static string КрС {
+            get {
+                return ResourceManager.GetString("КрС", resourceCulture);
             }
         }
         
@@ -309,6 +327,15 @@ namespace RevitOSA.Resources {
         internal static string Сшл {
             get {
                 return ResourceManager.GetString("Сшл", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Ищет локализованную строку, похожую на фундаментной плиты монолитной;фундаментных плит монолитных;Фундаментная плита монолитная;Фундаментные плиты монолитные.
+        /// </summary>
+        internal static string Фпм {
+            get {
+                return ResourceManager.GetString("Фпм", resourceCulture);
             }
         }
     }
