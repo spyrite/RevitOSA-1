@@ -23,7 +23,7 @@ namespace RevitOSA.ExeReinforcementTools.Views
     {
         public RebarContainerParametersView(RebarContainerParametersVM vm)
         {
-            InitializeComponent();
+            //InitializeComponent();
             DataContext = vm;
         }
 

@@ -36,7 +36,7 @@ namespace RevitOSA.ExeReinforcementTools.Revit
 
 #if R2023
             List<int> parentIdIntegerValues = (from rc in rcs
-                                               select rc.ParentId.Value).Distinct().ToList();
+                                               select rc.ParentId.IntegerValue).Distinct().ToList();
 #else
             List<int> parentIdIntegerValues = (from rc in rcs
                                                select (int)rc.ParentId.IntegerValue).Distinct().ToList();
@@ -46,7 +46,7 @@ namespace RevitOSA.ExeReinforcementTools.Revit
             {
 #if R2023 || R2024 || R2025
                 List<RebarCache> rcSet = (from rc in rcs
-                                          where rc.ParentId.Value == idInt
+                                          where rc.ParentId.IntegerValue == idInt
                                           select rc).ToList();
 #else
                 List<RebarCache> rcSet = (from rc in rcs
