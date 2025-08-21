@@ -38,11 +38,13 @@ namespace RevitOSA.ExeProjectTools.Revit
             }
 
             TaskDialogResult dialogReuslt = TaskDialog.Show("RevitOSA: Перезагрузка параметров", 
-                "Внимание! Будет выполнена перезагрузка параметров проекта для категории Несущая арматура. " +
+                "Внимание! Будет выполнена перезагрузка параметров проекта для категории Несущая арматура (только параметры _типа_). " +
                 "Данная операция может занять длительное время. Желаете продолжить?", 
                 TaskDialogCommonButtons.Yes | TaskDialogCommonButtons.No, TaskDialogResult.No);
 
             if (dialogReuslt == TaskDialogResult.No) { return Result.Cancelled; }
+
+            int startTime = DateTime.Now.Hour * 60 + DateTime.Now.Minute;
 
             //Сбор данных по параметрам проекта
             _ppDatas = [];
@@ -50,7 +52,7 @@ namespace RevitOSA.ExeProjectTools.Revit
             var iterator = map.ForwardIterator();
             iterator.Reset();
             while (iterator.MoveNext()) 
-                if (iterator.Current is ElementBinding)
+                if (iterator.Current is TypeBinding)
                     _ppDatas.Add(new ProjectParameterData(iterator));
 
 
@@ -63,7 +65,7 @@ namespace RevitOSA.ExeProjectTools.Revit
                 return Result.Cancelled;
             }
 
-            foreach (ProjectParameterData ppd in _ppDatas) ppd.GetSavedValues();
+            foreach (ProjectParameterData ppd in _ppDatas) ppd.SaveValues();
 
             _succeededPPDs = [];
             _failedPPDs = [];
@@ -115,8 +117,10 @@ namespace RevitOSA.ExeProjectTools.Revit
                 tx.Commit();
             }
 
+            int endTime = DateTime.Now.Hour * 60 + DateTime.Now.Minute;
+
             if (_failedPPDs.Any()) ShowFailedDialog();
-            else TaskDialog.Show("RevitOSA: Перезагрузка параметров", "Все параметры проекта успешно перезагружены.");
+            else TaskDialog.Show("RevitOSA: Перезагрузка параметров", $"Все параметры проекта успешно перезагружены. Затраченное время: {endTime-startTime} мин.");
 
             return Result.Succeeded;
         }

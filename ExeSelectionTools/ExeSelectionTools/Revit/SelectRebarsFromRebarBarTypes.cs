@@ -25,12 +25,18 @@ namespace RevitOSA.ExeSelectionTools.Revit
 
             if (!_selectedIds.Any()) { return Result.Cancelled; }
 
+            List<Element> rebarBarTypes = [.. new FilteredElementCollector(_doc, _selectedIds).OfClass(typeof(RebarBarType)).ToElements()];
             List<ElementId> rebarIds = [];
             ElementFilter rebarFilter = new ElementClassFilter(typeof(Rebar));
-            foreach (RebarBarType barType in new FilteredElementCollector(_doc, _selectedIds).OfClass(typeof(RebarBarType)))
+            
+            foreach (RebarBarType barType in rebarBarTypes)
                 rebarIds.AddRange(barType.GetDependentElements(rebarFilter));
 
-            
+            if (rebarIds.Any())
+                TaskDialog.Show("RevitOSA: Выбор арматуры", $"Обнаружены экземпляры арматурных стержней в количестве: {rebarIds.Count}" +
+                                $" для выбранных типовв в количестве {rebarBarTypes.Count}.");
+            else
+                TaskDialog.Show("RevitOSA: Выбор арматуры", "Экземпляры арматурных стержней  для выбранных типов не обнаружены.");
 
             return Result.Succeeded;
         }

@@ -36,11 +36,12 @@ namespace RevitOSA.ExeProjectTools.Revit
                 .Select(cat => (BuiltInCategory)cat.Id.IntegerValue)];
         }
 
-        public void GetSavedValues()
+        public void SaveValues()
         {
             SavedValues =
             new FilteredElementCollector(Doc)
             .WherePasses(new ElementMulticategoryFilter(Cats))
+            .WhereElementIsElementType()
             .Where(elem => elem.get_Parameter(Definition) != null)
             .ToDictionary(elem => elem.Id, elem => GetParameterValue(elem.get_Parameter(Definition)));
         }
