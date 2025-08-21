@@ -2357,7 +2357,12 @@ namespace RevitOSA.Caching.ElementCaching
                                      where visibleFields[i].FieldId.IntegerValue == field.FieldId.IntegerValue
                                      select i).First();
                         for (int i = 0; i < tsd.NumberOfRows; i++)
-                            calculatedValues.Add(Schedule.GetCellText(SectionType.Body, i, nCol2), Schedule.GetCellText(SectionType.Body, i, nCol1));
+                        {
+                            string key = Schedule.GetCellText(SectionType.Body, i, nCol2);
+                            if (!calculatedValues.Keys.Contains(key))
+                                calculatedValues.Add(key, Schedule.GetCellText(SectionType.Body, i, nCol1));
+                        }    
+                            
                         calculatedValuesDicts.Add(sgf.FieldId, calculatedValues);
                     }
 
