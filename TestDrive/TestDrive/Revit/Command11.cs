@@ -21,7 +21,20 @@ namespace RevitOSA.TestDrive
         {
             InputData inputData = new(commandData);
 
-            Element elem = inputData.Doc.GetElement(new ElementId(37575451));
+            using(Transaction tx = new(inputData.Doc, "TEMP"))
+            {
+                tx.Start();
+
+                foreach (ElementId id in inputData.SelectedElemIds)
+                {
+                    Element elem = inputData.Doc.GetElement(id);
+                    elem.get_Parameter(new System.Guid("b6e73342-b6cd-42c5-86c5-64b04b5b88de")).Set(elem.get_Parameter(BuiltInParameter.SHEET_NUMBER).AsString());
+                }
+
+                tx.Commit();
+            }
+
+            
 
             return Result.Succeeded;
         }

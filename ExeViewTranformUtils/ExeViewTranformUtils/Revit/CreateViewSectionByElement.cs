@@ -12,7 +12,7 @@ namespace RevitOSA.ExeViewTranformUtils.Revit
     [Transaction(TransactionMode.Manual)]
     public class CreateViewSectionByElement : IExternalCommand
     {
-        private const string viewFamilyTypeName = "1П_Изделия_Лестничные марши_Опалубка";
+        private const string viewFamilyTypeName = "1П_Изделия_Плиты шахт лифтов_Опалубка";
 
         private UIDocument _uidoc;
         private Document _doc;
@@ -22,25 +22,28 @@ namespace RevitOSA.ExeViewTranformUtils.Revit
             _uidoc = commandData.Application.ActiveUIDocument;
             _doc = _uidoc.Document;
             
-            ElementId selectedId = _uidoc.Selection.GetElementIds().FirstOrDefault();
-            if (selectedId == null ) { return Result.Cancelled; }
+            List<ElementId> selectedIds = [.. _uidoc.Selection.GetElementIds()];
+            if (!selectedIds.Any() ) { return Result.Cancelled; }
 
-            Element selectedElem = _doc.GetElement(selectedId);
+            List<Element> selectedElems = [.. selectedIds.Select(id => _doc.GetElement(id))];
+
             ElementId viewFamilyTypeId = new FilteredElementCollector(_doc).OfClass(typeof(ViewFamilyType)).
                 Where(x => x.get_Parameter(BuiltInParameter.ALL_MODEL_TYPE_NAME).AsString() == viewFamilyTypeName).FirstOrDefault()?.Id;
 
-            if (viewFamilyTypeId == null || selectedElem.get_BoundingBox(null) == null) { return Result.Cancelled; }
+            if (viewFamilyTypeId == null || selectedElems.FindAll(elem => elem.get_BoundingBox(null) == null).Any()) { return Result.Cancelled; }
 
-            BoundingBoxXYZ bbox = selectedElem.get_BoundingBox(null).GetExtendedBBox(50);
-            bbox.Transform = Transform.CreateReflection(Plane.CreateByNormalAndOrigin(XYZ.BasisZ, 
-                new XYZ(0, 0, bbox.Min.Z + (bbox.Max.Z - bbox.Min.Z)/2 ) ));
+            List<BoundingBoxXYZ> bboxes = selectedElems.Select(elem => elem.get_BoundingBox(null).GetExtendedBBox(50)).ToList();
+            foreach (BoundingBoxXYZ bbox in bboxes)
+                bbox.Transform = Transform.CreateReflection(Plane.CreateByNormalAndOrigin(XYZ.BasisZ, 
+                    new XYZ(0, 0, bbox.Min.Z + (bbox.Max.Z - bbox.Min.Z)/2 ) ));
             
 
             using (Transaction tx = new(_doc, "RevitOSA: Создание сечения"))
             {
                 tx.Start();
 
-                ViewSection view = ViewSection.CreateDetail(_doc, viewFamilyTypeId, bbox);
+                foreach (BoundingBoxXYZ bbox in bboxes)
+                    ViewSection.CreateDetail(_doc, viewFamilyTypeId, bbox);
 
                 tx.Commit();
             }
