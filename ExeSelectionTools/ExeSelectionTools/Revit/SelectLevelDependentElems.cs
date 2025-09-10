@@ -36,10 +36,10 @@ namespace RevitOSA.ExeSelectionTools
                                            select elem.Id);
             }
 
-            inputData.UISel.SetElementIds(levelDependentIds);
+            if (levelDependentIds.Any()) { inputData.UISel.SetElementIds(levelDependentIds); return Result.Succeeded; }
+            else { TaskDialog.Show("RevitOSA - Выбор зависимых от уровня элементов", "Зависимые от выбранного уровня элементы не найдены.");  return Result.Cancelled; }
 
-            return Result.Succeeded;
-        }
+            }
 
         private bool IsElemBelongToLevel(Element elem, ElementId lvlId)
         {

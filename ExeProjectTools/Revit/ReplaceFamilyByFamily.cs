@@ -115,7 +115,8 @@ namespace RevitOSA.ExeProjectTools.Revit
 
                 tx.Start();
 
-                Element.ChangeTypeId(Doc, [.. _lostDatas.Select(data => data.Id)], ViewModel.SelectedSym.Id);
+                var test = Element.ChangeTypeId(Doc, [.. _lostDatas.Select(data => data.Id)], ViewModel.SelectedSym.Id);
+                Doc.Regenerate();
 
                 foreach (LostData lostData in _lostDatas)
                 {

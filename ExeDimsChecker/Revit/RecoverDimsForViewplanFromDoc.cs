@@ -14,8 +14,8 @@ using static RevitOSA.ExeDimsChecker.Resources.DataStructs;
 
 namespace RevitOSA.ExeDimsChecker.Revit
 {
-    [Transaction(TransactionMode.Manual)]
-    public class RecoverDimsForElementFromLink : IExternalCommand
+    [Transaction (TransactionMode.Manual)]
+    public class RecoverDimsForViewplanFromDoc
     {
         private readonly ElementFilter dimsFilter = new LogicalAndFilter([new ElementClassFilter(typeof(Dimension)), new ElementClassFilter(typeof(SpotDimension), true)]);
         public static Document SourceDoc { get; set; }
@@ -62,7 +62,7 @@ namespace RevitOSA.ExeDimsChecker.Revit
                     return Result.Cancelled;
                 }
 
-                List<DimData> dimDatas = sourceElem.GetDependentElements(dimsFilter).Select(id => new DimData { Id = id, ViewId = SourceDoc.GetElement(id).OwnerViewId}).ToList();
+                List<DimData> dimDatas = sourceElem.GetDependentElements(dimsFilter).Select(id => new DimData { Id = id, ViewId = SourceDoc.GetElement(id).OwnerViewId }).ToList();
                 CopyPasteOptions opt = new();
                 _failedElemIds = [];
 
@@ -74,7 +74,7 @@ namespace RevitOSA.ExeDimsChecker.Revit
                     {
                         if (SourceDoc.GetElement(dimData.ViewId) is View sourceView && inputData.Doc.GetElement(dimData.ViewId) is View targetView)
                         {
-                            ElementTransformUtils.CopyElements(sourceView, [ dimData.Id ], targetView, null, opt);
+                            ElementTransformUtils.CopyElements(sourceView, [dimData.Id], targetView, null, opt);
                         }
                         else _failedElemIds.Add(dimData.Id);
                     }
@@ -90,5 +90,6 @@ namespace RevitOSA.ExeDimsChecker.Revit
 
             return Result.Cancelled;
         }
+
     }
 }
