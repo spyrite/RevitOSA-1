@@ -1,4 +1,5 @@
 ﻿using Autodesk.Revit.DB;
+using MahApps.Metro.Controls;
 using RevitOSA.ExeFamilyManageTools.Revit;
 using System;
 using System.Collections.Generic;
@@ -16,7 +17,7 @@ using System.Windows.Shapes;
 
 namespace RevitOSA.ExeFamilyManageTools.Views
 {
-    public partial class InputPrefixView : Window
+    public partial class InputPrefixView : MetroWindow
     {
         public InputPrefixView()
         {
