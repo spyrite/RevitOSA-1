@@ -186,6 +186,11 @@
 	  <Compile Update="Forms\ElementTransferSettingsForm.cs">
 	    <SubType>Form</SubType>
 	  </Compile>
+	  <Compile Update="Properties\CopyElementsWithDimsAngTags.Designer.cs">
+	    <DesignTimeSharedInput>True</DesignTimeSharedInput>
+	    <AutoGen>True</AutoGen>
+	    <DependentUpon>CopyElementsWithDimsAngTags.settings</DependentUpon>
+	  </Compile>
 	  <Compile Update="Resources\FamilyNamePrefixes.Designer.cs">
 	    <DependentUpon>FamilyNamePrefixes.resx</DependentUpon>
 	    <DesignTime>True</DesignTime>
@@ -198,6 +203,13 @@
 	    <LastGenOutput>FamilyNamePrefixes.Designer.cs</LastGenOutput>
 	    <Generator>PublicResXFileCodeGenerator</Generator>
 	  </EmbeddedResource>
+	</ItemGroup>
+
+	<ItemGroup>
+	  <None Update="Properties\CopyElementsWithDimsAngTags.settings">
+	    <Generator>SettingsSingleFileGenerator</Generator>
+	    <LastGenOutput>CopyElementsWithDimsAngTags.Designer.cs</LastGenOutput>
+	  </None>
 	</ItemGroup>
 
 </Project>

@@ -23,12 +23,12 @@ namespace RevitOSA.ExeDimsChecker.Views
         public SelectDocumentView()
         {
             InitializeComponent();
-            ComboBox1.ItemsSource = Revit.RecoverDimsForElementFromLink.AllDocs.ToDictionary(doc => doc.PathName);
+            ComboBox1.ItemsSource = Revit.RecoverDimsForSlabFromLink.AllDocs.ToDictionary(doc => doc.PathName);
         }
 
         private void OK_Button_Click(object sender, RoutedEventArgs e)
         {
-            Revit.RecoverDimsForElementFromLink.SourceDoc = (Document)ComboBox1.SelectedValue ;
+            Revit.RecoverDimsForSlabFromLink.SourceDoc = (Document)ComboBox1.SelectedValue ;
             DialogResult = true;
             Close();
         }
