@@ -173,4 +173,19 @@
     <Reference Include="Microsoft.VisualBasic" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Compile Update="Properties\AddPartialSchedulePars.Designer.cs">
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>AddPartialSchedulePars.settings</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Properties\AddPartialSchedulePars.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>AddPartialSchedulePars.Designer.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+
 </Project>

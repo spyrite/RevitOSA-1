@@ -56,13 +56,21 @@ namespace RevitOSA.ExeFamilyManageTools.Revit
 
                 foreach (string parName in CutAngleParameterNames)
                 {
+#if R2023 || R2024 || R2025
+                    try { fm.AddParameter(parName, GroupTypeId.Geometry, SpecTypeId.Angle, true); }
+#else
                     try { fm.AddParameter(parName, BuiltInParameterGroup.PG_GEOMETRY, ParameterType.Angle, true); }
+#endif
                     catch { _failedParNames.Add(parName); }
                 }
 
                 foreach (string parName in CutLengthParameterNames)
                 {
+#if R2023 || R2024 || R2025
+                    try { fm.AddParameter(parName, new ForgeTypeId(), SpecTypeId.Length, true); }
+#else
                     try { fm.AddParameter(parName, BuiltInParameterGroup.INVALID, ParameterType.Length, true); }
+#endif
                     catch { _failedParNames.Add(parName); }
                 }
 
