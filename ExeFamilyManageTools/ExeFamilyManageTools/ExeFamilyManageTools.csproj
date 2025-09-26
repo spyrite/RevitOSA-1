@@ -179,6 +179,18 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>AddPartialSchedulePars.settings</DependentUpon>
     </Compile>
+    <Compile Update="Resources\FamilyParameterDescriptions.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>FamilyParameterDescriptions.resx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Update="Resources\FamilyParameterDescriptions.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>FamilyParameterDescriptions.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
   </ItemGroup>
 
   <ItemGroup>

@@ -58,7 +58,7 @@
                    VerticalAlignment="Center"
                    Margin="20,0,0,0" 
                    TextWrapping="Wrap"
-                   Text="Введите cуффикс параметра ..._НЕ в составе... :"/>
+                   Text="Введите cуффикс параметра ..._НЕ в составе... начиная со строчной (маленькой) буквы:"/>
 
         <TextBox Grid.Row="3"
                   x:Name="TextBox2"

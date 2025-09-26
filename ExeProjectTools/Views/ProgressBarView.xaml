@@ -1,0 +1,47 @@
+﻿<Window x:Class="RevitOSA.ExeProjectTools.Views.ProgressBarView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:RevitOSA.ExeProjectTools.Views"
+        xmlns:viewmodels="clr-namespace:RevitOSA.ExeProjectTools.ViewModels"
+        mc:Ignorable="d"
+        d:DataContext="{d:DesignInstance Type=viewmodels:ProgressBarVM}"
+        Title="Прогресс выполнения операции" Height="150" Width="550"
+        ResizeMode="NoResize">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center"
+                    Margin="10,0,0,0">
+            <TextBlock Text="Выполняется операция: "/>
+            <TextBlock Text="удаление элементов"
+                       FontWeight="Bold"/>
+        </StackPanel>
+
+        <ProgressBar Grid.Row="1"
+                     Margin="10,10,10,10"/>
+
+        <StackPanel Grid.Row="2"
+            Orientation="Horizontal"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Center"
+            Margin="10,0,0,0">
+            <TextBlock Text="Обработано: "/>
+            <TextBlock Text="0"
+                       FontWeight="Bold"/>
+            <TextBlock Text=" из "/>
+            <TextBlock Text="0"
+                       FontWeight="Bold"/>
+            <TextBlock Text=" элементов"/>
+        </StackPanel>
+
+    </Grid>
+</Window>

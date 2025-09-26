@@ -87,7 +87,7 @@ namespace RevitOSA.ExeFamilyManageTools.Revit
                 tx.Commit();
             }          
 
-            if (_failedParNames.Any()) MessageBox.Show("Не удалось добавить следующие параметры:\n" + _failedParNames);
+            if (_failedParNames.Any()) MessageBox.Show("Не удалось добавить следующие параметры:\n" + string.Join(", ", _failedParNames));
 
             return Result.Succeeded;
         }
