@@ -1,0 +1,260 @@
+﻿<mah:MetroWindow x:Class="RevitOSA.ExeFamilyManageTools.Views.AddPartialScheduleParsView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:mah="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
+        xmlns:local="clr-namespace:RevitOSA.ExeFamilyManageTools.Views"
+        xmlns:viewmodels="clr-namespace:RevitOSA.ExeFamilyManageTools.ViewModels"
+        mc:Ignorable="d"
+        d:DataContext="{d:DesignInstance Type=viewmodels:AddPartialScheduleParsVM}"
+        Title="Открепление элемента от общего состава по спецификациям" Height="340" 
+        Width="700"
+        ShowInTaskbar="False" WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize">
+
+    <mah:MetroWindow.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Controls.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Fonts.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Colors.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Accents/Blue.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Accents/BaseLight.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Controls.AnimatedTabControl.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </mah:MetroWindow.Resources>
+
+    <Grid>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="130"/>
+            <RowDefinition/>
+            <RowDefinition Height="50"/>
+        </Grid.RowDefinitions>
+
+        <GroupBox Grid.Row="0"
+                  Header="Имена параметров отдельно специфицируемого элемента"
+                  Margin="5,10,5,5">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="30"/>
+                    <RowDefinition/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Row="0" Grid.Column="0"
+                           FontSize="14"
+                           HorizontalAlignment="Stretch"
+                           VerticalAlignment="Center"
+                           Margin="20,0,20,0" 
+                           TextWrapping="Wrap"
+                           Text="Префикс параметров"/>
+
+
+                <TextBox Grid.Row="1" Grid.Column="0"
+                      x:Name="TextBox1"
+                      Margin="20,10,20,10"
+                      VerticalContentAlignment="Center"
+                      HorizontalContentAlignment="Stretch"
+                      Text="{Binding Path=ParametersPrefix}">
+                        <TextBox.ToolTip>
+                            <ToolTip Background="#F1F2F7">
+                                <TextBlock Text="{Binding Path=ParametersPrefixToolTip}"
+                                   Width="300"
+                                   TextWrapping="Wrap"/>
+                            </ToolTip>
+                        </TextBox.ToolTip>
+                </TextBox>
+
+                <TextBlock Grid.Row="0" Grid.Column="1"
+                           FontSize="14"
+                           HorizontalAlignment= "Stretch"
+                           VerticalAlignment="Center"
+                           Margin="20,0,20,0" 
+                           TextWrapping="Wrap"
+                           Text="Cуффикс параметра ..._НЕ в составе..."/>
+
+                <TextBox Grid.Row="1" Grid.Column="1"
+                          x:Name="TextBox2"
+                          Margin="20,10,20,10"
+                          VerticalContentAlignment="Center"
+                          HorizontalContentAlignment="Stretch"
+                          Text="{Binding Path=ParametersSuffix}">
+                    <TextBox.ToolTip>
+                        <ToolTip Background="#F1F2F7">
+                            <TextBlock Text="{Binding Path=ParametersSuffixToolTip}"
+                               Width="300"
+                               TextWrapping="Wrap"/>
+                        </ToolTip>
+                    </TextBox.ToolTip>
+                </TextBox>
+            </Grid>
+        </GroupBox>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+            <GroupBox Grid.Column="0"
+                      Header="Часть"
+                      Margin="5,5,5,5">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="55"/>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Grid.Row="0" Grid.Column="0"
+                           FontSize="14"
+                           HorizontalAlignment="Stretch"
+                           VerticalAlignment="Center"
+                           Margin="5,5,5,5" 
+                           TextWrapping="Wrap"
+                           Text="Марка"/>
+
+                    <TextBlock Grid.Row="1" Grid.Column="0"
+                           FontSize="14"
+                           HorizontalAlignment="Stretch"
+                           VerticalAlignment="Center"
+                           Margin="5,5,5,5" 
+                           TextWrapping="Wrap"
+                           Text="Имя"/>
+
+                    <TextBox Grid.Row="0" Grid.Column="1"
+                          Margin="5,5,5,5"
+                          VerticalContentAlignment="Center"
+                          HorizontalContentAlignment="Stretch"
+                          Text="{Binding Path=DefaultMarkPart}">
+                    </TextBox>
+
+                    <TextBox Grid.Row="1" Grid.Column="1"
+                          Margin="5,5,5,5"
+                          VerticalContentAlignment="Center"
+                          HorizontalContentAlignment="Stretch"
+                          Text="{Binding Path=DefaultIdentNamePart}">
+                    </TextBox>
+                </Grid>
+            </GroupBox>
+
+            <GroupBox Grid.Column="1"
+                      Header="Изделие"
+                      Margin="5,5,5,5">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="55"/>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Grid.Row="0" Grid.Column="0"
+                           FontSize="14"
+                           HorizontalAlignment="Stretch"
+                           VerticalAlignment="Center"
+                           Margin="5,5,5,5" 
+                           TextWrapping="Wrap"
+                           Text="Марка"/>
+
+                    <TextBlock Grid.Row="1" Grid.Column="0"
+                           FontSize="14"
+                           HorizontalAlignment="Stretch"
+                           VerticalAlignment="Center"
+                           Margin="5,5,5,5" 
+                           TextWrapping="Wrap"
+                           Text="Имя"/>
+
+                    <TextBox Grid.Row="0" Grid.Column="1"
+                          Margin="5,5,5,5"
+                          VerticalContentAlignment="Center"
+                          HorizontalContentAlignment="Stretch"
+                          Text="{Binding Path=DefaultMarkItem}">
+                    </TextBox>
+
+                    <TextBox Grid.Row="1" Grid.Column="1"
+                          Margin="5,5,5,5"
+                          VerticalContentAlignment="Center"
+                          HorizontalContentAlignment="Stretch"
+                          Text="{Binding Path=DefaultIdentName}">
+                    </TextBox>
+                </Grid>
+            </GroupBox>
+            
+            <GroupBox Grid.Column="2"
+                      Header="Конструкция"
+                      Margin="5,5,5,5">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="55"/>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Grid.Row="0" Grid.Column="0"
+                           FontSize="14"
+                           HorizontalAlignment="Stretch"
+                           VerticalAlignment="Center"
+                           Margin="5,5,5,5" 
+                           TextWrapping="Wrap"
+                           Text="Марка"/>
+
+                    <TextBlock Grid.Row="1" Grid.Column="0"
+                           FontSize="14"
+                           HorizontalAlignment="Stretch"
+                           VerticalAlignment="Center"
+                           Margin="5,5,5,5" 
+                           TextWrapping="Wrap"
+                           Text="Имя"/>
+
+                    <TextBox Grid.Row="0" Grid.Column="1"
+                          Margin="5,5,5,5"
+                          VerticalContentAlignment="Center"
+                          HorizontalContentAlignment="Stretch"
+                          Text="{Binding Path=DefaultMarkConstruction}">
+                    </TextBox>
+
+                    <TextBox Grid.Row="1" Grid.Column="1"
+                          Margin="5,5,5,5"
+                          VerticalContentAlignment="Center"
+                          HorizontalContentAlignment="Stretch"
+                          Text="{Binding Path=DefaultIdentNameConstruction}">
+                    </TextBox>
+                </Grid>
+            </GroupBox>
+
+        </Grid>
+
+        <Grid Grid.Row="4" Grid.ColumnSpan="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+
+            <Button Grid.Column="0"
+                    Content="OK"
+                    Margin="20,10,20,10"
+                    Click="OK_Button_Click"
+                    IsDefault="True"/>
+            <Button Grid.Column="1"
+                    Content="Отмена"
+                    Margin="20,10,20,10"
+                    IsCancel="True"/>
+        </Grid>
+
+    </Grid>
+</mah:MetroWindow>

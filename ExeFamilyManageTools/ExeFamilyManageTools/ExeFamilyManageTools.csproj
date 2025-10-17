@@ -184,12 +184,23 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>FamilyParameterDescriptions.resx</DependentUpon>
     </Compile>
+    <Compile Update="Resources\ToolTipMessages.Designer.cs">
+      <CustomToolNamespace></CustomToolNamespace>
+      <Generator>ResXFileCodeGenerator</Generator>
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>ToolTipMessages.resx</DependentUpon>
+    </Compile>
   </ItemGroup>
 
   <ItemGroup>
     <EmbeddedResource Update="Resources\FamilyParameterDescriptions.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>FamilyParameterDescriptions.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resources\ToolTipMessages.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>ToolTipMessages.Designer.cs</LastGenOutput>
     </EmbeddedResource>
   </ItemGroup>
 
