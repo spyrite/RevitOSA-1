@@ -443,11 +443,28 @@ namespace RevitOSA.Executing.Structure
           ElementSet elements)
         {
             InputData inputData = new InputData(commandData);
+            bool allowThenSelectReinforcementHosts = Properties.Reinforcement.Default.reinf_Tranfer_CIs == true
+                & Properties.Reinforcement.Default.reinf_Tranfer_AIs == false
+                & Properties.Reinforcement.Default.reinf_Tranfer_ARs == false
+                & Properties.Reinforcement.Default.reinf_Tranfer_RebarContainers == false
+                & Properties.Reinforcement.Default.reinf_Tranfer_Rebars == false;
 
-            if (inputData.SelectedElemIds.Count > 0) SetElems.HostReinforcedThenHostsNonReinforcedFromSelection
-                    (inputData, out sourceElem, out targetElems);
-            else try { SetElems.HostReinforcedThenHostsNonReinforcedByUser
-                        (inputData, out sourceElem, out targetElems); } catch { return Result.Cancelled; }
+
+            if (inputData.SelectedElemIds.Count > 0)
+            {
+                if (allowThenSelectReinforcementHosts)
+                    SetElems.HostReinforcedThenHostsNonReinforcedFromSelection (inputData, out sourceElem, out targetElems);
+                else
+                    SetElems.HostReinforcedThenHostsFromSelection (inputData, out sourceElem, out targetElems);
+            }
+            else
+            {
+                if (allowThenSelectReinforcementHosts)
+                    try { SetElems.HostReinforcedThenHostsByUser (inputData, out sourceElem, out targetElems); }
+                    catch { return Result.Cancelled; }
+                else try { SetElems.HostReinforcedThenHostsNonReinforcedByUser (inputData, out sourceElem, out targetElems); }
+                    catch { return Result.Cancelled; }
+            }
 
             if (sourceElem != null & targetElems.Count > 0)
             {

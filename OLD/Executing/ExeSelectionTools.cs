@@ -366,6 +366,13 @@ namespace RevitOSA.Executing.SelectionTools
             sourceElem = concrete.Find(elem => RebarHostTools.IsHostIsReinforced(elem));
             targetElems = concrete.FindAll(elem => !RebarHostTools.IsHostIsReinforced(elem));
         }
+        internal static void HostReinforcedThenHostsFromSelection(InputData inputData, out Element sourceElem, out List<Element> targetElems)
+        {
+            List<Element> concrete = new ExtractingTools.ConcreteExtractor(inputData.Doc, inputData.SelectedElemIds).ToElements();
+            sourceElem = concrete.Find(elem => RebarHostTools.IsHostIsReinforced(elem));
+            int sourceElemIdInt = sourceElem.Id.IntegerValue;
+            targetElems = concrete.FindAll(elem => elem.Id.IntegerValue != sourceElemIdInt);
+        }
         internal static void HostsReinforcedThenHostNonReinforcedFromSelection(InputData inputData, out List<Element> sourceElems, out Element targetElem)
         {
             List<Element> concrete = new ExtractingTools.ConcreteExtractor(inputData.Doc, inputData.SelectedElemIds).ToElements();
@@ -425,6 +432,17 @@ namespace RevitOSA.Executing.SelectionTools
             targetElems = new List<Element>();
             List<Reference> targetElemRefs = inputData.UISel.PickObjects(ObjectType.Element, new HostNonReinforcedSelectionFilter(),
                 "Выберите один или несколько 'пустых' хостов без арматуры").ToList();
+            foreach (Reference targetElemRef in targetElemRefs) targetElems.Add(inputData.Doc.GetElement(targetElemRef));
+        }
+
+        internal static void HostReinforcedThenHostsByUser(InputData inputData, out Element sourceElem, out List<Element> targetElems)
+        {
+            Reference sourceElemRef = inputData.UISel.PickObject(ObjectType.Element, new HostReinforcedSelectionFilter(),
+                "Выберите один хост с размещенной внутри хоста арматурой категорий 'Несущая арматура' и(или) 'Армирование по площади' ");
+            sourceElem = inputData.Doc.GetElement(sourceElemRef);
+            targetElems = new List<Element>();
+            List<Reference> targetElemRefs = inputData.UISel.PickObjects(ObjectType.Element, new HostSelectionFilter(),
+                "Выберите один или несколько хостов").ToList();
             foreach (Reference targetElemRef in targetElemRefs) targetElems.Add(inputData.Doc.GetElement(targetElemRef));
         }
         internal static void HostsReinforcedThenHostNonReinforcedByUser(InputData inputData, out List<Element> sourceElems, out Element targetElem)
