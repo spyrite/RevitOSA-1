@@ -298,7 +298,7 @@
     <value>КЖ_Стены и колонны_Выпуски</value>
   </data>
   <data name="RC_WallsAndColumns_CIs" xml:space="preserve">
-    <value>КЖ_Стены и колонны_Закладные</value>
+    <value>02_Закладные детали</value>
   </data>
   <data name="RC_WallsAndColumns_Concrete" xml:space="preserve">
     <value>КЖ_Стены и колонны_Бетон</value>

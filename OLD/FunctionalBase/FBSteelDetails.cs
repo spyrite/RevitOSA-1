@@ -57,7 +57,10 @@ namespace RevitOSA.FunctionalBase.SteelDetails
 
             List < Document > docs = new List<Document> { doc };
             List<Document> linkDocs = (from link in new FilteredElementCollector(doc).OfClass(typeof(RevitLinkInstance))
-                                       where (link.Name.Contains("АР") || link.Name.Contains("АС")) && (link as RevitLinkInstance).GetLinkDocument() != null
+                                       where (link.Name.Contains("АР") 
+                                       || link.Name.Contains("АС") 
+                                       || link.Name.Contains("AR")
+                                       || link.Name.Contains("AS")) && (link as RevitLinkInstance).GetLinkDocument() != null
                                        select (link as RevitLinkInstance).GetLinkDocument()).ToList();
             docs.AddRange(linkDocs);
 
@@ -257,7 +260,7 @@ namespace RevitOSA.FunctionalBase.SteelDetails
             List<FamilySymbol> ciTypes = (from id in (doc.GetElement(new ElementId(ReinfSettings.Default.ci_Family_IntId)) as Family).GetFamilySymbolIds()
                                           select doc.GetElement(id) as FamilySymbol).ToList();
 #pragma warning restore CS0618 // Тип или член устарел
-            if (200 <= t && t <= 250)
+            if (190 <= t && t <= 250)
             {
                 ciType1 = (from sym in ciTypes
                            where sym.get_Parameter(BuiltInParameter.SYMBOL_NAME_PARAM).AsString() == "Зд-1.1"

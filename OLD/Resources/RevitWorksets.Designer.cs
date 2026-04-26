@@ -19,7 +19,7 @@ namespace RevitOSA.Resources {
     // с помощью такого средства, как ResGen или Visual Studio.
     // Чтобы добавить или удалить член, измените файл .ResX и снова запустите ResGen
     // с параметром /str или перестройте свой проект VS.
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "17.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "18.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     internal class RevitWorksets {
@@ -601,7 +601,7 @@ namespace RevitOSA.Resources {
         }
         
         /// <summary>
-        ///   Ищет локализованную строку, похожую на КЖ_Стены и колонны_Закладные.
+        ///   Ищет локализованную строку, похожую на 02_Закладные детали.
         /// </summary>
         internal static string RC_WallsAndColumns_CIs {
             get {

@@ -7,6 +7,8 @@ using RevitOSA.CoreMain.FB;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Windows;
+
 
 #if COMPANY_FP
 using static RevitOSA.CoreSettings.ResourcesFP.RevitParameters;
@@ -21,23 +23,22 @@ namespace RevitOSA.TestDrive
     {        
         public Result Execute(ExternalCommandData commandData, ref string message, ElementSet elements)
         {
-            InputData inputData = new InputData(commandData);
+            //RevitCommandId commandId = RevitCommandId.LookupPostableCommandId(PostableCommand.ExportOptionsExportSetupsDWGOrDXF);
+            //commandData.Application.PostCommand(commandId);
 
-            if (inputData.Doc.IsFamilyDocument)
-            {
-                FamilyManager fm = inputData.Doc.FamilyManager;
-                FamilyParameter famVarsionPar = fm.get_Parameter(new Guid(OLP_FamVersion));
-                double value = double.Parse(famVarsionPar.Formula);
+            UIDocument uidoc = commandData.Application.ActiveUIDocument;
+            Document doc = uidoc.Document;
 
-                using (Transaction tx = new Transaction(inputData.Doc, "RevitOSA: Повышение версии семейства"))
-                {
-                    tx.Start();
+            List<ElementId> secondary2BeamsIds = [.. new FilteredElementCollector(doc)
+                .OfClass(typeof(FamilyInstance))
+                .OfCategory(BuiltInCategory.OST_StructuralFraming)
+                .Cast<Element>()
+                .Where(elem => elem.get_Parameter(BuiltInParameter.INSTANCE_STRUCT_USAGE_PARAM).AsInteger() == 5)
+                .Select(elem => elem.Id)];
 
-                    fm.SetFormula(famVarsionPar, (value + 1).ToString());
+            if (secondary2BeamsIds.Any()) uidoc.Selection.SetElementIds(secondary2BeamsIds);
 
-                    tx.Commit();
-                }    
-            }
+
 
             return Result.Succeeded;
         }

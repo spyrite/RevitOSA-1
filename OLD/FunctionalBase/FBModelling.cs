@@ -459,7 +459,7 @@ namespace RevitOSA.FunctionalBase.Modelling
             doc = elem.Document;
             if (linkCollector == null) linkCollector = new FilteredElementCollector(doc).OfClass(typeof(RevitLinkInstance));
 
-            foreach (string sheetSetName in new List<string> { "АС", "АР" })
+            foreach (string sheetSetName in new List<string> { "АС", "АР", "AS", "AR" })
             {
                 links = (from link in linkCollector
                          where (link.Name.Contains(sheetSetName) && (link as RevitLinkInstance).GetLinkDocument() != null)
