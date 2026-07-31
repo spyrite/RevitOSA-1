@@ -63,6 +63,6 @@ namespace RevitOSA.ExeViewTranformUtils.Models
             Scale = RVTView.Scale;
         }
 
-        public List<ElementId> GetOwnedByViewElementIds() => [.. new FilteredElementCollector(_doc).WherePasses(new VisibleInViewFilter(_doc, RVTView.Id)).ToElementIds()];
+        public List<ElementId> GetOwnedByViewElementIds() => [.. new FilteredElementCollector(_doc, RVTView.Id).ToElementIds()];            
     }
 }

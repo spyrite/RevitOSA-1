@@ -162,6 +162,18 @@
 
   <ItemGroup>
     <Compile Update="Forms\MarkingModeForm.cs" />
+    <Compile Update="Properties\CloneScheduleHeader.Designer.cs">
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>CloneScheduleHeader.settings</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Properties\CloneScheduleHeader.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>CloneScheduleHeader.Designer.cs</LastGenOutput>
+    </None>
   </ItemGroup>
 
 </Project>

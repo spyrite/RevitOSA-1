@@ -117,6 +117,9 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="NegativeValue" xml:space="preserve">
+    <value>Может являться отрицательным числом.</value>
+  </data>
   <data name="OutOfItem" xml:space="preserve">
     <value>При включенном положении .1. будет специфицироваться отдельно от состава .2. со своими: маркой, наименованием и обозначением изделия/конструкции. Значения будут определяться соответствующими параметрами с префиксом .3..</value>
   </data>

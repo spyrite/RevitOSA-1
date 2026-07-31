@@ -61,6 +61,15 @@ namespace RevitOSA.ExeFamilyManageTools.Resources {
         }
         
         /// <summary>
+        ///   Ищет локализованную строку, похожую на Может являться отрицательным числом..
+        /// </summary>
+        internal static string NegativeValue {
+            get {
+                return ResourceManager.GetString("NegativeValue", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Ищет локализованную строку, похожую на При включенном положении .1. будет специфицироваться отдельно от состава .2. со своими: маркой, наименованием и обозначением изделия/конструкции. Значения будут определяться соответствующими параметрами с префиксом .3...
         /// </summary>
         internal static string OutOfItem {

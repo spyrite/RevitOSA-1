@@ -179,6 +179,11 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>AddPartialSchedulePars.settings</DependentUpon>
     </Compile>
+    <Compile Update="Properties\CreateNegativeValueDimensionAbility.Designer.cs">
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>CreateNegativeValueDimensionAbility.settings</DependentUpon>
+    </Compile>
     <Compile Update="Resources\FamilyParameterDescriptions.Designer.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
@@ -190,6 +195,9 @@
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
       <DependentUpon>ToolTipMessages.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Views\ChangeOLPFamilyVersionView.xaml.cs">
+      <SubType>Code</SubType>
     </Compile>
   </ItemGroup>
 
@@ -208,6 +216,10 @@
     <None Update="Properties\AddPartialSchedulePars.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>AddPartialSchedulePars.Designer.cs</LastGenOutput>
+    </None>
+    <None Update="Properties\CreateNegativeValueDimensionAbility.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>CreateNegativeValueDimensionAbility.Designer.cs</LastGenOutput>
     </None>
   </ItemGroup>
 

@@ -19,21 +19,25 @@ namespace RevitOSA.ExeProjectTools.Revit
         public static UIDocument UIDoc;
         public static Autodesk.Revit.ApplicationServices.Application App;
         public static Document Doc;
+        public static Document SourceDoc;
 
-        internal static ReplaceFamilyByFamilyVM ViewModel;
-        internal static ReplaceFamilyByFamilyView View;
+        private static List<Element> _sourceElems;
+        private static List<Element> _targetElems;
 
-        private static Element _sourceElem;
-        private static Element _targetElem;
         
-        private static LostData _lostData;
+        
+        private static List<LostData> _lostDatas;
         private static int _lostDataCount;
         private static int _successIdsCount;
         private static int _failedIdsCount;
 
+        private List<ElementId> _selectedElemIds;
+
         private struct LostData
         {
             public ElementId Id;
+            public Element SourceElem;
+            public Element TargetElem;
             public Dictionary<Parameter, object> ParValues;
         }
 
@@ -41,36 +45,54 @@ namespace RevitOSA.ExeProjectTools.Revit
         {
             UIDoc = commandData.Application.ActiveUIDocument;
             Doc = UIDoc.Document;
+            _selectedElemIds = [.. UIDoc.Selection.GetElementIds()];
 
-            try { _sourceElem = Doc.GetElement(UIDoc.Selection.PickObject(Autodesk.Revit.UI.Selection.ObjectType.Element, "Выберите элемент-источник значений параметров экземпляра")); }
-            catch { return Result.Cancelled; }
+            /*try { _sourceElem = Doc.GetElement(UIDoc.Selection.PickObject(Autodesk.Revit.UI.Selection.ObjectType.Element, "Выберите элемент-источник значений параметров экземпляра")); }
+            catch { return Result.Cancelled; }*/
 
-            LostData lostData = new() { Id = _sourceElem.Id, ParValues = [] };
-            foreach (Parameter par in _sourceElem.Parameters.Cast<Parameter>().Where(p => !p.IsShared
-            && !p.IsReadOnly
-            && p.HasValue
-            && (p.Definition as InternalDefinition).BuiltInParameter == BuiltInParameter.INVALID))
+
+
+            if (_selectedElemIds.Count == 0)
             {
-                switch (par.StorageType)
-                {
-                    case StorageType.Integer:
-                        lostData.ParValues[par] = par.AsInteger();
-                        break;
-                    case StorageType.Double:
-                        lostData.ParValues[par] = par.AsDouble();
-                        break;
-                    case StorageType.String:
-                        lostData.ParValues[par] = par.AsString();
-                        break;
-                    case StorageType.ElementId:
-                        lostData.ParValues[par] = par.AsElementId();
-                        break;
-                    default: break;
-                }
+                try { _targetElems = [.. UIDoc.Selection.PickObjects(Autodesk.Revit.UI.Selection.ObjectType.Element, "Выберите элементы для восстановления значений параметров экземпляра")
+                                                        .Select(r => Doc.GetElement(r))]; }
+                catch { return Result.Cancelled; }
             }
 
-            try { _targetElem = Doc.GetElement(UIDoc.Selection.PickObject(Autodesk.Revit.UI.Selection.ObjectType.Element, "Выберите целевой элемент")); }
-            catch { return Result.Cancelled; }
+            else { _targetElems = [.. _selectedElemIds.Select(id => Doc.GetElement(id))]; }
+
+            if ( new SelectDocumentView([.. commandData.Application.Application.Documents.Cast<Document>()]).ShowDialog() != true) { return Result.Cancelled; }
+            if ( SourceDoc == null) { return Result.Cancelled; }
+
+            _sourceElems = [.. _targetElems.Select(elem => elem.Id).Select(id => SourceDoc.GetElement(id)).Where(elem => elem != null)];
+            _lostDatas = [.. _sourceElems.Select(elem => new LostData() { Id = elem.Id, SourceElem = elem, TargetElem = Doc.GetElement(elem.Id), ParValues = [] })];
+            
+            foreach (LostData lostData in _lostDatas)
+                foreach (Parameter par in lostData.SourceElem.Parameters.Cast<Parameter>().Where(p => !p.IsShared
+                && !p.IsReadOnly
+                && p.HasValue
+                && (p.Definition as InternalDefinition).BuiltInParameter == BuiltInParameter.INVALID))
+                {
+                    switch (par.StorageType)
+                    {
+                        case StorageType.Integer:
+                            lostData.ParValues[par] = par.AsInteger();
+                            break;
+                        case StorageType.Double:
+                            lostData.ParValues[par] = par.AsDouble();
+                            break;
+                        case StorageType.String:
+                            lostData.ParValues[par] = par.AsString();
+                            break;
+                        case StorageType.ElementId:
+                            lostData.ParValues[par] = par.AsElementId();
+                            break;
+                        default: break;
+                    }
+                }
+
+            /*try { _targetElem = Doc.GetElement(UIDoc.Selection.PickObject(Autodesk.Revit.UI.Selection.ObjectType.Element, "Выберите целевой элемент")); }
+            catch { return Result.Cancelled; }*/
 
             using (Transaction tx = new(Doc, "RevitOSA: Восстановление значений параметров экземляра"))
             {
@@ -82,31 +104,35 @@ namespace RevitOSA.ExeProjectTools.Revit
 
                 tx.Start();
 
-                List<Parameter> targetPars;
-                foreach (Parameter sourcePar in lostData.ParValues.Keys.Where(par => !par.IsReadOnly))
+                foreach(LostData lostData in _lostDatas)
                 {
-                    targetPars = [.. _targetElem.GetParameters(sourcePar.Definition.Name).Where(par => !par.IsReadOnly)];
-                    if (!targetPars.Any()) continue;
-
-                    switch (targetPars.First().StorageType)
+                    List<Parameter> targetPars;
+                    foreach (Parameter sourcePar in lostData.ParValues.Keys.Where(par => !par.IsReadOnly))
                     {
-                        case StorageType.Integer:
-                            targetPars.First().Set((int)lostData.ParValues[sourcePar]);
-                            break;
-                        case StorageType.Double:
-                            targetPars.First().Set((double)lostData.ParValues[sourcePar]);
-                            break;
-                        case StorageType.String:
-                            targetPars.First().Set((string)lostData.ParValues[sourcePar]);
-                            break;
-                        case StorageType.ElementId:
-                            targetPars.First().Set((ElementId)lostData.ParValues[sourcePar]);
-                            break;
-                        default: break;
+                        targetPars = [.. lostData.TargetElem.GetParameters(sourcePar.Definition.Name).Where(par => !par.IsReadOnly)];
+                        if (!targetPars.Any()) continue;
+
+                        switch (targetPars.First().StorageType)
+                        {
+                            case StorageType.Integer:
+                                targetPars.First().Set((int)lostData.ParValues[sourcePar]);
+                                break;
+                            case StorageType.Double:
+                                targetPars.First().Set((double)lostData.ParValues[sourcePar]);
+                                break;
+                            case StorageType.String:
+                                targetPars.First().Set((string)lostData.ParValues[sourcePar]);
+                                break;
+                            case StorageType.ElementId:
+                                targetPars.First().Set((ElementId)lostData.ParValues[sourcePar]);
+                                break;
+                            default: break;
+                        }
                     }
                 }
 
-                Doc.Delete(_sourceElem.Id);
+
+                //Doc.Delete(_sourceElem.Id);
                
                 tx.Commit();
 
