@@ -1,0 +1,52 @@
+﻿<mah:MetroWindow x:Class="RevitOSA.ExeScheduleTools.Views.ChangeOLPFamilyVersionView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:mah="clr-namespace:MahApps.Metro.Controls;assembly=MahApps.Metro"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:RevitOSA.ExeScheduleTools.Views"
+        xmlns:resources="clr-namespace:RevitOSA.ExeProjectTools.Resources"
+        mc:Ignorable="d"
+        Title="ChangeOLPFamilyVersionView" Height="450" Width="800">
+
+    <mah:MetroWindow.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Controls.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Fonts.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Colors.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Accents/Blue.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Accents/BaseLight.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Controls.AnimatedTabControl.xaml" />
+                
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+
+    </mah:MetroWindow.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="60" />
+            <RowDefinition Height="40" />
+            <RowDefinition Height="40" />
+            <RowDefinition Height="40" />
+            <RowDefinition Height="60" />
+        </Grid.RowDefinitions>
+
+        <!--Строка 0-->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
+            <TextBlock Text="Активный документ:"
+                       Style="{StaticResource InfoTextBlockStyle}"/>
+            <TextBlock Text="{Binding ProjectName, Mode=OneWay}"
+                       Style="{StaticResource InfoTextBlockStyle}"
+                       Foreground="{x:Static resources:Colors.TextBlockForegroundInfoColor}"/>
+            <TextBlock Text="| Пользователь:"
+                       Style="{StaticResource InfoTextBlockStyle}"/>
+            <TextBlock Text="{Binding UserName, Mode=OneWay}" 
+                       Style="{StaticResource InfoTextBlockStyle}"
+                       Foreground="{x:Static resources:Colors.TextBlockForegroundInfoColor}"/>
+        </StackPanel>
+    </Grid>
+</mah:MetroWindow>
+
+    

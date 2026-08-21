@@ -8,7 +8,8 @@
         xmlns:local="clr-namespace:RevitOSA.ExeProjectTools.Views"
         xmlns:viewmodels="clr-namespace:RevitOSA.ExeProjectTools.ViewModels" 
         xmlns:resources="clr-namespace:RevitOSA.ExeProjectTools.Resources"
-        
+        d:DataContext="{d:DesignInstance Type=viewmodels:ReplaceFamilyByFamilyVM}"
+                 
         mc:Ignorable="d"
         Title="Замена семейств" Height="280" Width="700"
                  WindowStartupLocation="CenterScreen">
@@ -104,8 +105,9 @@
                        Style="{StaticResource TextBlockStyleDefault}"
                        Margin="10,0,0,0"/>
             <ComboBox ItemsSource="{Binding Path = AvailableFamilies}"
-                      DisplayMemberPath="Name"
-                      SelectedItem="{Binding Path = SelectedFamily, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                      DisplayMemberPath="Key"
+                      SelectedValuePath="Value"
+                      SelectedValue="{Binding Path = SelectedFamily, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                       Style="{StaticResource ComboBoxStyleDefault}"/>
 
         </StackPanel>
@@ -130,8 +132,9 @@
                        Style="{StaticResource TextBlockStyleDefault}"
                        Margin="10,0,0,0"/>
             <ComboBox ItemsSource="{Binding Path = AvailableSyms}"
-                      DisplayMemberPath="Name"
-                      SelectedItem="{Binding Path = SelectedSym, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                      DisplayMemberPath="Key"
+                      SelectedValuePath="Value"
+                      SelectedValue="{Binding Path = SelectedSym, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                       Style="{StaticResource ComboBoxStyleDefault}"/>
 
         </StackPanel>
@@ -158,7 +161,7 @@
                     Content="Заменить"
                     Style="{StaticResource ButtonStyleDefault}"/>
 
-            <Button Content="Отмена"
+            <Button Content="Закрыть"
                     Style="{StaticResource ButtonStyleDefault}">
                 <i:Interaction.Triggers>
                     <i:EventTrigger EventName="Click">

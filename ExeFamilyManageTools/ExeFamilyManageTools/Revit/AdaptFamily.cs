@@ -44,7 +44,7 @@ namespace RevitOSA.ExeFamilyManageTools
                     tx.Start("RevitOSA: Адаптация активного файла-семейства");
 
                     //AdaptUtils.AdaptFamilySharedParameters(inputData.Doc, out renamedPars, out unsharedPars);
-                    AdaptUtils.AddFamilyStandardParameters(mainFDocCache);
+                    //AdaptUtils.AddFamilyStandardParameters(mainFDocCache);
                     AdaptUtils.ReplaceRefPlaneLinePatternElementByDash4(inputData.Doc, out referencePlaneLinePatternElementId);
 
                     inputData.Doc.Regenerate();

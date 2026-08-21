@@ -46,5 +46,77 @@ namespace RevitOSA.ExeFamilyManageTools.Properties {
                 this["ParametersSuffix"] = value;
             }
         }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string MarkConstruction {
+            get {
+                return ((string)(this["MarkConstruction"]));
+            }
+            set {
+                this["MarkConstruction"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string MarkItem {
+            get {
+                return ((string)(this["MarkItem"]));
+            }
+            set {
+                this["MarkItem"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string IdentName {
+            get {
+                return ((string)(this["IdentName"]));
+            }
+            set {
+                this["IdentName"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string IdentNameConstruction {
+            get {
+                return ((string)(this["IdentNameConstruction"]));
+            }
+            set {
+                this["IdentNameConstruction"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string IdentNamePart {
+            get {
+                return ((string)(this["IdentNamePart"]));
+            }
+            set {
+                this["IdentNamePart"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string MarkPart {
+            get {
+                return ((string)(this["MarkPart"]));
+            }
+            set {
+                this["MarkPart"] = value;
+            }
+        }
     }
 }

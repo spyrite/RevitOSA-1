@@ -12,6 +12,12 @@ using System.Windows;
 
 using static RevitOSA.ExeFamilyManageTools.Properties.AddPartialSchedulePars;
 using RevitOSA.ExeFamilyManageTools.Resources;
+using RevitOSA.ExeFamilyManageTools.Customs;
+using System.Diagnostics;
+using static RevitOSA.ExeFamilyManageTools.Resources.Datas;
+
+
+
 
 
 #if COMPANY_FP
@@ -25,57 +31,54 @@ namespace RevitOSA.ExeFamilyManageTools.Revit
     [Transaction (TransactionMode.Manual)]
     public class AddPartialSchedulePars : IExternalCommand
     {
-        public static readonly Dictionary<string, Guid> ParameterPartNames = new Dictionary<string, Guid>
-        {
-            { "_НЕ в составе <...>", Guid.Empty }, //0
-            { "_НЕ в составе <...>_Примитив", Guid.Empty }, //1
-            { "_Обозначение изделия.Ручн", Guid.Empty }, //2
-            { "_Обозначение изделия", new Guid("a1b2ab58-d5e7-45bf-b811-2611101d7d4c") }, //3
-            { "_Наименование изделия.Ручн", Guid.Empty }, //4
-            { "_Наименование изделия", new Guid("9e7310f9-6100-41d4-aba0-df76a5b7f32b") }, //5
-            { "_Обозначение конструкции.Ручн", Guid.Empty }, //6
-            { "_Обозначение конструкции", new Guid("5b4cdc84-360d-4dde-b0fb-60c8a26d9043") }, //7
-            { "_Наименование конструкции.Ручн", Guid.Empty }, //8
-            { "_Наименование конструкции", new Guid("8041b079-cbc7-478a-90bc-4bdcfbf29f7e") }, //9
-            { "_Главная деталь изделия", new Guid("7b011a82-6ead-45ee-a188-7a7721dfb452") }, //10
-            { "_Главная деталь конструкции", new Guid("8df083dd-dcf5-410c-b984-f3e38f4d4314") }, //11
-            { "_Марка изделия.Ручн", Guid.Empty }, //12
-            { "_Марка изделия", new Guid("92ae0425-031b-40a9-8904-023f7389963b") }, //13
-            { "_Марка конструкции.Ручн", Guid.Empty }, //14
-            { "_Марка конструкции", new Guid("5d369dfb-17a2-4ae2-a1a1-bdfc33ba7405") }, //15
-        };
+        //Список данных параметров (структур), добавляемых в родительское семейство.
+        //Ключ - имя параметра/GUID в родительском семейства,
+        //значение - GUID параметра экземпляра вложенного семейства, с которым будет связан параметр родительского семейства.
+        //"Guid.Empty" - взаимосвязь параметров устанавливаться не будет.
 
-        public static readonly List<object> ParameterNames = new List<object>
-        {
-            "Это ИЗДЕЛИЕ", //0
-            "Это КОНСТРУКЦИЯ", //0
-            new Guid("a1b2ab58-d5e7-45bf-b811-2611101d7d4c"), //2 Обозначение изделия
-            new Guid("9e7310f9-6100-41d4-aba0-df76a5b7f32b"), //3 Наименование изделия
-            new Guid("5b4cdc84-360d-4dde-b0fb-60c8a26d9043"), //4 Обозначение конструкции
-            new Guid("8041b079-cbc7-478a-90bc-4bdcfbf29f7e"), //5 Наименование конструкции
-            new Guid("7b011a82-6ead-45ee-a188-7a7721dfb452"), //6 Главная деталь изделия
-            new Guid("8df083dd-dcf5-410c-b984-f3e38f4d4314"), //7 Главная деталь конструкции
-            new Guid("92ae0425-031b-40a9-8904-023f7389963b"), //8 Марка изделия
-            new Guid("5d369dfb-17a2-4ae2-a1a1-bdfc33ba7405"), //9 Марка конструкции
-        };
-
-        public static readonly List<string> ParameterListSepartorNames =
-        [
-            "=== О/Н изделия ===", //0
-            "=== О/Н конструкции ===", //1
-            "=== Главная деталь изделия ===", //2
-            "=== Главная деталь конструкции ===", //3
-            "=== Марка изделия ===", //4
-            "=== Марка конструкции ===", //5
-        ];
-
-        private List<string> _existParNames;
-        private List<string> _addableParNames;
-        //private List<string> _failedParNames;
+        public static List<AddableParameterData> AddableParameterDatas = 
+            [
+                new AddableParameterData { PartName = "Это ИЗДЕЛИЕ", AssociateGuid = Guid.Empty }, //0
+                new AddableParameterData { PartName = "Это КОНСТРУКЦИЯ", AssociateGuid = Guid.Empty }, //1
+                new AddableParameterData { PartName = "_НЕ в составе <...>", AssociateGuid = Guid.Empty }, //2
+                new AddableParameterData { PartName = "_НЕ в составе <...>_Примитив", AssociateGuid = Guid.Empty }, //3
+                new AddableParameterData { PartName = p_Identity_SheetReference, AssociateGuid = Guid.Empty}, //4 Обозначение
+                new AddableParameterData { PartName = p_Identity_Name, AssociateGuid = Guid.Empty }, //5 Наименование
+                new AddableParameterData { PartName = "=== О/Н изделия ===", AssociateGuid = Guid.Empty }, //6 "Разделитель"
+                new AddableParameterData { PartName = OLP_Identity_SheetReferenceItem, AssociateGuid = Guid.Empty }, //7 Обозначение изделия
+                new AddableParameterData { PartName = OLP_Identity_NameItem, AssociateGuid = Guid.Empty }, //8 Наименование изделия
+                new AddableParameterData { PartName = "_Обозначение изделия.Ручн", AssociateGuid = Guid.Empty }, //9
+                new AddableParameterData { PartName = "_Наименование изделия.Ручн", AssociateGuid = Guid.Empty }, //10
+                new AddableParameterData { PartName = "_Обозначение изделия", AssociateGuid = Guid.Parse(OLP_Identity_SheetReferenceItem) }, //11
+			    new AddableParameterData { PartName = "_Наименование изделия", AssociateGuid = Guid.Parse(OLP_Identity_NameItem) }, //12
+                new AddableParameterData { PartName = "=== О/Н конструкции ===", AssociateGuid = Guid.Empty }, //13 "Разделитель"
+                new AddableParameterData { PartName = "Обозначение конструкции.Ручн", AssociateGuid = Guid.Empty }, //14
+			    new AddableParameterData { PartName = "Наименование конструкции.Ручн", AssociateGuid = Guid.Empty }, //15
+                new AddableParameterData { PartName = OLP_Identity_SheetReferenceConstr, AssociateGuid = Guid.Empty }, //16 Обозначение конструкции
+                new AddableParameterData { PartName = OLP_Identity_NameConstr, AssociateGuid = Guid.Empty }, //17 Наименование конструкции
+                new AddableParameterData { PartName = "_Обозначение конструкции.Ручн", AssociateGuid = Guid.Empty }, //18
+                new AddableParameterData { PartName = "_Наименование конструкции.Ручн", AssociateGuid = Guid.Empty }, //19
+                new AddableParameterData { PartName = "_Обозначение конструкции", AssociateGuid = Guid.Parse(OLP_Identity_SheetReferenceConstr) }, //20
+                new AddableParameterData { PartName = "_Наименование конструкции", AssociateGuid = Guid.Parse(OLP_Identity_NameConstr) }, //21
+                new AddableParameterData { PartName = "=== Главная деталь изделия ===", AssociateGuid = Guid.Empty }, //22
+                new AddableParameterData { PartName = "_Главная деталь изделия", AssociateGuid = Guid.Parse(ADSK_Identity_MainItemElement) }, //23
+                new AddableParameterData { PartName = "=== Главная деталь конструкции ===", AssociateGuid = Guid.Empty }, //24 "Разделитель"
+                new AddableParameterData { PartName = p_Identity_MainElement, AssociateGuid = Guid.Empty }, //25 Главная деталь конструкции
+                new AddableParameterData { PartName = "_Главная деталь конструкции", AssociateGuid = Guid.Parse(p_Identity_MainElement) }, //26
+                new AddableParameterData { PartName = "=== Марка изделия ===", AssociateGuid = Guid.Empty }, //27 "Разделитель"
+                new AddableParameterData { PartName = p_Mark_Item, AssociateGuid = Guid.Empty }, //28 Марка изделия
+                new AddableParameterData { PartName = "_Марка изделия.Ручн", AssociateGuid = Guid.Empty }, //29
+                new AddableParameterData { PartName = "_Марка изделия", AssociateGuid = Guid.Parse(p_Mark_Item) }, //30
+                new AddableParameterData { PartName = "=== Марка конструкции ===", AssociateGuid = Guid.Empty }, //31 "Разделитель"
+                new AddableParameterData { PartName = p_Mark_Construction, AssociateGuid = Guid.Empty }, //32 Марка конструкции
+                new AddableParameterData { PartName = "_Марка конструкции.Ручн", AssociateGuid = Guid.Empty }, //33
+                new AddableParameterData { PartName = "_Марка конструкции", AssociateGuid = Guid.Parse(p_Mark_Construction) }, //34
+            ];
 
         private FamilyManager _fm;
-
-        private List<FamilyParameter> _addedParameters;
+        private List<FamilyParameter> _existParameters;
+        private List<string> _existParNames;
+        private List<FamilyParameter> _reorderedParameters;
         private List<Element> _selectedElems;
 
         public Result Execute(ExternalCommandData commandData, ref string message, ElementSet elements)
@@ -97,25 +100,23 @@ namespace RevitOSA.ExeFamilyManageTools.Revit
             }
             catch { return Result.Cancelled; }
 
-            if (new InputPrefixView().ShowDialog() != true) return Result.Cancelled;
+            if (new AddPartialScheduleParsView().ShowDialog() != true) return Result.Cancelled;
             if (string.IsNullOrEmpty(Default.ParametersPrefix) || string.IsNullOrEmpty(Default.ParametersSuffix))
             {
                 message = "Не определен префикс или суффикс параметров. Команда отменена.";
                 return Result.Cancelled;
             }
 
+            //Инициализация
+            FamilyStandardParameters.InitializeForShared(inputData.Doc);
             _fm = inputData.Doc.FamilyManager;
-            _existParNames = [.. _fm.GetParameters().Select(p => p.Definition.Name)];
-            _addableParNames = [.. ParameterPartNames.Keys.Select(part => Default.ParametersPrefix + part.Replace("<...>", Default.ParametersSuffix))];
-            _addedParameters = [];
+            _existParameters = [.. _fm.GetParameters() ];
+            _existParNames = [.. _existParameters.Select(p => p.Definition.Name)];
+            _reorderedParameters = [.. _fm.GetParameters()];
 
             using (Transaction tx = new(inputData.Doc, "RevitOSA: Добавление параметров для отдельного специфицирования элемента"))
             {
                 tx.Start();
-
-
-
-
 
 #if R2023 || R2024 || R2025
                 ForgeTypeId groupTypeId = GroupTypeId.General;
@@ -123,24 +124,28 @@ namespace RevitOSA.ExeFamilyManageTools.Revit
 #else 
                 BuiltInParameterGroup parGroup = BuiltInParameterGroup.PG_GENERAL;
                 ParameterType parType = ParameterType.Text;
+                int index = _existParameters.Count - 1;
+                List<int> j = [0, 0, 0, 0];
 #endif
 
-                //Добавление основных параметров, если они ещё не добавлены
-                for (int i = 0; i < _addableParNames.Count(); i++)
+                //Добавление параметров, если они ещё не добавлены + сортировка по индексам
+                for (int i = 0; i < AddableParameterDatas.Count(); i++)
                 {
                     switch (i)
                     {
-                        case int when i < 2:
+                        case int when i < 4:
 
 #if R2023 || R2024 || R2025
                             groupTypeId = GroupTypeId.CouplerArray;
                             specTypeId = SpecTypeId.Boolean.YesNo;
 #else
                             parGroup = BuiltInParameterGroup.PG_COUPLER_ARRAY;
-                            parType = ParameterType.YesNo;
+                            parType = AddableParameterDatas[i].FullName.StartsWith("===") ? ParameterType.Text : ParameterType.YesNo;
 #endif
+                            index = _existParameters.FindIndex(par => par.Definition.ParameterGroup == parGroup) + j[0];
+                            j[0]++;
                             break;
-                        case int when i > 1 & i < 10:
+                        case int when i > 3 & i < 22:
 
 #if R2023 || R2024 || R2025
                             groupTypeId = GroupTypeId.Text;
@@ -149,17 +154,23 @@ namespace RevitOSA.ExeFamilyManageTools.Revit
                             parGroup = BuiltInParameterGroup.PG_TEXT;
                             parType = ParameterType.Text;
 #endif
+                            index = _existParameters.FindIndex(par => par.Definition.ParameterGroup == parGroup) + j[1];
+                            j[1]++;
                             break;
-                        case int when i > 9 & i < 12:
+                        case int when i > 21 & i < 27:
 #if R2023 || R2024 || R2025
                             groupTypeId = GroupTypeId.Data;
                             specTypeId = SpecTypeId.Boolean.YesNo;
 #else
                             parGroup = BuiltInParameterGroup.PG_DATA;
-                            parType = ParameterType.YesNo;
+                            parType = AddableParameterDatas[i].FullName.StartsWith("===") ? ParameterType.Text : ParameterType.YesNo;
 #endif
+                            index = _existParameters.FindIndex(par => par.IsShared && par.GUID.ToString() == p_Mass) + 1;
+                            if (index == -1) index = _existParameters.FindIndex(par => par.Definition.ParameterGroup == parGroup) + 4;
+                            index += j[2];
+                            j[2]++;
                             break;
-                        case int when i > 11:
+                        case int when i > 26:
 #if R2023 || R2024 || R2025
                             groupTypeId = GroupTypeId.IdentityData;
                             specTypeId = SpecTypeId.String.Text;
@@ -167,142 +178,219 @@ namespace RevitOSA.ExeFamilyManageTools.Revit
                             parGroup = BuiltInParameterGroup.PG_IDENTITY_DATA;
                             parType = ParameterType.Text;
 #endif
+                            index = _existParameters.FindIndex(par => par.Definition.ParameterGroup == parGroup) + j[3];
+                            j[3]++;
                             break;
                     }
 
 #if R2023 || R2024 || R2025
-                    _addedParameters.Add(GetOrCreateFamilyParameter(_addableParNames[i], groupTypeId, specTypeId, true));
+                    AddableParameterDatas.Add(GetOrCreateFamilyParameter(_addableParNames[i], groupTypeId, specTypeId, true));
 #else
-                    _addedParameters.Add(GetOrCreateFamilyParameter(_addableParNames[i], parGroup, parType, true));
+
+                    AddableParameterDatas[i].FamParameter = GetOrCreateFamilyParameter(AddableParameterDatas[i].FullName, parGroup, parType, true);
+                    if (_existParNames.Contains(AddableParameterDatas[i].DefName))
+                        _reorderedParameters.RemoveAt(_reorderedParameters.FindIndex(p => p.Definition.Name == AddableParameterDatas[i].DefName));
+                    _reorderedParameters.Insert(index, AddableParameterDatas[i].FamParameter);
 #endif
                 }
 
+                //Сортировка
+                _fm.ReorderParameters(_reorderedParameters);
+
                 string formula;
                 string description;
-                FamilyParameter sourcePar = null;
+                object value;
 
-                //Редактирование формул, подсказок основных параметров - ВНИМАНИЕ! - перезаписывает все существующие значения
-                for (int i = 0; i < _addedParameters.Count(); i++)
+                //Редактирование формул, подсказок, значений по умолчанию основных параметров - ВНИМАНИЕ! - перезаписывает все существующие значения
+                for (int i = 0; i < AddableParameterDatas.Count(); i++)
                 {
                     formula = null;
                     description = null;
+                    value = null;
 
                     switch (i)
                     {
                         case 0:
-                            description = FamilyParameterDescriptions.OutOfItem
+                            value = 1;
+                            break;
+
+                        case 1:
+                            formula = $@"not({AddableParameterDatas[0].DefName})";
+                            break;
+
+                        case 2:
+                            value = 1;
+                            description = FamilyParameterDescriptions.OutOfItem //...НЕ в состве...
                                 .Replace(".1.", Default.ParametersPrefix.Substring(0,1).ToLower() + Default.ParametersPrefix.Substring(1))
                                 .Replace(".2.", Default.ParametersSuffix)
                                 .Replace(".3.", $@"""{Default.ParametersPrefix}""");
                             break;
 
                         case 3:
-                            sourcePar = _fm.get_Parameter(Guid.Parse(OLP_Identity_SheetReferenceItem)); // ADSK_Обозначение изделия
-                            if (sourcePar != null)
-                                formula = $@"if({_addedParameters[0].Definition.Name}, if({_addedParameters[1].Definition.Name}, """", " +
-                                        $"{_addedParameters[2].Definition.Name}), {sourcePar.Definition.Name})";
+                            value = 0;
+                            break;
+                        case 4:
+                            break;
+                        case 5:
+                            value = Default.IdentName;
                             break;
 
-                        case 5:
-                            sourcePar = _fm.get_Parameter(Guid.Parse(OLP_Identity_NameItem)); // ADSK_Наименование изделия
-                            if (sourcePar != null)
-                                formula = $@"if({_addedParameters[0].Definition.Name}, if({_addedParameters[1].Definition.Name}, ""_"", " +
-                                    $"{_addedParameters[4].Definition.Name}), {sourcePar.Definition.Name})";
+                        case 6:
+                            formula = "\"===\"";
                             break;
 
                         case 7:
-                            sourcePar = _fm.get_Parameter(Guid.Parse(OLP_Identity_SheetReferenceConstr)); // ADSK_Обозначение конструкции
-                            if (sourcePar != null)
-                                formula = $@"if({_addedParameters[0].Definition.Name}, if({_addedParameters[1].Definition.Name}, """", " +
-                                    $"{_addedParameters[6].Definition.Name}), {sourcePar.Definition.Name})";
+                            formula = $@"if({AddableParameterDatas[0].DefName}, {AddableParameterDatas[4].DefName}, ""<Не используется>"")";
+                            break;
+
+                        case 8:
+                            formula = $@"if(Это ИЗДЕЛИЕ, {AddableParameterDatas[5].DefName}, """")";
                             break;
 
                         case 9:
-                            sourcePar = _fm.get_Parameter(Guid.Parse(OLP_Identity_NameConstr)); // ADSK_Наименование конструкции
-                            if (sourcePar != null)
-                                formula = $@"if({_addedParameters[0].Definition.Name}, if({_addedParameters[1].Definition.Name}, """", " +
-                                    $"{_addedParameters[8].Definition.Name}), {sourcePar.Definition.Name})";
                             break;
 
                         case 10:
+                            value = Default.IdentNamePart;
+                            break;
+
                         case 11:
-                            continue;
+                            formula = $@"if(and({AddableParameterDatas[0].DefName}, {AddableParameterDatas[2].DefName}), 
+                                         if({AddableParameterDatas[3].DefName}, """",{AddableParameterDatas[9].DefName}), {AddableParameterDatas[7].DefName})";
+                            break;
+
+                        case 12:
+                            formula = $@"if(and({AddableParameterDatas[0].DefName}, {AddableParameterDatas[2].DefName}), 
+                                         if({AddableParameterDatas[3].DefName}, ""_"",{AddableParameterDatas[10].DefName}), {AddableParameterDatas[8].DefName})";
+                            break;
 
                         case 13:
-                            sourcePar = _fm.get_Parameter(Guid.Parse(p_Mark_Item)); // ADSK_Марка изделия
-                            if (sourcePar != null)
-                                formula = $@"if({_addedParameters[0].Definition.Name}, if({_addedParameters[1].Definition.Name}, """", " +
-                                    $"{_addedParameters[12].Definition.Name}), {sourcePar.Definition.Name})";
+                            formula = "\"===\"";
+                            break;
+
+                        case 14:
                             break;
 
                         case 15:
-                            sourcePar = _fm.get_Parameter(Guid.Parse(p_Mark_Construction)); // ADSK_Марка конструкции
-                            if (sourcePar != null)
-                                formula = $@"if({_addedParameters[0].Definition.Name}, " +
-                                    $"{_addedParameters[14].Definition.Name}, {sourcePar.Definition.Name})";
+                            value = Default.IdentNameConstruction;
+                            break;
+
+                        case 16:
+                            formula = $@"if({AddableParameterDatas[1].DefName}, {AddableParameterDatas[4].DefName}, {AddableParameterDatas[14].DefName})";
+                            break;
+
+                        case 17:
+                            formula = $@"if({AddableParameterDatas[1].DefName}, {AddableParameterDatas[5].DefName}, {AddableParameterDatas[15].DefName})";
+                            break;
+
+                        case 18:
+                            break;
+
+                        case 19:
+                            value = Default.IdentNamePart;
+                            break;
+
+                        case 20:
+                            formula = $@"if(and({AddableParameterDatas[1].DefName}, {AddableParameterDatas[2].DefName}), 
+                                         if({AddableParameterDatas[3].DefName}, """", 
+                                            {AddableParameterDatas[18].DefName}), {AddableParameterDatas[16].DefName})";
+                            break;
+
+                        case 21:
+                            formula = $@"if(and({AddableParameterDatas[1].DefName}, {AddableParameterDatas[2].DefName}), 
+                                         if({AddableParameterDatas[3].DefName}, """", 
+                                            {AddableParameterDatas[19].DefName}), {AddableParameterDatas[17].DefName})";
+                            break;
+
+                        case 22:
+                            formula = "\"===\"";
+                            break;
+
+                        //Параметры, отвечающие за назначение главной детали изделия/конструкции - пропускаются,
+                        //логика работы этих параметров определяется в каждом случае индивидуально.
+                        case 23:
+                            continue;
+                        case 24:
+                            formula = "\"===\"";
+                            break;
+                        case 25:
+                        case 26:
+                            continue;
+
+                        case 27:
+                            formula = "\"===\"";
+                            break;
+
+                        case 28:
+                            value = Default.MarkItem;
+                            break;
+
+                        case 29:
+                            value = Default.MarkPart;
+                            break;
+
+                        case 30:
+                            formula = $@"if({AddableParameterDatas[0].DefName}, if({AddableParameterDatas[2].DefName}, 
+                                         if({AddableParameterDatas[3].DefName}, """", {AddableParameterDatas[29].DefName}), 
+                                            {AddableParameterDatas[28].DefName}), ""<Не используется>"")";
+                            break;
+
+                        case 31:
+                            formula = "\"===\"";
+                            break;
+
+                        case 32:
+                            value = Default.MarkConstruction;
+                            break;
+
+                        case 33:
+                            value = Default.MarkPart;
+                            break;
+
+                        case 34:
+                            formula = $@"if(and({AddableParameterDatas[1].DefName}, {AddableParameterDatas[2].DefName}), 
+                                            {AddableParameterDatas[33].DefName}, {AddableParameterDatas[32].DefName})";
                             break;
                     }
 
-                    _fm.SetFormula(_addedParameters[i], formula);
-                    _fm.SetDescription(_addedParameters[i], description);
+                    _fm.SetFormula(AddableParameterDatas[i].FamParameter, formula);
+                    if (!string.IsNullOrEmpty(description)) _fm.SetDescription(AddableParameterDatas[i].FamParameter, description);
+                    if (value != null)
+                    {
+                        switch (AddableParameterDatas[i].ParType)
+                        {
+                            case ParameterType.Text: _fm.Set(AddableParameterDatas[i].FamParameter, (string)value); break;
+                            case ParameterType.YesNo: _fm.Set(AddableParameterDatas[i].FamParameter, (int)value); break;
+                        }
+                    }
                 }
-                
-
-
 
                 //Взаимосвязь параметров с выбранным элементом (ассоциация)
                 foreach (Element selectedElem in _selectedElems)
-                    foreach (FamilyParameter fPar in _addedParameters)
+                    foreach (AddableParameterData data in AddableParameterDatas)
                     {
                         try 
                         { 
-                            Parameter elemPar = selectedElem.get_Parameter(ParameterPartNames[ParameterPartNames.Keys.ToList().Find(part => fPar.Definition.Name.Contains(part))]); 
-                            _fm.AssociateElementParameterToFamilyParameter(elemPar, fPar);
+                            Parameter elemPar = selectedElem.get_Parameter(data.AssociateGuid); 
+                            _fm.AssociateElementParameterToFamilyParameter(elemPar, data.FamParameter);
                         }
                         catch { continue; }
                     }
-                    
-                //Добавление параметров - разделителей
-                for (int i = 0; i < ParameterListSepartorNames.Count;  i++)
-                {
-                    string separatorName = ParameterListSepartorNames[i];
-                    switch (i)
-                    {
-                        case int when i < 2:
-                            parGroup = BuiltInParameterGroup.PG_TEXT;
-                            break;
-                        case int when i > 1 & i < 4:
-                            parGroup = BuiltInParameterGroup.PG_DATA;
-                            break;
-                        case int when i > 3:
-                            parGroup = BuiltInParameterGroup.PG_IDENTITY_DATA;
-                            break;
-                    }
-                    FamilyParameter separator = GetOrCreateFamilyParameter(separatorName, parGroup, ParameterType.Text, true);
-                    _fm.SetFormula(separator, "\"===\"");
-                }
 
                 //Установление значения "Тим элемента КМ" 6
                 foreach (Element selectedElem in _selectedElems)
                 {
-                    Parameter typeKMPar = selectedElem.get_Parameter(new Guid("e44ced8e-6502-4492-90ed-a9277be479db"));
-                    if (typeKMPar != null && !typeKMPar.IsReadOnly) typeKMPar.Set(6);
+                    Parameter typeKMPar = selectedElem.get_Parameter(Guid.Parse(ADSK_Data_ElemTypeKM));
+                    if (typeKMPar != null && !typeKMPar.IsReadOnly) typeKMPar.Set(
+                        selectedElem.get_Parameter(Guid.Parse(p_Amount)) != null ? 60 : 6
+                        );
                 }
                 
                 tx.Commit();
             }
 
-            //if (_failedParNames.Any()) MessageBox.Show("Не удалось добавить следующие параметры:\n" + _failedParNames);
-
             return Result.Succeeded;
         }
-
-
-
-
-
-
-
 
 #if R2023 || R2024 || R2025
         private FamilyParameter GetOrCreateFamilyParameter(string parName, ForgeTypeId groupTypeId, ForgeTypeId specTypeId, bool isIntance)
@@ -311,10 +399,20 @@ namespace RevitOSA.ExeFamilyManageTools.Revit
             else return _fm.AddParameter(parName, groupTypeId, specTypeId, true);
         }
 #else
-        private FamilyParameter GetOrCreateFamilyParameter(string parName, BuiltInParameterGroup parGroup, ParameterType parType, bool isIntance)
+        private FamilyParameter GetOrCreateFamilyParameter(string inputStr, BuiltInParameterGroup parGroup, ParameterType parType, bool isIntance)
         {
-            if (_existParNames.Contains(parName)) return _fm.get_Parameter(parName);
-            else return _fm.AddParameter(parName, parGroup, parType, true);
+            if (Guid.TryParse(inputStr, out _))
+            {
+                FamilyParameterData fpd = FamilyStandardParameters.GetFPDOfGuid(inputStr, isIntance);
+                if (_existParNames.Contains(fpd.ExternalDefinition.Name)) return _fm.get_Parameter(fpd.ExternalDefinition);
+                else return _fm.AddParameter(fpd.ExternalDefinition, parGroup, isIntance);
+            }
+            else
+            {
+                if (_existParNames.Contains(inputStr)) return _fm.get_Parameter(inputStr);
+                else return _fm.AddParameter(inputStr, parGroup, parType, isIntance);
+            }
+            
         }
 #endif
 

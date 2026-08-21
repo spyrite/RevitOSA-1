@@ -1,6 +1,7 @@
 ﻿using Autodesk.Revit.DB;
 using MahApps.Metro.Controls;
 using RevitOSA.ExeFamilyManageTools.Revit;
+using RevitOSA.ExeFamilyManageTools.ViewModels;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -17,20 +18,17 @@ using System.Windows.Shapes;
 
 namespace RevitOSA.ExeFamilyManageTools.Views
 {
-    public partial class InputPrefixView : MetroWindow
+    public partial class CreateNegativeValueDimensionAbilityView : MetroWindow
     {
-        public InputPrefixView()
+        public CreateNegativeValueDimensionAbilityView()
         {
             InitializeComponent();
-            TextBox1.Text = Properties.AddPartialSchedulePars.Default.ParametersPrefix;
-            TextBox2.Text = Properties.AddPartialSchedulePars.Default.ParametersSuffix;
+            DataContext = new CreateNegativeValueDimensionAbilityVM();
         }
 
         private void OK_Button_Click(object sender, RoutedEventArgs e)
         {
-            Properties.AddPartialSchedulePars.Default.ParametersPrefix = TextBox1.Text;
-            Properties.AddPartialSchedulePars.Default.ParametersSuffix = TextBox2.Text;
-            Properties.AddPartialSchedulePars.Default.Save();
+            Properties.CreateNegativeValueDimensionAbility.Default.Save();
             DialogResult = true;
             Close();
         }
