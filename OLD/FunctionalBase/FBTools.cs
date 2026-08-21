@@ -227,7 +227,9 @@ namespace RevitOSA.FunctionalBase.Tools
             { 220, new List<object>()  { "3ПБ", 170, 8 } },
             { 290, new List<object>()  { "4ПБ", 210, 8 } },
             { 90190, new List<object>()  { "1ПБк", 100, null } },
-            { 190190, new List<object>()  { "2ПБк", 100, null } }
+            { 190190, new List<object>()  { "2ПБк", 100, null } },
+            { 200250, new List<object>()  { "ПР", 100, null } },
+            { 100300, new List<object>()  { "ПР", 100, null } }
         };
 
         internal static readonly List<LintelElementData> LintelElements = new List<LintelElementData>

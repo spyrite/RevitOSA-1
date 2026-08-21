@@ -163,7 +163,7 @@ namespace RevitOSA.FunctionalBase.Modelling
                     if (par.AsElementId() != ElementId.InvalidElementId)
                     {
                         string materialName = doc.GetElement(par.AsElementId()).Name;
-                        if (materialName != null && materialName.Contains("Керамзитобетон"))
+                        if (materialName != null && (materialName.Contains("Керамзитобетон") || materialName.Contains("Газобетон")))
                             key = (int)(key + Math.Round(barSym.GetParameters("Ширина").First().AsDouble() * 304.8)*Math.Pow(10, 3));
                     }
                 }
